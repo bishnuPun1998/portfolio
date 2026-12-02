@@ -1,3 +1,4 @@
+// require('dotenv').config();
 
 var createError = require('http-errors');
 var express = require('express');
@@ -35,5 +36,10 @@ app.use(function(err, req, res, next) {
         message: err.message
     });
 });
+
+
+// const connectDB = require('./src/config/db');
+
+// connectDB();
 
 module.exports = app;
