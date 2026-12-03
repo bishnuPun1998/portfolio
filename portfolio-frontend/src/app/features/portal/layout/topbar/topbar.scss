@@ -1,0 +1,163 @@
+.topbar {
+  height: 72px;
+  padding: 0 28px;
+  background: #171a23;
+  border-bottom: 1px solid #292d39;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-left {
+  gap: 20px;
+}
+
+.topbar-right {
+  gap: 24px;
+}
+
+.menu-button,
+.icon-button {
+  border: none;
+  background: transparent;
+  color: #a2a8b8;
+  cursor: pointer;
+}
+
+.menu-button {
+  font-size: 25px;
+  display: flex;
+}
+
+.menu-button:hover,
+.icon-button:hover {
+  color: white;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #858c9e;
+  font-size: 13px;
+}
+
+.breadcrumb i {
+  font-size: 10px;
+}
+
+.breadcrumb strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #202431;
+  border: 1px solid #303545;
+  border-radius: 8px;
+  padding: 9px 12px;
+  width: 240px;
+  color: #858c9e;
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #777e90;
+}
+
+.shortcut {
+  font-size: 10px;
+  white-space: nowrap;
+  background: #303545;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+
+.icon-button {
+  position: relative;
+  font-size: 19px;
+}
+
+.notification-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f16c7c;
+  top: 1px;
+  right: 0;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #7563e8;
+  color: white;
+  font-weight: 700;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.profile-info strong {
+  color: white;
+  font-size: 12px;
+}
+
+.profile-info span {
+  color: #858c9e;
+  font-size: 10px;
+}
+
+.profile-arrow {
+  color: #858c9e;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .topbar-right {
+    gap: 15px;
+  }
+
+  .search-box,
+  .profile-info,
+  .profile-arrow,
+  .shortcut {
+    display: none;
+  }
+}

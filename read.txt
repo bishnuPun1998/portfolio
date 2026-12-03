@@ -27,5 +27,20 @@ src/
 │
 └── styles.scss
 
+src/app/features/portal/
+└── layout/
+    ├── portal-layout/
+    │   ├── portal-layout.ts
+    │   ├── portal-layout.html
+    │   └── portal-layout.css
+    ├── sidebar/
+    │   ├── sidebar.ts
+    │   ├── sidebar.html
+    │   └── sidebar.css
+    └── topbar/
+        ├── topbar.ts
+        ├── topbar.html
+        └── topbar.css
+        
 admin@example.com
 YourStrongPassword123

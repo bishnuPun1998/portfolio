@@ -1,0 +1,20 @@
+<div class="portal-container">
+
+  <app-sidebar
+    [collapsed]="sidebarCollapsed">
+  </app-sidebar>
+
+  <div class="main-section"
+       [class.expanded]="sidebarCollapsed">
+
+    <app-topbar
+      (menuToggle)="toggleSidebar()">
+    </app-topbar>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>
