@@ -1,15 +1,15 @@
+
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { environment } from '../../../../../environments/environment.development';
+import { environment } from '../../../../../environments/environment';
 
-// Login request interface
+
 export interface LoginRequest {
   email: string;
   password: string;
 }
 
-// User interface
 export interface LoginUser {
   id: string;
   name: string;
@@ -17,7 +17,6 @@ export interface LoginUser {
   role: string;
 }
 
-// Login response interface
 export interface LoginResponse {
   success: boolean;
   message: string;
@@ -28,23 +27,45 @@ export interface LoginResponse {
 }
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class LoginService {
+
   private http = inject(HttpClient);
 
-  private readonly apiUrl = environment.apiUrl;
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
 
-  // Login API
   login(credentials: LoginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, credentials).pipe(
-      tap((response) => {
-        // Store JWT token after successful login
-        sessionStorage.setItem('auth_token', response.data.token);
 
-        // Store logged-in user information
-        sessionStorage.setItem('auth_user', JSON.stringify(response.data.user));
-      }),
+    return this.http.post<LoginResponse>(
+      `${this.apiUrl}/login`,
+      credentials
+    ).pipe(
+      tap(response => {
+
+        if (!response.success || !response.data?.token) {
+          throw new Error(
+            response.message || 'Invalid login response'
+          );
+        }
+
+        sessionStorage.setItem(
+          'auth_token',
+          response.data.token
+        );
+
+        sessionStorage.setItem(
+          'auth_user',
+          JSON.stringify(response.data.user)
+        );
+
+      })
     );
   }
+
+  logout(): void {
+    sessionStorage.removeItem('auth_token');
+    sessionStorage.removeItem('auth_user');
+  }
+
 }

@@ -10,6 +10,8 @@ import {
 import { finalize } from 'rxjs';
 
 import { LoginService } from './services/login-service';
+import { Router } from '@angular/router';
+import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 @Component({
   selector: 'app-login',
@@ -21,15 +23,13 @@ import { LoginService } from './services/login-service';
 export class Login {
 
   private fb = inject(FormBuilder);
-
   private loginService = inject(LoginService);
+  private router = inject(Router);
+  private toastr = inject(ToastrService);
 
   showPassword = false;
-
   isLoading = false;
-
   errorMessage = '';
-
   successMessage = '';
 
   loginForm = this.fb.nonNullable.group({
@@ -49,14 +49,8 @@ export class Login {
 
   onSubmit(): void {
 
-    this.errorMessage = '';
-    this.successMessage = '';
-
-    // Validate form
     if (this.loginForm.invalid) {
-
       this.loginForm.markAllAsTouched();
-
       return;
     }
 
@@ -65,38 +59,40 @@ export class Login {
     const { email, password } =
       this.loginForm.getRawValue();
 
-    // Call Login API
-    this.loginService.login({
-      email,
-      password
-    })
-    .pipe(
-      finalize(() => {
-        this.isLoading = false;
-      })
-    )
-    .subscribe({
+    this.loginService.login({ email, password })
+      .pipe(
+        finalize(() => {
+          this.isLoading = false;
+        })
+      )
+      .subscribe({
 
-      next: (response) => {
+        next: (response) => {
 
-        this.successMessage =
-          response.message || 'Login successful';
+          this.toastr.success(
+            response.message || 'Login successful!',
+            'Welcome'
+          );
 
-        console.log('Logged-in user:', response.data.user);
+          this.router.navigateByUrl('/portal');
 
-      },
+        },
 
-      error: (error) => {
+        error: (error) => {
 
-        this.errorMessage =
-          error.error?.message ||
-          'Unable to login. Please try again.';
+          const message =
+            error.error?.message ||
+            error.message ||
+            'Something went wrong. Please try again.';
 
-        console.error('Login error:', error);
+          this.toastr.error(
+            message,
+            'Login Failed'
+          );
 
-      }
+        }
 
-    });
+      });
 
   }
 
