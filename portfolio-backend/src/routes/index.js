@@ -3,6 +3,7 @@ var express = require('express');
 var router = express.Router();
 
 const profileRoutes = require('./profileRoutes');
+const experienceRoutes = require('./experienceRoutes');
 
 router.get('/', function(req, res) {
     res.json({
@@ -12,6 +13,7 @@ router.get('/', function(req, res) {
 });
 
 router.use('/profile', profileRoutes);
+router.use('/experiences', experienceRoutes);
 
 
 module.exports = router;
