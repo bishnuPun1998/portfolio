@@ -21,7 +21,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
 // Routes
-app.use('/', indexRouter);
+app.use('/api', indexRouter);
 
 // 404 handler
 app.use(function(req, res, next) {

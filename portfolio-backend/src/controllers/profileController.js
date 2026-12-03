@@ -1,0 +1,52 @@
+const profileService = require('../services/profileService');
+
+class ProfileController {
+
+    async getProfile(req, res, next) {
+        try {
+            const profile = await profileService.getProfile();
+
+            res.status(200).json({
+                success: true,
+                message: 'Profile retrieved successfully',
+                data: profile
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async createProfile(req, res, next) {
+        try {
+            const profile = await profileService.createProfile(req.body);
+
+            res.status(201).json({
+                success: true,
+                message: 'Profile created successfully',
+                data: profile
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async updateProfile(req, res, next) {
+        try {
+            const profile = await profileService.updateProfile(req.body);
+
+            res.status(200).json({
+                success: true,
+                message: 'Profile updated successfully',
+                data: profile
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+
+}
+
+module.exports = new ProfileController();
