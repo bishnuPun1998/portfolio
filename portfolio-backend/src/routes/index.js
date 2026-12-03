@@ -6,6 +6,7 @@ const profileRoutes = require('./profileRoutes');
 const experienceRoutes = require('./experienceRoutes');
 const projectRoutes = require('./projectRoutes');
 const skillRoutes = require('./skillRoutes');
+const educationRoutes = require('./educationRoutes');
 
 
 router.get('/', function(req, res) {
@@ -19,6 +20,7 @@ router.use('/profile', profileRoutes);
 router.use('/experiences', experienceRoutes);
 router.use('/projects', projectRoutes);
 router.use('/skills', skillRoutes);
+router.use('/education', educationRoutes);
 
 
 module.exports = router;
