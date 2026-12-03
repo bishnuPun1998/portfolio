@@ -1,0 +1,32 @@
+portfolio-frontend/
+└── src/
+    └── app/
+        ├── core/
+        │   ├── guards/
+        │   ├── interceptors/
+        │   └── services/
+        │
+        ├── shared/
+        │   ├── components/
+        │   └── pipes/
+        │
+        ├── features/
+        │   ├── auth/
+        │   ├── portal/
+        │   │   ├── dashboard/
+        │   │   ├── profile/
+        │   │   ├── projects/
+        │   │   ├── experience/
+        │   │   ├── skills/
+        │   │   ├── education/
+        │   │   ├── certificates/
+        │   │   └── social-links/
+        │   │
+        │   └── website/
+        │       ├── home/
+        │       ├── about/
+        │       ├── projects/
+        │       ├── experience/
+        │       └── contact/
+        │
+        └── app.routes.ts
