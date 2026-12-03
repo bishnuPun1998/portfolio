@@ -1,6 +1,8 @@
 const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const authRepository = require('../repositories/authRepository');
 
+//registration
 const register = async ({ name, email, password, registrationKey }) => {
   // Check the temporary registration key.
   if (
@@ -58,6 +60,66 @@ const register = async ({ name, email, password, registrationKey }) => {
   return user;
 };
 
+
+// LOGIN
+const login = async ({ email, password }) => {
+  if (!email || !password) {
+    const error = new Error('Email and password are required');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+
+  // Find user by email
+  const user = await authRepository.findByEmail(
+    email.trim().toLowerCase()
+  );
+
+  if (!user || !user.isActive) {
+    const error = new Error('Invalid email or password');
+    error.statusCode = 401;
+    throw error;
+  }
+
+  // Compare submitted password with hashed password
+  const isPasswordValid = await bcrypt.compare(
+    password,
+    user.password
+  );
+
+  if (!isPasswordValid) {
+    const error = new Error('Invalid email or password');
+    error.statusCode = 401;
+    throw error;
+  }
+
+  // Generate JWT token
+  const token = jwt.sign(
+    {
+      userId: user._id.toString(),
+      role: user.role
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: process.env.JWT_EXPIRES_IN || '1d'
+    }
+  );
+
+  return {
+    token,
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role
+    }
+  };
+};
+
 module.exports = {
-  register
+  register,
+  login
 };

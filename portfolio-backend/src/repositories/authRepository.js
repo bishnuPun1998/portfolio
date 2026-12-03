@@ -1,7 +1,7 @@
 const User = require('../models/User');
 
 const findByEmail = (email) => {
-  return User.findOne({ email });
+  return User.findOne({ email }).select('+password');
 };
 
 const countAdmins = () => {
