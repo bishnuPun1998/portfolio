@@ -1,32 +1,31 @@
-portfolio-frontend/
-└── src/
-    └── app/
-        ├── core/
-        │   ├── guards/
-        │   ├── interceptors/
-        │   └── services/
-        │
-        ├── shared/
-        │   ├── components/
-        │   └── pipes/
-        │
-        ├── features/
-        │   ├── auth/
-        │   ├── portal/
-        │   │   ├── dashboard/
-        │   │   ├── profile/
-        │   │   ├── projects/
-        │   │   ├── experience/
-        │   │   ├── skills/
-        │   │   ├── education/
-        │   │   ├── certificates/
-        │   │   └── social-links/
-        │   │
-        │   └── website/
-        │       ├── home/
-        │       ├── about/
-        │       ├── projects/
-        │       ├── experience/
-        │       └── contact/
-        │
-        └── app.routes.ts
+src/
+├── app/
+│   ├── core/
+│   │   ├── guards/
+│   │   └── interceptors/
+│   │
+│   ├── shared/
+│   │   ├── styles/
+│   │   │   ├── _variables.scss
+│   │   │   ├── _mixins.scss
+│   │   │   ├── _utilities.scss
+│   │   │   └── styles.scss
+│   │   │
+│   │   └── components/
+│   │
+│   ├── features/
+│   │   └── auth/
+│   │       └── login/
+│   │           ├── login.ts
+│   │           ├── login.html
+│   │           ├── login.css
+│   │           ├── login.service.ts
+│   │           └── login.spec.ts
+│   │
+│   ├── app.routes.ts
+│   └── app.config.ts
+│
+└── styles.scss
+
+admin@example.com
+YourStrongPassword123
