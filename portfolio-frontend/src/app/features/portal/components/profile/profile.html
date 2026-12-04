@@ -9,24 +9,27 @@
     <span class="profile-status">Profile Management</span>
   </div>
 
+  @if (loading()) {
+    <p>Loading profile...</p>
+  } @else {
+
   <div class="profile-layout">
 
-    <!-- LEFT: Profile Overview -->
+    <!-- LEFT: Profile Overview (shows last saved data) -->
     <aside class="profile-sidebar">
 
+      @if (profile(); as p) {
       <div class="profile-card">
 
         <div class="avatar-wrapper">
-          <div class="avatar">
-            B
-          </div>
+          <div class="avatar">{{ initial() }}</div>
           <button class="camera-btn" type="button" title="Change profile image">
             <span>📷</span>
           </button>
         </div>
 
-        <h2>{{ profile().name }}</h2>
-        <p class="designation">{{ profile().title }}</p>
+        <h2>{{ p.name }}</h2>
+        <p class="designation">{{ p.title }}</p>
 
         <div class="profile-stats">
           <div>
@@ -50,19 +53,20 @@
 
         <div class="contact-item">
           <span>✉</span>
-          <p>{{ profile().email }}</p>
+          <p>{{ p.email }}</p>
         </div>
 
         <div class="contact-item">
           <span>☎</span>
-          <p>{{ profile().phone }}</p>
+          <p>{{ p.phone }}</p>
         </div>
 
         <div class="contact-item">
           <span>⌖</span>
-          <p>{{ profile().location }}</p>
+          <p>{{ p.location }}</p>
         </div>
       </div>
+      }
 
     </aside>
 
@@ -71,26 +75,23 @@
 
       <!-- Tabs -->
       <div class="profile-tabs">
-
-        <button type="button" [class.active]="activeTab === 'personal'" (click)="setTab('personal')">
-          Personal Info
+        <button type="button" [class.active]="activeTab() === 'personal'" (click)="setTab('personal')">
+          Personal Info @if (tabHasError('personal') && profileForm.touched) { <span class="tab-error">●</span> }
         </button>
 
-        <button type="button" [class.active]="activeTab === 'professional'" (click)="setTab('professional')">
-          Professional Info
+        <button type="button" [class.active]="activeTab() === 'professional'" (click)="setTab('professional')">
+          Professional Info @if (tabHasError('professional') && profileForm.touched) { <span class="tab-error">●</span> }
         </button>
 
-        <button type="button" [class.active]="activeTab === 'social'" (click)="setTab('social')">
+        <button type="button" [class.active]="activeTab() === 'social'" (click)="setTab('social')">
           Social Links
         </button>
-
       </div>
 
-      <form (ngSubmit)="saveProfile()">
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
 
         <!-- PERSONAL INFORMATION -->
-        @if (activeTab === 'personal') {
-
+        @if (activeTab() === 'personal') {
         <div class="form-section">
           <h2>Personal Information</h2>
           <p>Update your personal details here.</p>
@@ -98,39 +99,41 @@
           <div class="form-grid">
 
             <div class="form-group">
-              <label>Full Name *</label>
-              <input type="text" name="fullName" [(ngModel)]="profile().name" required>
+              <label for="name">Full Name *</label>
+              <input id="name" type="text" formControlName="name" [class.invalid]="isInvalid('name')">
+              @if (isInvalid('name')) { <small class="error-text">Full name is required.</small> }
             </div>
 
             <div class="form-group">
-              <label>Location</label>
-              <input type="text" name="location" [(ngModel)]="profile().location">
+              <label for="location">Location *</label>
+              <input id="location" type="text" formControlName="location" [class.invalid]="isInvalid('location')">
+              @if (isInvalid('location')) { <small class="error-text">Location is required.</small> }
             </div>
 
             <div class="form-group">
-              <label>Email Address *</label>
-              <input type="email" name="email" [(ngModel)]="profile().email" required>
+              <label for="email">Email Address *</label>
+              <input id="email" type="email" formControlName="email" [class.invalid]="isInvalid('email')">
+              @if (isInvalid('email')) { <small class="error-text">Enter a valid email address.</small> }
             </div>
 
             <div class="form-group">
-              <label>Phone Number</label>
-              <input type="text" name="phone" [(ngModel)]="profile().phone">
+              <label for="phone">Phone Number *</label>
+              <input id="phone" type="text" formControlName="phone" [class.invalid]="isInvalid('phone')">
+              @if (isInvalid('phone')) { <small class="error-text">Phone number is required.</small> }
             </div>
 
             <div class="form-group full-width">
-              <label>Biography</label>
-              <textarea name="bio" rows="5" [(ngModel)]="profile().about">
-                </textarea>
+              <label for="about">Biography *</label>
+              <textarea id="about" rows="5" formControlName="about" [class.invalid]="isInvalid('about')"></textarea>
+              @if (isInvalid('about')) { <small class="error-text">Biography is required.</small> }
             </div>
 
           </div>
         </div>
-
         }
 
         <!-- PROFESSIONAL INFORMATION -->
-        @if (activeTab === 'professional') {
-
+        @if (activeTab() === 'professional') {
         <div class="form-section">
           <h2>Professional Information</h2>
           <p>Manage your professional details.</p>
@@ -138,75 +141,65 @@
           <div class="form-grid">
 
             <div class="form-group">
-              <label>Designation</label>
-              <input type="text" name="designation" [(ngModel)]="profile().title">
+              <label for="title">Designation *</label>
+              <input id="title" type="text" formControlName="title" [class.invalid]="isInvalid('title')">
+              @if (isInvalid('title')) { <small class="error-text">Designation is required.</small> }
             </div>
 
-            <!-- <div class="form-group">
-                <label>Experience</label>
-                <input
-                  type="text"
-                  name="experience"
-                  [(ngModel)]="profile.experience">
-              </div> 
+            <div class="form-group">
+              <label for="tagline">Tagline *</label>
+              <input id="tagline" type="text" formControlName="tagline" [class.invalid]="isInvalid('tagline')">
+              @if (isInvalid('tagline')) { <small class="error-text">Tagline is required.</small> }
+            </div>
 
-               <div class="form-group full-width">
-                <label>Skills</label>
-                <textarea
-                  rows="4"
-                  name="skills"
-                  [(ngModel)]="profile.skills">
-                </textarea>
-              </div> 
+            <div class="form-group">
+              <label for="profileImage">Profile Image URL *</label>
+              <input id="profileImage" type="url" formControlName="profileImage" [class.invalid]="isInvalid('profileImage')">
+              @if (isInvalid('profileImage')) { <small class="error-text">Profile image URL is required.</small> }
+            </div>
 
-               <div class="form-group full-width">
-                <label>Personal Website</label>
-                <input
-                  type="url"
-                  name="website"
-                  [(ngModel)]="profile.website"
-                  placeholder="https://example.com">
-              </div>  -->
+            <div class="form-group">
+              <label for="resumeUrl">Resume URL *</label>
+              <input id="resumeUrl" type="url" formControlName="resumeUrl" [class.invalid]="isInvalid('resumeUrl')">
+              @if (isInvalid('resumeUrl')) { <small class="error-text">Resume URL is required.</small> }
+            </div>
 
           </div>
         </div>
-
         }
 
         <!-- SOCIAL LINKS -->
-        @if (activeTab === 'social') {
-
+        @if (activeTab() === 'social') {
         <div class="form-section">
           <h2>Social Media Links</h2>
           <p>Connect your social media profiles.</p>
 
-          <div class="form-grid">
-            @if (profile()?.socialLinks; as links) {
-
-            @for (social of (links | keyvalue); track social.key) {
-
+          <div class="form-grid" formGroupName="socialLinks">
+            @for (key of socialKeys; track key) {
             <div class="form-group full-width">
-
-              <label>{{ getSocialLabel(social.key) | titlecase }}</label>
-
-              <input type="url" [name]="getSocialLabel(social.key)" [(ngModel)]="links[social.key]"
-                [placeholder]="'Enter ' + getSocialLabel(social.key) + ' URL'" />
+              <label [for]="'social-' + key">{{ key | titlecase }}</label>
+              <input [id]="'social-' + key" type="url" [formControlName]="key"
+                [placeholder]="'Enter ' + key + ' URL'">
             </div>
-            }
             }
           </div>
         </div>
+        }
 
+        @if (message(); as msg) {
+          <p class="form-message" [class.success]="msg.type === 'success'" [class.error]="msg.type === 'error'">
+            {{ msg.text }}
+          </p>
         }
 
         <!-- ACTION BUTTONS -->
         <div class="form-actions">
-          <button type="button" class="btn-reset" (click)="resetForm()">
+          <button type="button" class="btn-reset" (click)="resetForm()" [disabled]="saving() || profileForm.pristine">
             Reset
           </button>
 
-          <button type="submit" class="btn-save">
-            Save Changes
+          <button type="submit" class="btn-save" [disabled]="saving() || profileForm.pristine">
+            {{ saving() ? 'Saving...' : 'Save Changes' }}
           </button>
         </div>
 
@@ -215,4 +208,5 @@
     </section>
 
   </div>
+  }
 </div>

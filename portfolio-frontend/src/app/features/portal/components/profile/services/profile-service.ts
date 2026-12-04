@@ -3,32 +3,6 @@ import { inject, Service } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../../../../environments/environment';
 
-// export interface Profile {
-//   _id: string;
-
-//   name: string;
-//   title: string;
-//   tagline: string;
-//   about: string;
-
-//   email: string;
-//   phone: string;
-//   location: string;
-
-//   profileImage: string;
-//   resumeUrl: string;
-
-//   socialLinks: {
-//     github: string;
-//     linkedin: string;
-//     portfolio: string;
-//     twitter: string;
-//   };
-
-//   createdAt: string;
-//   updatedAt: string;
-// }
-
 export interface Profile {
   _id: string;
   name: string;
@@ -54,6 +28,13 @@ export interface Profile {
   updatedAt: string;
   __v?: number;
 }
+export type UpdateProfilePayload = Omit<
+  Profile,
+  '_id' | 'createdAt' | 'updatedAt' | '__v' | 'socialLinks'
+> & {
+  socialLinks: Record<string, string>;
+};
+
 export interface ProfileResponse {
   success: boolean;
   message: string;
@@ -77,7 +58,7 @@ export class ProfileService {
   }
 
   // PUT: Update profile
-  updateProfile(profile: Partial<Profile>): Observable<ProfileResponse> {
+  updateProfile(profile: UpdateProfilePayload): Observable<ProfileResponse> {
     return this.http.put<ProfileResponse>(this.apiUrl, profile);
   }
 }
