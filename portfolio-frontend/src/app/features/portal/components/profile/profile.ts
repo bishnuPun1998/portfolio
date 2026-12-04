@@ -1,6 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ProfileService } from './services/profile-service';
+import { ProfileResponse, ProfileService } from './services/profile-service';
 
 type ProfileTab = 'personal' | 'professional' | 'social';
 
@@ -14,24 +14,7 @@ type ProfileTab = 'personal' | 'professional' | 'social';
 export class Profile implements OnInit {
   private profileService = inject(ProfileService);
   activeTab: ProfileTab = 'personal';
-
-  profile = {
-    fullName: 'Bishnu',
-    designation: 'Full Stack Developer',
-    email: 'bishnu@example.com',
-    phone: '+977 9801234567',
-    location: 'Kathmandu, Nepal',
-    bio: 'Passionate developer interested in building modern web applications.',
-
-    website: '',
-    experience: '2+ Years',
-    skills: 'Angular, Node.js, Express, MongoDB',
-
-    github: '',
-    linkedin: '',
-    facebook: '',
-    instagram: '',
-  };
+  profile = signal<any | null>(null);
 
   ngOnInit(): void {
     this.loadProfile();
@@ -39,7 +22,11 @@ export class Profile implements OnInit {
   loadProfile(): void {
     this.profileService.getProfile().subscribe({
       next: (response) => {
-        console.log(response.data);
+        console.log('Profile API Response:', response);
+
+        if (response.success) {
+          this.profile.set(response.data);
+        }
       },
       error: (error) => {
         console.error('Profile loading failed:', error);
@@ -47,18 +34,18 @@ export class Profile implements OnInit {
     });
   }
 
-  originalProfile = structuredClone(this.profile);
+  originalProfile = structuredClone(this.profile());
 
   setTab(tab: ProfileTab): void {
     this.activeTab = tab;
   }
 
   resetForm(): void {
-    this.profile = structuredClone(this.originalProfile);
+     this.profile.set(structuredClone(this.originalProfile));
   }
 
   saveProfile(): void {
-    console.log('Profile data:', this.profile);
+    console.log('Profile data:', this.profile());
     alert('Profile saved successfully!');
   }
 }

@@ -26,8 +26,8 @@
           </button>
         </div>
 
-        <h2>{{ profile.fullName }}</h2>
-        <p class="designation">{{ profile.designation }}</p>
+         <h2>{{ profile().name }}</h2> 
+        <!-- <p class="designation">{{ profile.designation }}</p> -->
 
         <div class="profile-stats">
           <div>
@@ -48,7 +48,7 @@
 
       <div class="contact-card">
         <h3>Contact Information</h3>
-
+<!-- 
         <div class="contact-item">
           <span>✉</span>
           <p>{{ profile.email }}</p>
@@ -62,7 +62,7 @@
         <div class="contact-item">
           <span>⌖</span>
           <p>{{ profile.location }}</p>
-        </div>
+        </div> -->
       </div>
 
     </aside>
@@ -107,7 +107,7 @@
 
             <div class="form-grid">
 
-              <div class="form-group">
+              <!-- <div class="form-group">
                 <label>Full Name *</label>
                 <input
                   type="text"
@@ -148,7 +148,7 @@
                   rows="5"
                   [(ngModel)]="profile.bio">
                 </textarea>
-              </div>
+              </div> -->
 
             </div>
           </div>
@@ -163,7 +163,7 @@
             <p>Manage your professional details.</p>
 
             <div class="form-grid">
-
+<!-- 
               <div class="form-group">
                 <label>Designation</label>
                 <input
@@ -196,7 +196,7 @@
                   name="website"
                   [(ngModel)]="profile.website"
                   placeholder="https://example.com">
-              </div>
+              </div> -->
 
             </div>
           </div>
@@ -212,7 +212,7 @@
 
             <div class="form-grid">
 
-              <div class="form-group full-width">
+              <!-- <div class="form-group full-width">
                 <label>GitHub</label>
                 <input
                   type="url"
@@ -228,25 +228,25 @@
                   name="linkedin"
                   [(ngModel)]="profile.linkedin"
                   placeholder="https://linkedin.com/in/username">
-              </div>
+              </div> -->
 
-              <div class="form-group full-width">
+              <!-- <div class="form-group full-width">
                 <label>Facebook</label>
                 <input
                   type="url"
                   name="facebook"
                   [(ngModel)]="profile.facebook"
                   placeholder="Facebook profile URL">
-              </div>
+              </div> -->
 
-              <div class="form-group full-width">
+              <!-- <div class="form-group full-width">
                 <label>Instagram</label>
                 <input
                   type="url"
                   name="instagram"
                   [(ngModel)]="profile.instagram"
                   placeholder="Instagram profile URL">
-              </div>
+              </div> -->
 
             </div>
           </div>

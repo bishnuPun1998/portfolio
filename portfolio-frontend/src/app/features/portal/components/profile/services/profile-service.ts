@@ -3,10 +3,34 @@ import { inject, Service } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../../../../environments/environment';
 
+// export interface Profile {
+//   _id: string;
+
+//   name: string;
+//   title: string;
+//   tagline: string;
+//   about: string;
+
+//   email: string;
+//   phone: string;
+//   location: string;
+
+//   profileImage: string;
+//   resumeUrl: string;
+
+//   socialLinks: {
+//     github: string;
+//     linkedin: string;
+//     portfolio: string;
+//     twitter: string;
+//   };
+
+//   createdAt: string;
+//   updatedAt: string;
+// }
 
 export interface Profile {
   _id: string;
-
   name: string;
   title: string;
   tagline: string;
@@ -28,15 +52,8 @@ export interface Profile {
 
   createdAt: string;
   updatedAt: string;
+  __v?: number;
 }
-
-export interface ProfileResponse {
-  success: boolean;
-  message: string;
-  data: Profile;
-}
-
-
 export interface ProfileResponse {
   success: boolean;
   message: string;
