@@ -1,4 +1,3 @@
-
 <div class="profile-page">
 
   <!-- Page Header -->
@@ -26,8 +25,8 @@
           </button>
         </div>
 
-         <h2>{{ profile().name }}</h2> 
-        <!-- <p class="designation">{{ profile.designation }}</p> -->
+        <h2>{{ profile().name }}</h2>
+        <p class="designation">{{ profile().title }}</p>
 
         <div class="profile-stats">
           <div>
@@ -48,21 +47,21 @@
 
       <div class="contact-card">
         <h3>Contact Information</h3>
-<!-- 
+
         <div class="contact-item">
           <span>✉</span>
-          <p>{{ profile.email }}</p>
+          <p>{{ profile().email }}</p>
         </div>
 
         <div class="contact-item">
           <span>☎</span>
-          <p>{{ profile.phone }}</p>
+          <p>{{ profile().phone }}</p>
         </div>
 
         <div class="contact-item">
           <span>⌖</span>
-          <p>{{ profile.location }}</p>
-        </div> -->
+          <p>{{ profile().location }}</p>
+        </div>
       </div>
 
     </aside>
@@ -73,24 +72,15 @@
       <!-- Tabs -->
       <div class="profile-tabs">
 
-        <button
-          type="button"
-          [class.active]="activeTab === 'personal'"
-          (click)="setTab('personal')">
+        <button type="button" [class.active]="activeTab === 'personal'" (click)="setTab('personal')">
           Personal Info
         </button>
 
-        <button
-          type="button"
-          [class.active]="activeTab === 'professional'"
-          (click)="setTab('professional')">
+        <button type="button" [class.active]="activeTab === 'professional'" (click)="setTab('professional')">
           Professional Info
         </button>
 
-        <button
-          type="button"
-          [class.active]="activeTab === 'social'"
-          (click)="setTab('social')">
+        <button type="button" [class.active]="activeTab === 'social'" (click)="setTab('social')">
           Social Links
         </button>
 
@@ -101,164 +91,117 @@
         <!-- PERSONAL INFORMATION -->
         @if (activeTab === 'personal') {
 
-          <div class="form-section">
-            <h2>Personal Information</h2>
-            <p>Update your personal details here.</p>
+        <div class="form-section">
+          <h2>Personal Information</h2>
+          <p>Update your personal details here.</p>
 
-            <div class="form-grid">
+          <div class="form-grid">
 
-              <!-- <div class="form-group">
-                <label>Full Name *</label>
-                <input
-                  type="text"
-                  name="fullName"
-                  [(ngModel)]="profile.fullName"
-                  required>
-              </div>
-
-              <div class="form-group">
-                <label>Location</label>
-                <input
-                  type="text"
-                  name="location"
-                  [(ngModel)]="profile.location">
-              </div>
-
-              <div class="form-group">
-                <label>Email Address *</label>
-                <input
-                  type="email"
-                  name="email"
-                  [(ngModel)]="profile.email"
-                  required>
-              </div>
-
-              <div class="form-group">
-                <label>Phone Number</label>
-                <input
-                  type="text"
-                  name="phone"
-                  [(ngModel)]="profile.phone">
-              </div>
-
-              <div class="form-group full-width">
-                <label>Biography</label>
-                <textarea
-                  name="bio"
-                  rows="5"
-                  [(ngModel)]="profile.bio">
-                </textarea>
-              </div> -->
-
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" name="fullName" [(ngModel)]="profile().name" required>
             </div>
+
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" name="location" [(ngModel)]="profile().location">
+            </div>
+
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" name="email" [(ngModel)]="profile().email" required>
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" name="phone" [(ngModel)]="profile().phone">
+            </div>
+
+            <div class="form-group full-width">
+              <label>Biography</label>
+              <textarea name="bio" rows="5" [(ngModel)]="profile().about">
+                </textarea>
+            </div>
+
           </div>
+        </div>
 
         }
 
         <!-- PROFESSIONAL INFORMATION -->
         @if (activeTab === 'professional') {
 
-          <div class="form-section">
-            <h2>Professional Information</h2>
-            <p>Manage your professional details.</p>
+        <div class="form-section">
+          <h2>Professional Information</h2>
+          <p>Manage your professional details.</p>
 
-            <div class="form-grid">
-<!-- 
-              <div class="form-group">
-                <label>Designation</label>
-                <input
-                  type="text"
-                  name="designation"
-                  [(ngModel)]="profile.designation">
-              </div>
+          <div class="form-grid">
 
-              <div class="form-group">
+            <div class="form-group">
+              <label>Designation</label>
+              <input type="text" name="designation" [(ngModel)]="profile().title">
+            </div>
+
+            <!-- <div class="form-group">
                 <label>Experience</label>
                 <input
                   type="text"
                   name="experience"
                   [(ngModel)]="profile.experience">
-              </div>
+              </div> 
 
-              <div class="form-group full-width">
+               <div class="form-group full-width">
                 <label>Skills</label>
                 <textarea
                   rows="4"
                   name="skills"
                   [(ngModel)]="profile.skills">
                 </textarea>
-              </div>
+              </div> 
 
-              <div class="form-group full-width">
+               <div class="form-group full-width">
                 <label>Personal Website</label>
                 <input
                   type="url"
                   name="website"
                   [(ngModel)]="profile.website"
                   placeholder="https://example.com">
-              </div> -->
+              </div>  -->
 
-            </div>
           </div>
+        </div>
 
         }
 
         <!-- SOCIAL LINKS -->
         @if (activeTab === 'social') {
 
-          <div class="form-section">
-            <h2>Social Media Links</h2>
-            <p>Connect your social media profiles.</p>
+        <div class="form-section">
+          <h2>Social Media Links</h2>
+          <p>Connect your social media profiles.</p>
 
-            <div class="form-grid">
+          <div class="form-grid">
+            @if (profile()?.socialLinks; as links) {
 
-              <!-- <div class="form-group full-width">
-                <label>GitHub</label>
-                <input
-                  type="url"
-                  name="github"
-                  [(ngModel)]="profile.github"
-                  placeholder="https://github.com/username">
-              </div>
+            @for (social of (links | keyvalue); track social.key) {
 
-              <div class="form-group full-width">
-                <label>LinkedIn</label>
-                <input
-                  type="url"
-                  name="linkedin"
-                  [(ngModel)]="profile.linkedin"
-                  placeholder="https://linkedin.com/in/username">
-              </div> -->
+            <div class="form-group full-width">
 
-              <!-- <div class="form-group full-width">
-                <label>Facebook</label>
-                <input
-                  type="url"
-                  name="facebook"
-                  [(ngModel)]="profile.facebook"
-                  placeholder="Facebook profile URL">
-              </div> -->
+              <label>{{ getSocialLabel(social.key) | titlecase }}</label>
 
-              <!-- <div class="form-group full-width">
-                <label>Instagram</label>
-                <input
-                  type="url"
-                  name="instagram"
-                  [(ngModel)]="profile.instagram"
-                  placeholder="Instagram profile URL">
-              </div> -->
-
+              <input type="url" [name]="getSocialLabel(social.key)" [(ngModel)]="links[social.key]"
+                [placeholder]="'Enter ' + getSocialLabel(social.key) + ' URL'" />
             </div>
+            }
+            }
           </div>
+        </div>
 
         }
 
         <!-- ACTION BUTTONS -->
         <div class="form-actions">
-          <button
-            type="button"
-            class="btn-reset"
-            (click)="resetForm()">
+          <button type="button" class="btn-reset" (click)="resetForm()">
             Reset
           </button>
 

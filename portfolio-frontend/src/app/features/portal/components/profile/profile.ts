@@ -1,13 +1,14 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ProfileResponse, ProfileService } from './services/profile-service';
+import { CommonModule, KeyValuePipe } from '@angular/common';
 
 type ProfileTab = 'personal' | 'professional' | 'social';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, CommonModule, KeyValuePipe],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',
 })
@@ -41,11 +42,15 @@ export class Profile implements OnInit {
   }
 
   resetForm(): void {
-     this.profile.set(structuredClone(this.originalProfile));
+    this.profile.set(structuredClone(this.originalProfile));
   }
 
   saveProfile(): void {
     console.log('Profile data:', this.profile());
     alert('Profile saved successfully!');
+  }
+
+  getSocialLabel(key: string | number | symbol): string {
+    return String(key);
   }
 }
