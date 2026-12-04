@@ -1,39 +1,38 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-
   {
     path: 'login',
-    loadComponent: () =>
-      import('./features/auth/login/login')
-        .then(m => m.Login)
+    loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
   },
 
   {
     path: '',
     loadComponent: () =>
-      import('./features/portal/layout/portal-layout/portal-layout')
-        .then(m => m.PortalLayout),
+      import('./features/portal/layout/portal-layout/portal-layout').then((m) => m.PortalLayout),
 
     children: [
       {
         path: 'dashboard',
         loadComponent: () =>
-          import('./features/portal/dashboard/dashboard')
-            .then(m => m.Dashboard)
+          import('./features/portal/dashboard/dashboard').then((m) => m.Dashboard),
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/portal/components/profile/profile').then((m) => m.Profile),
       },
 
       {
         path: '',
         redirectTo: 'dashboard',
-        pathMatch: 'full'
-      }
-    ]
+        pathMatch: 'full',
+      },
+    ],
   },
 
   {
     path: '**',
-    redirectTo: 'dashboard'
-  }
-
+    redirectTo: 'dashboard',
+  },
 ];
