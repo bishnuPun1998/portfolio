@@ -11,11 +11,9 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import {
-  Experience,
-  ExperiencePayload,
-  ExperienceService,
-} from '../services/experience-service';
+import { Experience, ExperiencePayload, ExperienceService } from '../services/experience-service';
+import { ToastrService } from '@iqx-limited/ngx-toastr';
+import { response } from 'express';
 
 const LIST_ROUTE = '/experience';
 
@@ -38,6 +36,7 @@ export class ExperienceForm implements OnInit {
   private readonly router = inject(Router);
   private readonly experienceService = inject(ExperienceService);
   private readonly destroyRef = inject(DestroyRef);
+  private toastr = inject(ToastrService);
 
   readonly listRoute = LIST_ROUTE;
   readonly employmentTypes = ['Full-time', 'Part-time', 'Internship', 'Contract', 'Freelance'];
@@ -84,6 +83,8 @@ export class ExperienceForm implements OnInit {
     if (this.experienceId) {
       this.experienceService.getExperience(this.experienceId).subscribe({
         next: (res) => {
+          //this.toastr.success(res || 'Login successful!', 'Welcome');
+          console.log('res:', res);
           this.populateForm(res.data);
           this.loading.set(false);
         },
@@ -148,7 +149,9 @@ export class ExperienceForm implements OnInit {
     this.form.markAsDirty();
   }
 
-  isInvalid(name: 'company' | 'position' | 'location' | 'startDate' | 'endDate' | 'displayOrder'): boolean {
+  isInvalid(
+    name: 'company' | 'position' | 'location' | 'startDate' | 'endDate' | 'displayOrder',
+  ): boolean {
     const ctrl = this.form.controls[name];
     return ctrl.invalid && (ctrl.touched || ctrl.dirty);
   }
@@ -189,8 +192,10 @@ export class ExperienceForm implements OnInit {
       : this.experienceService.createExperience(payload);
 
     request$.subscribe({
-      next: () => {
+      next: (res) => {
         this.saving.set(false);
+        this.toastr.success(res.message || 'Experience updated successfully!');
+        console.log('res:', res);
         this.router.navigate([LIST_ROUTE]);
       },
       error: (err) => {
