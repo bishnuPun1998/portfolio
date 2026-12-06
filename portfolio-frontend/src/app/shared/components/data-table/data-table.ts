@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input, OnInit, output, signal } from '@angular/core';
+import { PaginationComponent } from '../pagination/pagination.component';
 
 export interface TableColumn<T> {
   key: keyof T & string;
@@ -14,12 +15,13 @@ export interface TableColumn<T> {
 
 @Component({
   selector: 'app-data-table',
-  imports: [DatePipe],
+  imports: [DatePipe, PaginationComponent],
   templateUrl: './data-table.html',
   styleUrl: './data-table.scss',
 })
-export class DataTable<T extends { _id: string }> {
+export class DataTable<T extends { _id: string }> implements OnInit {
   readonly columns = input.required<TableColumn<T>[]>();
+  readonly api_res = input.required<any>();
   readonly rows = input.required<T[]>();
   readonly loading = input(false);
   readonly emptyMessage = input('No records found.');
@@ -27,6 +29,25 @@ export class DataTable<T extends { _id: string }> {
   readonly edit = output<T>();
   readonly remove = output<T>();
 
+  //pagination
+  totalPages = signal<number>(0);
+  pageLimit = signal<any>(10);
+  page = signal<number>(1);
+
+  onPageChange(page: number) {
+    this.page.set(page);
+    // this.categoryId.set(null);
+    // this.loadProductList();
+  }
+
+  ngOnInit(): void {
+    setTimeout(() => {
+      console.log('api api_res:', this.api_res());
+      this.totalPages.set(this.api_res().count);
+      console.log('row :', this.rows());
+      console.log('data1:', this.columns());
+    }, 3000);
+  }
   text(row: T, col: TableColumn<T>): string {
     if (col.format) return col.format(row);
     const value = row[col.key];

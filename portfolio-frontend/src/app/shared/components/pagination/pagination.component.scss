@@ -1,0 +1,6 @@
+// Styling is inherited from the existing `.dn-pagination` classes in the
+// project's global stylesheet. Add component-scoped overrides here if needed.
+
+.page-item.disabled .page-link {
+  pointer-events: none;
+}

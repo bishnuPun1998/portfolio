@@ -17,13 +17,16 @@ export class Experience implements OnInit {
   private readonly router = inject(Router);
 
   readonly experiences = signal<ExperienceModel[]>([]);
+  readonly api_res = signal<any>([]);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
 
   // Search + filters (reactive controls -> signals)
   readonly searchControl = new FormControl('', { nonNullable: true });
   readonly typeControl = new FormControl('all', { nonNullable: true });
-  readonly statusControl = new FormControl<'all' | 'current' | 'past'>('all', { nonNullable: true });
+  readonly statusControl = new FormControl<'all' | 'current' | 'past'>('all', {
+    nonNullable: true,
+  });
 
   private readonly search = toSignal(this.searchControl.valueChanges, { initialValue: '' });
   private readonly type = toSignal(this.typeControl.valueChanges, { initialValue: 'all' });
@@ -41,7 +44,11 @@ export class Experience implements OnInit {
 
   /** Employment types that actually exist in the data -> filter options */
   readonly employmentTypes = computed(() => [
-    ...new Set(this.experiences().map((e) => e.employmentType).filter(Boolean)),
+    ...new Set(
+      this.experiences()
+        .map((e) => e.employmentType)
+        .filter(Boolean),
+    ),
   ]);
 
   readonly filtered = computed(() => {
@@ -75,6 +82,7 @@ export class Experience implements OnInit {
     this.experienceService.getExperiences().subscribe({
       next: (res) => {
         this.experiences.set(res.data ?? []);
+        this.api_res.set(res);
         this.loading.set(false);
       },
       error: (err) => {

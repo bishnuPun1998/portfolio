@@ -41,6 +41,7 @@
   <app-data-table
     [columns]="columns"
     [rows]="filtered()"
+    [api_res]="api_res()"
     [loading]="loading()"
     emptyMessage="No experience found."
     (edit)="onEdit($event)"

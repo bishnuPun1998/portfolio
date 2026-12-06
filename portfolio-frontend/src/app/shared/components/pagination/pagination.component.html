@@ -1,0 +1,38 @@
+<div class="blog-pagination">
+
+  <button
+    class="bp-btn bp-arrow"
+    (click)="prev($event)"
+    [disabled]="currentPage() === 1"
+    [attr.aria-disabled]="currentPage() === 1"
+    aria-label="Previous page"
+  >
+    <i class="bi bi-arrow-left"></i>
+  </button>
+
+  @for (item of pages(); track $index) {
+    @if (isEllipsis(item)) {
+      <span class="bp-btn">...</span>
+    } @else {
+      <button
+        class="bp-btn"
+        [class.is-active]="item === currentPage()"
+        (click)="goTo(item, $event)"
+        [attr.aria-current]="item === currentPage() ? 'page' : null"
+      >
+        {{ item }}
+      </button>
+    }
+  }
+
+  <button
+    class="bp-btn bp-arrow"
+    (click)="next($event)"
+    [disabled]="currentPage() === totalPages()"
+    [attr.aria-disabled]="currentPage() === totalPages()"
+    aria-label="Next page"
+  >
+    <i class="bi bi-arrow-right"></i>
+  </button>
+
+</div>
