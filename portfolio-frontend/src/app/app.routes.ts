@@ -22,6 +22,16 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/portal/components/profile/profile').then((m) => m.Profile),
       },
+      // {
+      //   path: 'experience',
+      //   loadComponent: () =>
+      //     import('./features/portal/components/experience/experience').then((m) => m.Experience),
+      // },
+      {
+        path: 'experience',
+        loadChildren: () =>
+          import('./features/portal/components/experience/routes/experience.routes').then((m) => m.EXPERIENCE_ROUTES),
+      },
 
       {
         path: '',

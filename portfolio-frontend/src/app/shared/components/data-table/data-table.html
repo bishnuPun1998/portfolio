@@ -1,0 +1,67 @@
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th class="index-col">#</th>
+        @for (col of columns(); track col.key) {
+          <th>{{ col.label }}</th>
+        }
+        <th class="actions-col">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @if (loading()) {
+        <tr>
+          <td class="state-cell" [attr.colspan]="columns().length + 2">Loading...</td>
+        </tr>
+      } @else {
+        @for (row of rows(); track row._id; let i = $index) {
+          <tr>
+            <td class="index-col">{{ i + 1 }}</td>
+
+            @for (col of columns(); track col.key) {
+              <td>
+                @switch (col.type) {
+                  @case ('date') {
+                    @if (date(row, col); as d) {
+                      {{ d | date: 'MMM y' }}
+                    } @else {
+                      {{ col.nullText ?? '-' }}
+                    }
+                  }
+                  @case ('tags') {
+                    <div class="tags">
+                      @for (tag of list(row, col); track tag) {
+                        <span class="tag">{{ tag }}</span>
+                      }
+                    </div>
+                  }
+                  @case ('badge') {
+                    <span class="badge" [class]="'badge badge-' + text(row, col).toLowerCase()">
+                      {{ text(row, col) }}
+                    </span>
+                  }
+                  @default {
+                    {{ text(row, col) }}
+                  }
+                }
+              </td>
+            }
+
+            <td class="actions-col">
+              <button type="button" class="icon-btn edit" title="Edit" aria-label="Edit"
+                (click)="edit.emit(row)">✎</button>
+              <button type="button" class="icon-btn delete" title="Delete" aria-label="Delete"
+                (click)="remove.emit(row)">🗑</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="state-cell" [attr.colspan]="columns().length + 2">{{ emptyMessage() }}</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

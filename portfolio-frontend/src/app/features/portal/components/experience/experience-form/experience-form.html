@@ -1,0 +1,120 @@
+<div class="experience-form-page">
+
+  <div class="page-header">
+    <div>
+      <h1>{{ isEdit ? 'Edit Experience' : 'Add Experience' }}</h1>
+      <p>{{ isEdit ? 'Update the details of this experience.' : 'Add a new work experience.' }}</p>
+    </div>
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+  </div>
+
+  @if (loading()) {
+    <p>Loading experience...</p>
+  } @else {
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="position">Position *</label>
+        <input id="position" type="text" formControlName="position" [class.invalid]="isInvalid('position')" />
+        @if (isInvalid('position')) { <small class="error-text">Position is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="company">Company *</label>
+        <input id="company" type="text" formControlName="company" [class.invalid]="isInvalid('company')" />
+        @if (isInvalid('company')) { <small class="error-text">Company is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="employmentType">Employment Type *</label>
+        <select id="employmentType" formControlName="employmentType">
+          @for (t of employmentTypes; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location *</label>
+        <input id="location" type="text" formControlName="location" [class.invalid]="isInvalid('location')" />
+        @if (isInvalid('location')) { <small class="error-text">Location is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="startDate">Start Date *</label>
+        <input id="startDate" type="date" formControlName="startDate" [class.invalid]="isInvalid('startDate')" />
+        @if (isInvalid('startDate')) { <small class="error-text">Start date is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="endDate">End Date</label>
+        <input id="endDate" type="date" formControlName="endDate" [class.invalid]="isInvalid('endDate')" />
+        @if (isInvalid('endDate')) { <small class="error-text">End date is required.</small> }
+        @if (form.hasError('dateRange')) { <small class="error-text">End date can't be before start date.</small> }
+      </div>
+
+      <div class="form-group full-width checkbox-group">
+        <label class="checkbox">
+          <input type="checkbox" formControlName="isCurrent" />
+          I currently work here
+        </label>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" formControlName="description"></textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Responsibilities</label>
+
+        @for (ctrl of responsibilities.controls; track $index; let i = $index) {
+          <div class="array-row">
+            <input type="text" [formControl]="ctrl" [attr.aria-label]="'Responsibility ' + (i + 1)"
+              placeholder="e.g. Develop REST APIs" />
+            <button type="button" class="btn-remove" (click)="removeResponsibility(i)"
+              aria-label="Remove responsibility">✕</button>
+          </div>
+        }
+
+        <button type="button" class="btn-link" (click)="addResponsibility()">+ Add responsibility</button>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="technologies">Technologies</label>
+        <input id="technologies" type="text" formControlName="technologies"
+          placeholder="Node.js, Express, MongoDB, Angular" />
+        <small class="hint">Separate with commas.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="companyWebsite">Company Website</label>
+        <input id="companyWebsite" type="url" formControlName="companyWebsite" placeholder="https://example.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="displayOrder">Display Order *</label>
+        <input id="displayOrder" type="number" min="0" formControlName="displayOrder"
+          [class.invalid]="isInvalid('displayOrder')" />
+        @if (isInvalid('displayOrder')) { <small class="error-text">Enter a number (0 or more).</small> }
+      </div>
+
+    </div>
+
+    @if (error(); as msg) {
+      <p class="form-message error">{{ msg }}</p>
+    }
+
+    <div class="form-actions">
+      <a class="btn-reset" [routerLink]="listRoute">Cancel</a>
+      <button type="submit" class="btn-save" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : isEdit ? 'Update Experience' : 'Save Experience' }}
+      </button>
+    </div>
+
+  </form>
+  }
+</div>

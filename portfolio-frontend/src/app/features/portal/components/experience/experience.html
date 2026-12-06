@@ -1,0 +1,48 @@
+<div class="experience-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Experience</h1>
+      <p>Manage your work experience.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: search, filter, add -->
+  <section class="toolbar">
+    <div class="search-box">
+      <input type="search" [formControl]="searchControl"
+        placeholder="Search by company, position, location or technology" />
+    </div>
+
+    <select [formControl]="typeControl" aria-label="Filter by employment type">
+      <option value="all">All types</option>
+      @for (t of employmentTypes(); track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+    </select>
+
+    <select [formControl]="statusControl" aria-label="Filter by status">
+      <option value="all">All status</option>
+      <option value="current">Current</option>
+      <option value="past">Past</option>
+    </select>
+
+    <button type="button" class="btn-clear" (click)="clearFilters()">Clear</button>
+
+    <a class="btn-add" routerLink="/experience/add">+ Add Experience</a>
+  </section>
+
+  @if (error(); as msg) {
+    <p class="form-message error">{{ msg }}</p>
+  }
+
+  <!-- SECTION 2: shared table -->
+  <app-data-table
+    [columns]="columns"
+    [rows]="filtered()"
+    [loading]="loading()"
+    emptyMessage="No experience found."
+    (edit)="onEdit($event)"
+    (remove)="onDelete($event)" />
+</div>
