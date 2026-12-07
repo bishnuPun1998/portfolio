@@ -7,6 +7,9 @@ const experienceController =
 // GET all experiences
 router.get('/', experienceController.getAll);
 
+// SEARCH experiences (filter, sort, pagination)
+router.post('/', experienceController.search);
+
 // GET experience by ID
 router.get('/:id', experienceController.getById);
 

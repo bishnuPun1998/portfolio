@@ -19,6 +19,23 @@ class ExperienceController {
         }
     }
 
+        // POST search experiences (filter + sort + pagination)
+    async search(req, res, next) {
+        try {
+            const { items, pagination } =
+                await experienceService.searchExperiences(req.body);
+
+            res.status(200).json({
+                success: true,
+                data: items,
+                pagination
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+
     // GET experience by ID
     async getById(req, res, next) {
         try {

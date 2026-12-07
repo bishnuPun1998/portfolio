@@ -41,6 +41,35 @@ src/app/features/portal/
         ├── topbar.ts
         ├── topbar.html
         └── topbar.css
-        
+
+
+      {
+  "page": 1,
+  "limit": 20,
+  "sort": "DESC",
+  "sort_field": "company",
+  "fields": [
+    { "field": "company", "operator": "contains", "value": "tech" },
+    { "field": "isCurrent", "operator": "matches", "value": "true" }
+  ]
+}  
+sort_field: displayOrder, startDate, endDate, company, position,
+ employmentType, location or createdAt.
+ sort: ASC or DESC,
+fields[].field: company, position, employmentType, location, description, companyWebsite, technologies, responsibilities, isCurrent, startDate or endDate.
+
+//response
+{
+  "success": true,
+  "data": [ ... ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "totalItems": 45,
+    "totalPages": 3,
+    "hasNextPage": true,
+    "hasPrevPage": false
+  }
+}
 admin@example.com
 YourStrongPassword123
