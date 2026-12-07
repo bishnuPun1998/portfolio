@@ -43,12 +43,11 @@ export class DataTable<T extends { _id: string }> implements OnInit {
     // this.loadProductList();
   }
 
-  ngOnInit(): void {
+   ngOnInit(): void {
     setTimeout(() => {
       console.log('api api_res:', this.api_res());
-      this.totalPages.set(this.api_res().count);
-      console.log('row :', this.rows());
-      console.log('data1:', this.columns());
+      this.pageLimit.set(this.api_res().pagination.limit)
+      this.totalPages.set(Math.ceil(this.api_res().pagination.totalItems / this.pageLimit()))
     }, 3000);
   }
   text(row: T, col: TableColumn<T>): string {
