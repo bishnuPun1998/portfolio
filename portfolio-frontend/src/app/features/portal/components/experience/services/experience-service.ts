@@ -24,10 +24,35 @@ export interface Experience {
 
 export type ExperiencePayload = Omit<Experience, '_id' | 'createdAt' | 'updatedAt' | '__v'>;
 
+export type FilterOperator = 'contains' | 'matches';
+
+export interface SearchField {
+  field: string;
+  operator: FilterOperator;
+  value: string;
+}
+
+export interface ExperienceSearchPayload {
+  page: number;
+  limit: number;
+  sort?: 'ASC' | 'DESC';
+  sort_field?: string;
+  fields?: SearchField[];
+}
+
+export interface Pagination {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
+}
+
 export interface ExperienceListResponse {
   success: boolean;
-  count: number;
   data: Experience[];
+  pagination: Pagination;
 }
 
 export interface ExperienceResponse {
@@ -49,6 +74,10 @@ export class ExperienceService {
 
   getExperiences(): Observable<ExperienceListResponse> {
     return this.http.get<ExperienceListResponse>(this.apiUrl);
+  }
+
+  searchExperiences(payload: ExperienceSearchPayload): Observable<ExperienceListResponse> {
+    return this.http.post<ExperienceListResponse>(`${this.apiUrl}`, payload);
   }
 
   getExperience(id: string): Observable<ExperienceResponse> {

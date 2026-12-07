@@ -10,17 +10,23 @@
 
   <!-- SECTION 1: search, filter, add -->
   <section class="toolbar">
+    <select [formControl]="searchFieldControl" aria-label="Search in">
+      <option value="position">Position</option>
+      <option value="company">Company</option>
+      <option value="location">Location</option>
+      <option value="technologies">Technology</option>
+    </select>
+
     <div class="search-box">
-      <input type="search" [formControl]="searchControl"
-        placeholder="Search by company, position, location or technology" />
+      <input type="search" [formControl]="searchControl" placeholder="Search..." />
     </div>
 
-    <select [formControl]="typeControl" aria-label="Filter by employment type">
+    <!-- <select [formControl]="typeControl" aria-label="Filter by employment type">
       <option value="all">All types</option>
       @for (t of employmentTypes(); track t) {
         <option [value]="t">{{ t }}</option>
       }
-    </select>
+    </select> -->
 
     <select [formControl]="statusControl" aria-label="Filter by status">
       <option value="all">All status</option>
@@ -40,7 +46,7 @@
   <!-- SECTION 2: shared table -->
   <app-data-table
     [columns]="columns"
-    [rows]="filtered()"
+    [rows]="experiences()"
     [api_res]="api_res()"
     [loading]="loading()"
     emptyMessage="No experience found."
