@@ -44,6 +44,7 @@
     [api_res]="api_res()"
     [loading]="loading()"
     emptyMessage="No experience found."
+    (page_change)="on_page($event)"
     (edit)="onEdit($event)"
     (remove)="onDelete($event)" />
 </div>

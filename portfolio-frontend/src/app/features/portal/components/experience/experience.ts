@@ -116,4 +116,8 @@ export class Experience implements OnInit {
       },
     });
   }
+  on_page(page: any) {
+    console.log('pg:', page);
+    this.loadExperiences();
+  }
 }

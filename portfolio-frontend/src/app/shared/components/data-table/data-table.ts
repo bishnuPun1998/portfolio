@@ -31,11 +31,14 @@ export class DataTable<T extends { _id: string }> implements OnInit {
 
   //pagination
   totalPages = signal<number>(0);
-  pageLimit = signal<any>(10);
+  pageLimit = signal<any>(1);
   page = signal<number>(1);
+  page_change = output<number>();
 
   onPageChange(page: number) {
+    console.log('page:', page);
     this.page.set(page);
+    this.page_change.emit(page);
     // this.categoryId.set(null);
     // this.loadProductList();
   }
