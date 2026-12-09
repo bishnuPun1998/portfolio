@@ -1,0 +1,107 @@
+<div class="certificate-form-page">
+
+  <div class="page-header">
+    <div>
+      <h1>{{ isEdit ? 'Edit Certificate' : 'Add Certificate' }}</h1>
+      <p>{{ isEdit ? 'Update the details of this certificate.' : 'Add a new certificate or credential.' }}</p>
+    </div>
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+  </div>
+
+  @if (loading()) {
+    <p>Loading certificate...</p>
+  } @else {
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input id="title" type="text" formControlName="title" placeholder="Full Stack Web Development"
+          [class.invalid]="isInvalid('title')" />
+        @if (isInvalid('title')) { <small class="error-text">Title is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="issuer">Issuer *</label>
+        <input id="issuer" type="text" formControlName="issuer" placeholder="XYZ Training Institute"
+          [class.invalid]="isInvalid('issuer')" />
+        @if (isInvalid('issuer')) { <small class="error-text">Issuer is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="credentialId">Credential ID</label>
+        <input id="credentialId" type="text" formControlName="credentialId" placeholder="CERT-2026-001" />
+      </div>
+
+      <div class="form-group">
+        <label for="credentialUrl">Credential URL</label>
+        <input id="credentialUrl" type="url" formControlName="credentialUrl"
+          placeholder="https://example.com/verify" [class.invalid]="isInvalid('credentialUrl')" />
+        @if (isInvalid('credentialUrl')) { <small class="error-text">Enter a valid URL starting with http(s)://</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="issueDate">Issue Date *</label>
+        <input id="issueDate" type="date" formControlName="issueDate" [class.invalid]="isInvalid('issueDate')" />
+        @if (isInvalid('issueDate')) { <small class="error-text">Issue date is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="expiryDate">Expiry Date</label>
+        <input id="expiryDate" type="date" formControlName="expiryDate" [class.invalid]="isInvalid('expiryDate')" />
+        @if (isInvalid('expiryDate')) { <small class="error-text">Expiry date is required (or tick "does not expire").</small> }
+        @if (form.hasError('dateRange')) { <small class="error-text">Expiry date can't be before the issue date.</small> }
+      </div>
+
+      <div class="form-group full-width checkbox-group">
+        <label class="checkbox">
+          <input type="checkbox" formControlName="doesNotExpire" />
+          This certificate does not expire
+        </label>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" formControlName="description"></textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label for="skills">Skills</label>
+        <input id="skills" type="text" formControlName="skills"
+          placeholder="JavaScript, Node.js, Express, MongoDB" />
+        <small class="hint">Separate with commas.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="certificateImage">Certificate Image URL</label>
+        <input id="certificateImage" type="url" formControlName="certificateImage"
+          placeholder="https://.../certificate.png" [class.invalid]="isInvalid('certificateImage')" />
+        @if (isInvalid('certificateImage')) { <small class="error-text">Enter a valid URL starting with http(s)://</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="displayOrder">Display Order</label>
+        <input id="displayOrder" type="number" min="0" formControlName="displayOrder"
+          [class.invalid]="isInvalid('displayOrder')" />
+        @if (isInvalid('displayOrder')) { <small class="error-text">Enter a number (0 or more).</small> }
+        <small class="hint">Optional. Lower numbers appear first.</small>
+      </div>
+
+    </div>
+
+    @if (error(); as msg) {
+      <p class="form-message error">{{ msg }}</p>
+    }
+
+    <div class="form-actions">
+      <a class="btn-reset" [routerLink]="listRoute">Cancel</a>
+      <button type="submit" class="btn-save" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : isEdit ? 'Update Certificate' : 'Save Certificate' }}
+      </button>
+    </div>
+
+  </form>
+  }
+</div>

@@ -1,0 +1,61 @@
+<div class="certificates-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Certificates</h1>
+      <p>Manage your certifications and credentials.</p>
+    </div>
+  </div>
+
+  <!-- Search, filter, add -->
+  <section class="toolbar">
+    <select [formControl]="searchFieldControl" aria-label="Search in">
+      <option value="title">Title</option>
+      <option value="issuer">Issuer</option>
+      <option value="credentialId">Credential ID</option>
+      <option value="skills">Skill</option>
+    </select>
+
+    <div class="search-box">
+      <input type="search" [formControl]="searchControl" placeholder="Search..." />
+    </div>
+
+    <select id="sortField" [value]="sortField() ?? ''" (change)="onSortFieldChange($any($event.target).value)"
+      aria-label="Sort by">
+      @for (o of sortOptions; track o.value) {
+      <option [value]="o.value">{{ o.label }}</option>
+      }
+    </select>
+
+    <button type="button" class="btn-clear" (click)="toggleSortDir()" [disabled]="!sortField()"
+      [attr.aria-label]="'Sort direction: ' + sortDirLabel()">
+      {{ sortDir() === 'ASC' ? '↑' : '↓' }} {{ sortDirLabel() }}
+    </button>
+
+    <select [value]="limit()" (change)="onLimitChange($any($event.target).value)" aria-label="Rows per page">
+      @for (n of pageSizes; track n) {
+      <option [value]="n" [selected]="n === limit()">{{ n }}</option>
+      }
+    </select>
+
+    <select [formControl]="expiryControl" aria-label="Filter by expiry">
+      <option value="all">All certificates</option>
+      <option value="never">Never expires</option>
+      <option value="expires">Has expiry date</option>
+    </select>
+
+    <button type="button" class="btn-clear" (click)="clearFilters()">Clear</button>
+
+    <a class="btn-add" routerLink="/certificates/add">+ Add Certificate</a>
+  </section>
+
+  @if (error(); as msg) {
+  <p class="form-message error">{{ msg }}</p>
+  }
+
+  <!-- Shared table -->
+  <app-data-table [columns]="columns" [rows]="certificates()" [api_res]="api_res()" [loading]="loading()"
+    emptyMessage="No certificates found." (page_change)="on_page($event)" (edit)="onEdit($event)"
+    (remove)="onDelete($event)" (view)="onView($event)" />
+</div>

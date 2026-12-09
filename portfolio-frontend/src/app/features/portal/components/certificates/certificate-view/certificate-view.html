@@ -1,0 +1,107 @@
+<div class="certificate-view-page">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+
+    @if (certificate(); as c) {
+      <div class="header-actions">
+        <a class="btn-edit" [routerLink]="['/certificates/edit', c._id]">Edit</a>
+        <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="state-card" role="status">Loading certificate...</div>
+  } @else if (error() && !certificate()) {
+    <div class="state-card state-error" role="alert">
+      <p>{{ error() }}</p>
+      <a class="btn-edit" [routerLink]="listRoute">Back to list</a>
+    </div>
+  } @else if (certificate(); as c) {
+
+    @if (error(); as msg) {
+      <p class="form-message error" role="alert">{{ msg }}</p>
+    }
+
+    <!-- Hero -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1>{{ c.title.trim() }}</h1>
+          <p class="issuer">{{ c.issuer }}</p>
+        </div>
+
+        <div class="badges">
+          <span class="badge" [class.badge-valid]="validity() === 'valid'"
+            [class.badge-expired]="validity() === 'expired'" [class.badge-none]="validity() === 'none'">
+            {{ validityLabel() }}
+          </span>
+        </div>
+      </div>
+
+      @if (c.credentialUrl) {
+        <div class="links">
+          <a class="btn-link-primary" [href]="c.credentialUrl" target="_blank" rel="noopener noreferrer">
+            Verify credential ↗
+          </a>
+        </div>
+      }
+
+      <dl class="meta">
+        <div class="meta-item">
+          <dt>Issued</dt>
+          <dd>{{ c.issueDate | date: 'MMM d, y' }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Expires</dt>
+          <dd>{{ c.doesNotExpire || !c.expiryDate ? 'Never' : (c.expiryDate | date: 'MMM d, y') }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Credential ID</dt>
+          <dd>{{ c.credentialId || '—' }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Display order</dt>
+          <dd>{{ c.displayOrder }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Certificate image -->
+    @if (c.certificateImage) {
+      <section class="card">
+        <h2>Certificate</h2>
+        <img class="preview" [src]="c.certificateImage" [alt]="c.title.trim() + ' certificate'" />
+      </section>
+    }
+
+    <!-- Description -->
+    @if (c.description) {
+      <section class="card">
+        <h2>About this certificate</h2>
+        <p class="description">{{ c.description }}</p>
+      </section>
+    }
+
+    <!-- Skills -->
+    @if (c.skills?.length) {
+      <section class="card">
+        <h2>Skills covered</h2>
+        <div class="chips">
+          @for (skill of c.skills; track skill) {
+            <span class="chip">{{ skill }}</span>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Record info -->
+    <p class="record-info">
+      Created {{ c.createdAt | date: 'medium' }} · Last updated {{ c.updatedAt | date: 'medium' }}
+    </p>
+  }
+</div>
