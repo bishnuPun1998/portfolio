@@ -3,6 +3,20 @@ const router = express.Router();
 
 const educationController = require('../controllers/educationController');
 
+const isSearchRequest = (req, res, next) => {
+  const searchKeys = ['page', 'limit', 'sort', 'sort_field', 'fields'];
+  const body = req.body || {};
+
+  if (searchKeys.some (key => key in body)) {
+    return next (); // run the search handler below
+  }
+  return next ('route'); // skip to the next POST '/' (create)
+};
+
+// SEARCH experiences (filter, sort, pagination)
+router.post ('/', isSearchRequest, educationController.search);
+
+
 router.get('/', educationController.getAll);
 router.get('/:id', educationController.getById);
 
