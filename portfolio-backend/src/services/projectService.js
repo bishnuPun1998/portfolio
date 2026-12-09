@@ -53,50 +53,71 @@ function toPositiveInt (value, fallback) {
 }
 
 // Turns one { field, operator, value } into a MongoDB condition
-function buildCondition({field, operator, value}) {
+function buildCondition({ field, operator, value }) {
   const type = FILTER_FIELDS[field];
 
   if (!type) {
-    throw badRequest (`Cannot filter by '${field}'`);
+    throw badRequest(`Cannot filter by '${field}'`);
   }
 
-  if (!OPERATORS.includes (operator)) {
-    throw badRequest (
-      `Invalid operator '${operator}'. Use: ${OPERATORS.join (', ')}`
+  if (!OPERATORS.includes(operator)) {
+    throw badRequest(
+      `Invalid operator '${operator}'. Use: ${OPERATORS.join(', ')}`
     );
   }
 
   if (type === 'string' || type === 'array') {
-    const text = escapeRegex (String (value).trim ());
+    const text = escapeRegex(String(value).trim());
     const pattern = operator === 'contains' ? text : `^${text}$`;
-    // On array fields Mongo applies the regex to each element
-    return {[field]: {$regex: pattern, $options: 'i'}};
+
+    return {
+      [field]: {
+        $regex: pattern,
+        $options: 'i'
+      }
+    };
   }
 
   if (operator !== 'matches') {
-    throw badRequest (`'${field}' only supports the 'matches' operator`);
+    throw badRequest(`'${field}' only supports the 'matches' operator`);
   }
 
   if (type === 'boolean') {
-    const v = String (value).toLowerCase ();
+    const v = String(value).toLowerCase();
+
     if (v !== 'true' && v !== 'false') {
-      throw badRequest (`'${field}' value must be true or false`);
+      throw badRequest(`'${field}' value must be true or false`);
     }
-    return {[field]: v === 'true'};
+
+    return { [field]: v === 'true' };
   }
 
-  // date: match the whole day (UTC)
-  const day = new Date (value);
-  if (isNaN (day.getTime ())) {
-    throw badRequest (`'${field}' value must be a valid date`);
+  if (type === 'date') {
+    // Allow filtering for certificates with no expiry date
+    if (String(value).toLowerCase() === 'null') {
+      return { [field]: null };
+    }
+
+    const day = new Date(value);
+
+    if (isNaN(day.getTime())) {
+      throw badRequest(`'${field}' value must be a valid date or null`);
+    }
+
+    const start = new Date(
+      Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate())
+    );
+
+    const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
+
+    return {
+      [field]: {
+        $gte: start,
+        $lt: end
+      }
+    };
   }
-  const start = new Date (
-    Date.UTC (day.getUTCFullYear (), day.getUTCMonth (), day.getUTCDate ())
-  );
-  const end = new Date (start.getTime () + 24 * 60 * 60 * 1000);
-  return {[field]: {$gte: start, $lt: end}};
 }
-
 function buildFilter (fields) {
   if (fields === undefined || fields === null) return {};
 
