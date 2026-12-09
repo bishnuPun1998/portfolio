@@ -29,11 +29,11 @@ export class Experience implements OnInit {
 
   // Pagination + sorting state (sent to the backend)
   readonly page = signal(1);
-   readonly limit = signal(20);
-   readonly sortField = signal<string | null>(null); // e.g. 'company'
-   readonly sortDir = signal<'ASC' | 'DESC'>('ASC');
+  readonly limit = signal(20);
+  readonly sortField = signal<string | null>(null); // e.g. 'company'
+  readonly sortDir = signal<'ASC' | 'DESC'>('ASC');
 
-  readonly pageSizes = [2,10, 20, 50, 100];
+  readonly pageSizes = [2, 10, 20, 50, 100];
 
   readonly sortOptions = [
     { value: '', label: 'Default order', kind: 'text' },
@@ -187,6 +187,9 @@ export class Experience implements OnInit {
 
   onEdit(item: ExperienceModel): void {
     this.router.navigate(['/experience/edit', item._id]);
+  }
+  onView(item: ExperienceModel): void {
+    this.router.navigate(['/experience', item._id]);
   }
 
   onDelete(item: ExperienceModel): void {

@@ -28,6 +28,7 @@ export class DataTable<T extends { _id: string }> implements OnInit {
 
   readonly edit = output<T>();
   readonly remove = output<T>();
+  readonly view = output<T>();
 
   //pagination
   totalPages = signal<number>(0);
@@ -43,7 +44,7 @@ export class DataTable<T extends { _id: string }> implements OnInit {
     // this.loadProductList();
   }
 
-   ngOnInit(): void {
+  ngOnInit(): void {
     setTimeout(() => {
       console.log('api api_res:', this.api_res());
       this.pageLimit.set(this.api_res().pagination.limit)

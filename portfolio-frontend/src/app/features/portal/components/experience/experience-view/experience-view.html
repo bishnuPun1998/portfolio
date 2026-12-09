@@ -1,0 +1,114 @@
+<div class="experience-view-page">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+
+    @if (experience(); as e) {
+      <div class="header-actions">
+        <a class="btn-edit" [routerLink]="['/experience/edit', e._id]">Edit</a>
+        <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="state-card" role="status">Loading experience...</div>
+  } @else if (error() && !experience()) {
+    <div class="state-card state-error" role="alert">
+      <p>{{ error() }}</p>
+      <a class="btn-edit" [routerLink]="listRoute">Back to list</a>
+    </div>
+  } @else if (experience(); as e) {
+
+    @if (error(); as msg) {
+      <p class="form-message error" role="alert">{{ msg }}</p>
+    }
+
+    <!-- Hero -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1>{{ e.position }}</h1>
+          <p class="company">
+            @if (e.companyWebsite) {
+              <a [href]="e.companyWebsite" target="_blank" rel="noopener noreferrer">
+                {{ e.company }} ↗
+              </a>
+            } @else {
+              {{ e.company }}
+            }
+          </p>
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-type">{{ e.employmentType }}</span>
+          <span class="badge" [class.badge-current]="isPresent()" [class.badge-past]="!isPresent()">
+            {{ isPresent() ? 'Current' : 'Past' }}
+          </span>
+        </div>
+      </div>
+
+      <dl class="meta">
+        <div class="meta-item">
+          <dt>Location</dt>
+          <dd>{{ e.location || '—' }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Period</dt>
+          <dd>
+            {{ e.startDate | date: 'MMM y' }} –
+            {{ isPresent() ? 'Present' : (e.endDate | date: 'MMM y') }}
+          </dd>
+        </div>
+        <div class="meta-item">
+          <dt>Duration</dt>
+          <dd>{{ duration() }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Display order</dt>
+          <dd>{{ e.displayOrder }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Description -->
+    @if (e.description) {
+      <section class="card">
+        <h2>About this role</h2>
+        <p class="description">{{ e.description }}</p>
+      </section>
+    }
+
+    <!-- Responsibilities -->
+    @if (e.responsibilities?.length) {
+      <section class="card">
+        <h2>Responsibilities</h2>
+        <ul class="responsibilities">
+          @for (item of e.responsibilities; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Technologies -->
+    @if (e.technologies?.length) {
+      <section class="card">
+        <h2>Technologies</h2>
+        <div class="chips">
+          @for (tech of e.technologies; track tech) {
+            <span class="chip">{{ tech }}</span>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Record info -->
+    <p class="record-info">
+      Created {{ e.createdAt | date: 'medium' }} · Last updated {{ e.updatedAt | date: 'medium' }}
+    </p>
+  }
+</div>

@@ -50,6 +50,9 @@
         }
 
         <td class="actions-col">
+          <button type="button" class="icon-btn view" title="View" aria-label="View" (click)="view.emit(row)">
+            👁
+          </button>
           <button type="button" class="icon-btn edit" title="Edit" aria-label="Edit" (click)="edit.emit(row)">✎</button>
           <button type="button" class="icon-btn delete" title="Delete" aria-label="Delete"
             (click)="remove.emit(row)">🗑</button>

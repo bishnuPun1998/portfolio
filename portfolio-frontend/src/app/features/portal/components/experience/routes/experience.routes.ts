@@ -18,11 +18,11 @@ export const EXPERIENCE_ROUTES: Routes = [
     loadComponent: () =>
       import('../experience-form/experience-form').then((m) => m.ExperienceForm),
   },
-//   {
-//     // keep this LAST, otherwise ":id" would match "add"
-//     path: ':id',
-//     title: 'Experience Details',
-//     loadComponent: () =>
-//       import('../experience-view/experience-view').then((m) => m.ExperienceView),
-//   },
+  {
+    // keep this LAST, otherwise ":id" would match "add"
+    path: ':id',
+    title: 'Experience Details',
+    loadComponent: () =>
+      import('../experience-view/experience-view').then((m) => m.ExperienceView),
+  },
 ];
