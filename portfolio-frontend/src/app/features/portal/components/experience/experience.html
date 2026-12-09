@@ -8,7 +8,8 @@
     </div>
   </div>
 
-  <!-- SECTION 1: search, filter, add -->
+
+  <!-- SECTION 2: search, filter, add -->
   <section class="toolbar">
     <select [formControl]="searchFieldControl" aria-label="Search in">
       <option value="position">Position</option>
@@ -28,6 +29,30 @@
       }
     </select> -->
 
+    <!-- <div class="sort-box">
+      <label for="sortField">Sort by</label> -->
+    <select id="sortField" [value]="sortField() ?? ''" (change)="onSortFieldChange($any($event.target).value)">
+      @for (o of sortOptions; track o.value) {
+      <option [value]="o.value">{{ o.label }}</option>
+      }
+    </select>
+
+    <button type="button" class="btn-clear" (click)="toggleSortDir()" [disabled]="!sortField()"
+      [attr.aria-label]="'Sort direction: ' + sortDirLabel()">
+      {{ sortDir() === 'ASC' ? '↑' : '↓' }} {{ sortDirLabel() }}
+    </button>
+    <!-- </div> -->
+
+    <!-- <label class="sortField">
+      Rows per page -->
+    <select [value]="limit()" (change)="onLimitChange($any($event.target).value)" aria-label="Filter by status">
+      @for (n of pageSizes; track n) {
+      <option [value]="n" [selected]="n === limit()">{{ n }}</option>
+      }
+    </select>
+    <!-- </label> -->
+
+
     <select [formControl]="statusControl" aria-label="Filter by status">
       <option value="all">All status</option>
       <option value="current">Current</option>
@@ -40,17 +65,11 @@
   </section>
 
   @if (error(); as msg) {
-    <p class="form-message error">{{ msg }}</p>
+  <p class="form-message error">{{ msg }}</p>
   }
 
-  <!-- SECTION 2: shared table -->
-  <app-data-table
-    [columns]="columns"
-    [rows]="experiences()"
-    [api_res]="api_res()"
-    [loading]="loading()"
-    emptyMessage="No experience found."
-    (page_change)="on_page($event)"
-    (edit)="onEdit($event)"
+  <!-- SECTION 3: shared table -->
+  <app-data-table [columns]="columns" [rows]="experiences()" [api_res]="api_res()" [loading]="loading()"
+    emptyMessage="No experience found." (page_change)="on_page($event)" (edit)="onEdit($event)"
     (remove)="onDelete($event)" />
 </div>

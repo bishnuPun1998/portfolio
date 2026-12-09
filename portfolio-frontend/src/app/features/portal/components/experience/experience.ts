@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -29,9 +29,47 @@ export class Experience implements OnInit {
 
   // Pagination + sorting state (sent to the backend)
   readonly page = signal(1);
-  readonly limit = signal(20);
-  readonly sortField = signal<string | null>(null); // e.g. 'company'
-  readonly sortDir = signal<'ASC' | 'DESC'>('ASC');
+   readonly limit = signal(20);
+   readonly sortField = signal<string | null>(null); // e.g. 'company'
+   readonly sortDir = signal<'ASC' | 'DESC'>('ASC');
+
+  readonly pageSizes = [2,10, 20, 50, 100];
+
+  readonly sortOptions = [
+    { value: '', label: 'Default order', kind: 'text' },
+    { value: 'startDate', label: 'Start date', kind: 'date' },
+    { value: 'endDate', label: 'End date', kind: 'date' },
+    { value: 'company', label: 'Company', kind: 'text' },
+    { value: 'position', label: 'Position', kind: 'text' },
+    { value: 'location', label: 'Location', kind: 'text' },
+    { value: 'employmentType', label: 'Employment type', kind: 'text' },
+  ];
+
+  readonly sortDirLabel = computed(() => {
+    const kind = this.sortOptions.find(o => o.value === this.sortField())?.kind;
+    const asc = this.sortDir() === 'ASC';
+    return kind === 'date'
+      ? (asc ? 'Oldest first' : 'Newest first')
+      : (asc ? 'A–Z' : 'Z–A');
+  });
+
+  onSortFieldChange(value: string): void {
+    this.sortField.set(value || null);
+    this.page.set(1);
+    this.loadExperiences();
+  }
+
+  toggleSortDir(): void {
+    this.sortDir.update(d => (d === 'ASC' ? 'DESC' : 'ASC'));
+    this.page.set(1);
+    this.loadExperiences();
+  }
+
+  onLimitChange(value: string | number): void {
+    this.limit.set(Number(value));
+    this.page.set(1);
+    this.loadExperiences();
+  }
 
   // Search + filters
   readonly searchControl = new FormControl('', { nonNullable: true });
