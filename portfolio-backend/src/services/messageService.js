@@ -1,0 +1,167 @@
+
+const mongoose = require('mongoose');
+const messageRepository = require('../repositories/messageRepository');
+
+class MessageService {
+
+  // Common error helper
+  createError(message, statusCode) {
+    const error = new Error(message);
+    error.statusCode = statusCode;
+    return error;
+  }
+
+  // Validate MongoDB ID
+  validateId(id) {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      throw this.createError('Invalid message ID', 400);
+    }
+  }
+
+  // Create a new message
+  async createMessage(data) {
+    return messageRepository.create({
+      name: data.name,
+      email: data.email,
+      subject: data.subject,
+      message: data.message,
+    });
+  }
+
+  // Get all messages with pagination and filters
+  async getAllMessages(query = {}) {
+    const page = Math.max(1, parseInt(query.page, 10) || 1);
+    const limit = Math.min(
+      100,
+      Math.max(1, parseInt(query.limit, 10) || 10)
+    );
+
+    const filter = {
+      isDeleted: false,
+    };
+
+    if (query.status) {
+      if (!['unread', 'read', 'archived'].includes(query.status)) {
+        throw this.createError('Invalid message status', 400);
+      }
+
+      filter.status = query.status;
+    }
+
+    if (query.search) {
+      const search = query.search.trim();
+
+      if (search.length > 100) {
+        throw this.createError('Search term is too long', 400);
+      }
+
+      if (search) {
+        const regex = new RegExp(
+          search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+          'i'
+        );
+
+        filter.$or = [
+          { name: regex },
+          { email: regex },
+          { subject: regex },
+          { message: regex },
+        ];
+      }
+    }
+
+    const skip = (page - 1) * limit;
+
+    const [messages, total] = await Promise.all([
+      messageRepository.findAll(filter, { skip, limit }),
+      messageRepository.count(filter),
+    ]);
+
+    return {
+      messages,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+
+  // Get single message
+  async getMessageById(id) {
+    this.validateId(id);
+
+    const message = await messageRepository.findById(id);
+
+    if (!message) {
+      throw this.createError('Message not found', 404);
+    }
+
+    return message;
+  }
+
+  // Mark as read
+  async markAsRead(id) {
+    this.validateId(id);
+
+    const message = await messageRepository.update(id, {
+      status: 'read',
+    });
+
+    if (!message) {
+      throw this.createError('Message not found', 404);
+    }
+
+    return message;
+  }
+
+  // Archive message
+  async archiveMessage(id) {
+    this.validateId(id);
+
+    const message = await messageRepository.update(id, {
+      status: 'archived',
+    });
+
+    if (!message) {
+      throw this.createError('Message not found', 404);
+    }
+
+    return message;
+  }
+
+  // Delete message
+  async deleteMessage(id) {
+    this.validateId(id);
+
+    const message = await messageRepository.delete(id);
+
+    if (!message) {
+      throw this.createError('Message not found', 404);
+    }
+
+    return message;
+  }
+
+  // Inbox statistics
+  async getMessageStats() {
+    const stats = await messageRepository.getStats();
+
+    const result = {
+      total: 0,
+      unread: 0,
+      read: 0,
+      archived: 0,
+    };
+
+    stats.forEach(item => {
+      result[item._id] = item.count;
+      result.total += item.count;
+    });
+
+    return result;
+  }
+}
+
+module.exports = new MessageService();
