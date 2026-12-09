@@ -1,0 +1,102 @@
+<div class="education-view-page">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+
+    @if (education(); as e) {
+      <div class="header-actions">
+        <a class="btn-edit" [routerLink]="['/education/edit', e._id]">Edit</a>
+        <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="state-card" role="status">Loading education...</div>
+  } @else if (error() && !education()) {
+    <div class="state-card state-error" role="alert">
+      <p>{{ error() }}</p>
+      <a class="btn-edit" [routerLink]="listRoute">Back to list</a>
+    </div>
+  } @else if (education(); as e) {
+
+    @if (error(); as msg) {
+      <p class="form-message error" role="alert">{{ msg }}</p>
+    }
+
+    <!-- Hero -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1>{{ e.degree }}@if (e.fieldOfStudy) { <span class="field"> in {{ e.fieldOfStudy }}</span> }</h1>
+          <p class="institution">
+            @if (e.institutionWebsite) {
+              <a [href]="e.institutionWebsite" target="_blank" rel="noopener noreferrer">
+                {{ e.institution }} ↗
+              </a>
+            } @else {
+              {{ e.institution }}
+            }
+          </p>
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-type">{{ e.degree }}</span>
+          <span class="badge" [class.badge-current]="isPresent()" [class.badge-past]="!isPresent()">
+            {{ isPresent() ? 'Studying' : 'Completed' }}
+          </span>
+        </div>
+      </div>
+
+      <dl class="meta">
+        <div class="meta-item">
+          <dt>Location</dt>
+          <dd>{{ e.location || '—' }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Period</dt>
+          <dd>
+            {{ e.startDate | date: 'MMM y' }} –
+            {{ isPresent() ? 'Present' : (e.endDate | date: 'MMM y') }}
+          </dd>
+        </div>
+        <div class="meta-item">
+          <dt>Duration</dt>
+          <dd>{{ duration() }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Grade</dt>
+          <dd>{{ e.grade || '—' }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Description -->
+    @if (e.description) {
+      <section class="card">
+        <h2>About this education</h2>
+        <p class="description">{{ e.description }}</p>
+      </section>
+    }
+
+    <!-- Achievements -->
+    @if (e.achievements?.length) {
+      <section class="card">
+        <h2>Achievements</h2>
+        <ul class="achievements">
+          @for (item of e.achievements; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Record info -->
+    <p class="record-info">
+      Display order {{ e.displayOrder }} · Created {{ e.createdAt | date: 'medium' }} · Last updated {{ e.updatedAt | date: 'medium' }}
+    </p>
+  }
+</div>

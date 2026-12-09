@@ -1,0 +1,122 @@
+<div class="education-form-page">
+
+  <div class="page-header">
+    <div>
+      <h1>{{ isEdit ? 'Edit Education' : 'Add Education' }}</h1>
+      <p>{{ isEdit ? 'Update the details of this education.' : 'Add a new education entry.' }}</p>
+    </div>
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+  </div>
+
+  @if (loading()) {
+    <p>Loading education...</p>
+  } @else {
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="institution">Institution *</label>
+        <input id="institution" type="text" formControlName="institution" placeholder="Pokhara University"
+          [class.invalid]="isInvalid('institution')" />
+        @if (isInvalid('institution')) { <small class="error-text">Institution is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="degree">Degree *</label>
+        <select id="degree" formControlName="degree">
+          @for (d of degrees; track d) {
+            <option [value]="d">{{ d }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fieldOfStudy">Field of Study *</label>
+        <input id="fieldOfStudy" type="text" formControlName="fieldOfStudy" placeholder="Computer Science"
+          [class.invalid]="isInvalid('fieldOfStudy')" />
+        @if (isInvalid('fieldOfStudy')) { <small class="error-text">Field of study is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input id="location" type="text" formControlName="location" placeholder="Kathmandu, Nepal" />
+      </div>
+
+      <div class="form-group">
+        <label for="startDate">Start Date *</label>
+        <input id="startDate" type="date" formControlName="startDate" [class.invalid]="isInvalid('startDate')" />
+        @if (isInvalid('startDate')) { <small class="error-text">Start date is required.</small> }
+      </div>
+
+      <div class="form-group">
+        <label for="endDate">End Date</label>
+        <input id="endDate" type="date" formControlName="endDate" [class.invalid]="isInvalid('endDate')" />
+        @if (isInvalid('endDate')) { <small class="error-text">End date is required (or tick "currently studying").</small> }
+        @if (form.hasError('dateRange')) { <small class="error-text">End date can't be before start date.</small> }
+      </div>
+
+      <div class="form-group full-width checkbox-group">
+        <label class="checkbox">
+          <input type="checkbox" formControlName="isCurrent" />
+          I am currently studying here
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="grade">Grade</label>
+        <input id="grade" type="text" formControlName="grade" placeholder="3.6 GPA" />
+      </div>
+
+      <div class="form-group">
+        <label for="institutionWebsite">Institution Website</label>
+        <input id="institutionWebsite" type="url" formControlName="institutionWebsite"
+          placeholder="https://example.com" [class.invalid]="isInvalid('institutionWebsite')" />
+        @if (isInvalid('institutionWebsite')) { <small class="error-text">Enter a valid URL starting with http(s)://</small> }
+      </div>
+
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" formControlName="description"></textarea>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Achievements</label>
+
+        @for (ctrl of achievements.controls; track $index; let i = $index) {
+          <div class="array-row">
+            <input type="text" [formControl]="ctrl" [attr.aria-label]="'Achievement ' + (i + 1)"
+              placeholder="e.g. Won the university hackathon" />
+            <button type="button" class="btn-remove" (click)="removeAchievement(i)"
+              aria-label="Remove achievement">✕</button>
+          </div>
+        }
+
+        <button type="button" class="btn-link" (click)="addAchievement()">+ Add achievement</button>
+      </div>
+
+      <div class="form-group">
+        <label for="displayOrder">Display Order</label>
+        <input id="displayOrder" type="number" min="0" formControlName="displayOrder"
+          [class.invalid]="isInvalid('displayOrder')" />
+        @if (isInvalid('displayOrder')) { <small class="error-text">Enter a number (0 or more).</small> }
+        <small class="hint">Optional. Lower numbers appear first.</small>
+      </div>
+
+    </div>
+
+    @if (error(); as msg) {
+      <p class="form-message error">{{ msg }}</p>
+    }
+
+    <div class="form-actions">
+      <a class="btn-reset" [routerLink]="listRoute">Cancel</a>
+      <button type="submit" class="btn-save" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : isEdit ? 'Update Education' : 'Save Education' }}
+      </button>
+    </div>
+
+  </form>
+  }
+</div>

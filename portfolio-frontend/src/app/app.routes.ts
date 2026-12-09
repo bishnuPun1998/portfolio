@@ -44,6 +44,12 @@ export const routes: Routes = [
       },
 
       {
+        path: 'education',
+        loadChildren: () =>
+          import('./features/portal/components/education/routes/education.routes').then((m) => m.EDUCATION_ROUTES),
+      },
+
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

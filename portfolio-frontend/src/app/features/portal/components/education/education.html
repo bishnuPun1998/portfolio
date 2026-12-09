@@ -1,0 +1,68 @@
+<div class="education-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Education</h1>
+      <p>Manage your academic background.</p>
+    </div>
+  </div>
+
+  <!-- Search, filter, add -->
+  <section class="toolbar">
+    <select [formControl]="searchFieldControl" aria-label="Search in">
+      <option value="institution">Institution</option>
+      <option value="degree">Degree</option>
+      <option value="fieldOfStudy">Field of study</option>
+      <option value="location">Location</option>
+    </select>
+
+    <div class="search-box">
+      <input type="search" [formControl]="searchControl" placeholder="Search..." />
+    </div>
+
+    <select id="sortField" [value]="sortField() ?? ''" (change)="onSortFieldChange($any($event.target).value)"
+      aria-label="Sort by">
+      @for (o of sortOptions; track o.value) {
+      <option [value]="o.value">{{ o.label }}</option>
+      }
+    </select>
+
+    <button type="button" class="btn-clear" (click)="toggleSortDir()" [disabled]="!sortField()"
+      [attr.aria-label]="'Sort direction: ' + sortDirLabel()">
+      {{ sortDir() === 'ASC' ? '↑' : '↓' }} {{ sortDirLabel() }}
+    </button>
+
+    <select [value]="limit()" (change)="onLimitChange($any($event.target).value)" aria-label="Rows per page">
+      @for (n of pageSizes; track n) {
+      <option [value]="n" [selected]="n === limit()">{{ n }}</option>
+      }
+    </select>
+
+    <select [formControl]="degreeControl" aria-label="Filter by degree">
+      <option value="all">All degrees</option>
+      @for (d of degrees; track d) {
+      <option [value]="d">{{ d }}</option>
+      }
+    </select>
+
+    <select [formControl]="statusControl" aria-label="Filter by status">
+      <option value="all">All status</option>
+      <option value="current">Studying</option>
+      <option value="completed">Completed</option>
+    </select>
+
+    <button type="button" class="btn-clear" (click)="clearFilters()">Clear</button>
+
+    <a class="btn-add" routerLink="/education/add">+ Add Education</a>
+  </section>
+
+  @if (error(); as msg) {
+  <p class="form-message error">{{ msg }}</p>
+  }
+
+  <!-- Shared table -->
+  <app-data-table [columns]="columns" [rows]="educations()" [api_res]="api_res()" [loading]="loading()"
+    emptyMessage="No education found." (page_change)="on_page($event)" (edit)="onEdit($event)"
+    (remove)="onDelete($event)" (view)="onView($event)" />
+</div>
