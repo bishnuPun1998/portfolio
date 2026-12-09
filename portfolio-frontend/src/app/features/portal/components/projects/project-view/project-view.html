@@ -1,0 +1,137 @@
+<div class="project-view-page">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+
+    @if (project(); as p) {
+      <div class="header-actions">
+        <a class="btn-edit" [routerLink]="['/projects/edit', p._id]">Edit</a>
+        <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="state-card" role="status">Loading project...</div>
+  } @else if (error() && !project()) {
+    <div class="state-card state-error" role="alert">
+      <p>{{ error() }}</p>
+      <a class="btn-edit" [routerLink]="listRoute">Back to list</a>
+    </div>
+  } @else if (project(); as p) {
+
+    @if (error(); as msg) {
+      <p class="form-message error" role="alert">{{ msg }}</p>
+    }
+
+    <!-- Hero -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1>{{ p.title }}</h1>
+          <p class="summary">{{ p.description }}</p>
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-type">{{ p.category }}</span>
+          <span class="badge" [class]="'badge ' + statusClass()">{{ p.status }}</span>
+          @if (p.isFeatured) {
+            <span class="badge badge-featured">★ Featured</span>
+          }
+        </div>
+      </div>
+
+      @if (p.liveUrl || p.githubUrl) {
+        <div class="links">
+          @if (p.liveUrl) {
+            <a class="btn-link-primary" [href]="p.liveUrl" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+          }
+          @if (p.githubUrl) {
+            <a class="btn-link-secondary" [href]="p.githubUrl" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+          }
+        </div>
+      }
+
+      <dl class="meta">
+        <div class="meta-item">
+          <dt>Started</dt>
+          <dd>{{ p.startDate | date: 'MMM y' }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Completed</dt>
+          <dd>{{ p.completionDate ? (p.completionDate | date: 'MMM y') : 'Ongoing' }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Duration</dt>
+          <dd>{{ duration() }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Display order</dt>
+          <dd>{{ p.displayOrder }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Images -->
+    @if (p.thumbnail || p.gallery?.length) {
+      <section class="card">
+        <h2>Screenshots</h2>
+
+        @if (activeImage(); as img) {
+          <img class="preview" [src]="img" [alt]="p.title + ' screenshot'" />
+        }
+
+        @if (p.gallery?.length) {
+          <div class="gallery">
+            @for (img of p.gallery; track $index) {
+              <button type="button" class="gallery-item" [class.active]="img === activeImage()"
+                (click)="activeImage.set(img)" [attr.aria-label]="'Show image ' + ($index + 1)">
+                <img [src]="img" [alt]="p.title + ' image ' + ($index + 1)" loading="lazy" />
+              </button>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    <!-- About -->
+    @if (p.fullDescription) {
+      <section class="card">
+        <h2>About this project</h2>
+        <p class="description">{{ p.fullDescription }}</p>
+      </section>
+    }
+
+    <!-- Features -->
+    @if (p.features?.length) {
+      <section class="card">
+        <h2>Key features</h2>
+        <ul class="features">
+          @for (item of p.features; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    <!-- Technologies -->
+    @if (p.technologies?.length) {
+      <section class="card">
+        <h2>Technologies</h2>
+        <div class="chips">
+          @for (tech of p.technologies; track tech) {
+            <span class="chip">{{ tech }}</span>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Record info -->
+    <p class="record-info">
+      Slug: {{ p.slug }} · Created {{ p.createdAt | date: 'medium' }} · Last updated {{ p.updatedAt | date: 'medium' }}
+    </p>
+  }
+</div>

@@ -1,0 +1,68 @@
+<div class="projects-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Projects</h1>
+      <p>Showcase the projects you have built.</p>
+    </div>
+  </div>
+
+  <!-- Search, filter, add -->
+  <section class="toolbar">
+    <select [formControl]="searchFieldControl" aria-label="Search in">
+      <option value="title">Title</option>
+      <option value="category">Category</option>
+      <option value="technologies">Technology</option>
+      <option value="description">Description</option>
+    </select>
+
+    <div class="search-box">
+      <input type="search" [formControl]="searchControl" placeholder="Search..." />
+    </div>
+
+    <select id="sortField" [value]="sortField() ?? ''" (change)="onSortFieldChange($any($event.target).value)"
+      aria-label="Sort by">
+      @for (o of sortOptions; track o.value) {
+      <option [value]="o.value">{{ o.label }}</option>
+      }
+    </select>
+
+    <button type="button" class="btn-clear" (click)="toggleSortDir()" [disabled]="!sortField()"
+      [attr.aria-label]="'Sort direction: ' + sortDirLabel()">
+      {{ sortDir() === 'ASC' ? '↑' : '↓' }} {{ sortDirLabel() }}
+    </button>
+
+    <select [value]="limit()" (change)="onLimitChange($any($event.target).value)" aria-label="Rows per page">
+      @for (n of pageSizes; track n) {
+      <option [value]="n" [selected]="n === limit()">{{ n }}</option>
+      }
+    </select>
+
+    <select [formControl]="statusControl" aria-label="Filter by status">
+      <option value="all">All status</option>
+      @for (s of statuses; track s) {
+      <option [value]="s">{{ s }}</option>
+      }
+    </select>
+
+    <select [formControl]="featuredControl" aria-label="Filter by featured">
+      <option value="all">All projects</option>
+      <option value="featured">Featured</option>
+      <option value="regular">Not featured</option>
+    </select>
+
+    <button type="button" class="btn-clear" (click)="clearFilters()">Clear</button>
+
+    <a class="btn-add" routerLink="/projects/add">+ Add Project</a>
+  </section>
+
+  @if (error(); as msg) {
+  <p class="form-message error">{{ msg }}</p>
+  }
+
+  <!-- Shared table -->
+  <app-data-table [columns]="columns" [rows]="projects()" [api_res]="api_res()" [loading]="loading()"
+    emptyMessage="No projects found." (page_change)="on_page($event)" (edit)="onEdit($event)"
+    (remove)="onDelete($event)" (view)="onView($event)" />
+</div>
