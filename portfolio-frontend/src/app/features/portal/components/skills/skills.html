@@ -1,0 +1,74 @@
+<div class="skills-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Skills</h1>
+      <p>Manage the skills shown on your portfolio.</p>
+    </div>
+  </div>
+
+  <!-- Search, filter, add -->
+  <section class="toolbar">
+    <select [formControl]="searchFieldControl" aria-label="Search in">
+      <option value="name">Name</option>
+      <option value="category">Category</option>
+      <option value="description">Description</option>
+    </select>
+
+    <div class="search-box">
+      <input type="search" [formControl]="searchControl" placeholder="Search..." />
+    </div>
+
+    <select id="sortField" [value]="sortField() ?? ''" (change)="onSortFieldChange($any($event.target).value)"
+      aria-label="Sort by">
+      @for (o of sortOptions; track o.value) {
+      <option [value]="o.value">{{ o.label }}</option>
+      }
+    </select>
+
+    <button type="button" class="btn-clear" (click)="toggleSortDir()" [disabled]="!sortField()"
+      [attr.aria-label]="'Sort direction: ' + sortDirLabel()">
+      {{ sortDir() === 'ASC' ? '↑' : '↓' }} {{ sortDirLabel() }}
+    </button>
+
+    <select [value]="limit()" (change)="onLimitChange($any($event.target).value)" aria-label="Rows per page">
+      @for (n of pageSizes; track n) {
+      <option [value]="n" [selected]="n === limit()">{{ n }}</option>
+      }
+    </select>
+
+    <select [formControl]="categoryControl" aria-label="Filter by category">
+      <option value="all">All categories</option>
+      @for (c of categories; track c) {
+      <option [value]="c">{{ c }}</option>
+      }
+    </select>
+
+    <select [formControl]="proficiencyControl" aria-label="Filter by proficiency">
+      <option value="all">All levels</option>
+      @for (p of proficiencies; track p) {
+      <option [value]="p">{{ p }}</option>
+      }
+    </select>
+
+    <select [formControl]="featuredControl" aria-label="Filter by featured">
+      <option value="all">All skills</option>
+      <option value="featured">Featured</option>
+      <option value="regular">Not featured</option>
+    </select>
+
+    <button type="button" class="btn-clear" (click)="clearFilters()">Clear</button>
+
+    <a class="btn-add" routerLink="/skills/add">+ Add Skill</a>
+  </section>
+
+  @if (error(); as msg) {
+  <p class="form-message error">{{ msg }}</p>
+  }
+
+  <!-- Shared table -->
+  <app-data-table [columns]="columns" [rows]="skills()" [api_res]="api_res()" [loading]="loading()"
+    emptyMessage="No skills found." (page_change)="on_page($event)" (edit)="onEdit($event)"
+    (remove)="onDelete($event)" (view)="onView($event)" />
+</div>

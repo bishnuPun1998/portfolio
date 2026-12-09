@@ -1,0 +1,95 @@
+<div class="skill-view-page">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <a class="btn-back" [routerLink]="listRoute">← Back to list</a>
+
+    @if (skill(); as s) {
+      <div class="header-actions">
+        <a class="btn-edit" [routerLink]="['/skills/edit', s._id]">Edit</a>
+        <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="state-card" role="status">Loading skill...</div>
+  } @else if (error() && !skill()) {
+    <div class="state-card state-error" role="alert">
+      <p>{{ error() }}</p>
+      <a class="btn-edit" [routerLink]="listRoute">Back to list</a>
+    </div>
+  } @else if (skill(); as s) {
+
+    @if (error(); as msg) {
+      <p class="form-message error" role="alert">{{ msg }}</p>
+    }
+
+    <!-- Hero -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div class="identity">
+          <div class="avatar" aria-hidden="true">{{ initial() }}</div>
+          <div>
+            <h1>{{ s.name }}</h1>
+            <p class="category">{{ s.category }}</p>
+          </div>
+        </div>
+
+        <div class="badges">
+          <span class="badge badge-type">{{ s.category }}</span>
+          <span class="badge badge-level">{{ s.proficiency }}</span>
+          @if (s.isFeatured) {
+            <span class="badge badge-featured">★ Featured</span>
+          }
+        </div>
+      </div>
+
+      <!-- Proficiency meter -->
+      <div class="meter" role="img" [attr.aria-label]="'Proficiency: ' + s.proficiency">
+        <div class="meter-track">
+          <div class="meter-fill" [style.width.%]="levelPercent()"></div>
+        </div>
+        <ul class="meter-labels">
+          @for (l of levels; track l; let i = $index) {
+            <li [class.active]="i <= levelIndex()" [class.current]="i === levelIndex()">{{ l }}</li>
+          }
+        </ul>
+      </div>
+
+      <dl class="meta">
+        <div class="meta-item">
+          <dt>Experience</dt>
+          <dd>{{ years() }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Proficiency</dt>
+          <dd>{{ s.proficiency }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Icon</dt>
+          <dd>{{ s.icon || '—' }}</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Display order</dt>
+          <dd>{{ s.displayOrder }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Description -->
+    @if (s.description) {
+      <section class="card">
+        <h2>About this skill</h2>
+        <p class="description">{{ s.description }}</p>
+      </section>
+    }
+
+    <!-- Record info -->
+    <p class="record-info">
+      Created {{ s.createdAt | date: 'medium' }} · Last updated {{ s.updatedAt | date: 'medium' }}
+    </p>
+  }
+</div>

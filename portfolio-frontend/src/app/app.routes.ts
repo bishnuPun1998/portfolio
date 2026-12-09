@@ -32,6 +32,11 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/portal/components/projects/routes/projects.routes').then((m) => m.PROJECT_ROUTES),
       },
+      {
+        path: 'skills',
+        loadChildren: () =>
+          import('./features/portal/components/skills/routes/skills.routes').then((m) => m.SKILL_ROUTES),
+      },
 
       {
         path: '',
