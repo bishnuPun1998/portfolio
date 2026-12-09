@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../../../environments/environment';
+import { Pagination } from '../../../../../shared/components/models/api-response.model';
 
 export interface Experience {
   _id: string;
@@ -38,15 +39,6 @@ export interface ExperienceSearchPayload {
   sort?: 'ASC' | 'DESC';
   sort_field?: string;
   fields?: SearchField[];
-}
-
-export interface Pagination {
-  page: number;
-  limit: number;
-  totalItems: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
 }
 
 export interface ExperienceListResponse {
