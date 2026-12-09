@@ -1,40 +1,61 @@
+
 const Skill = require('../models/Skill');
 
-const findAll = (filters = {}) => {
-  return Skill.find(filters).sort({
-    displayOrder: 1,
-    name: 1
-  });
-};
+class SkillRepository {
+  // Get all skills
+  async findAll(filters = {}) {
+    return await Skill.find(filters).sort({
+      displayOrder: 1,
+      name: 1
+    });
+  }
 
-const findById = (id) => {
-  return Skill.findById(id);
-};
+  // Search with filter + sort + pagination
+  async search({ filter = {}, sort = {}, skip = 0, limit = 10 }) {
+    const [items, total] = await Promise.all([
+      Skill.find(filter)
+        .collation({ locale: 'en', strength: 2 }) // Case-insensitive sorting
+        .sort(sort)
+        .skip(skip)
+        .limit(limit),
 
-const create = (data) => {
-  return Skill.create(data);
-};
+      Skill.countDocuments(filter)
+    ]);
 
-const update = (id, data) => {
-  return Skill.findByIdAndUpdate(id, data, {
-    new: true,
-    runValidators: true
-  });
-};
+    return { items, total };
+  }
 
-const remove = (id) => {
-  return Skill.findByIdAndDelete(id);
-};
+  // Get skill by ID
+  async findById(id) {
+    return await Skill.findById(id);
+  }
 
-const findCategories = () => {
-  return Skill.distinct('category');
-};
+  // Create skill
+  async create(data) {
+    return await Skill.create(data);
+  }
 
-module.exports = {
-  findAll,
-  findById,
-  create,
-  update,
-  remove,
-  findCategories
-};
+  // Update skill
+  async update(id, data) {
+    return await Skill.findByIdAndUpdate(
+      id,
+      { $set: data },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+  }
+
+  // Delete skill
+  async delete(id) {
+    return await Skill.findByIdAndDelete(id);
+  }
+
+  // Get unique skill categories
+  async findCategories() {
+    return await Skill.distinct('category');
+  }
+}
+
+module.exports = new SkillRepository();
