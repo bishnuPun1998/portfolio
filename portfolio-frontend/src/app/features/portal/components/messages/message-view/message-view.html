@@ -1,0 +1,63 @@
+<div class="message-view-page">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <a class="btn-back" [routerLink]="listRoute">← Back to messages</a>
+
+    @if (message(); as m) {
+      <div class="header-actions">
+        <a class="btn-edit" [href]="replyLink()">Reply by email</a>
+        <button type="button" class="btn-secondary" (click)="toggleStatus()" [disabled]="updating()">
+          {{ m.status === 'read' ? 'Mark as unread' : 'Mark as read' }}
+        </button>
+        <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="state-card" role="status">Loading message...</div>
+  } @else if (error() && !message()) {
+    <div class="state-card state-error" role="alert">
+      <p>{{ error() }}</p>
+      <a class="btn-edit" [routerLink]="listRoute">Back to messages</a>
+    </div>
+  } @else if (message(); as m) {
+
+    @if (error(); as msg) {
+      <p class="form-message error" role="alert">{{ msg }}</p>
+    }
+
+    <!-- Hero -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1>{{ m.subject }}</h1>
+        </div>
+
+        <div class="badges">
+          <span class="badge" [class.badge-unread]="m.status === 'unread'" [class.badge-read]="m.status === 'read'">
+            {{ m.status === 'unread' ? 'Unread' : 'Read' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="sender">
+        <div class="avatar" aria-hidden="true">{{ initial() }}</div>
+        <div>
+          <p class="sender-name">{{ m.name }}</p>
+          <a class="sender-email" [href]="'mailto:' + m.email">{{ m.email }}</a>
+        </div>
+        <p class="received">{{ m.createdAt | date: 'MMM d, y, h:mm a' }}</p>
+      </div>
+    </section>
+
+    <!-- Message body -->
+    <section class="card">
+      <h2>Message</h2>
+      <p class="description">{{ m.message }}</p>
+    </section>
+  }
+</div>
