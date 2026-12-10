@@ -17,8 +17,8 @@ export class ProfileMenu {
   private readonly auth = inject(AuthLogoutService);
   private readonly host = inject(ElementRef<HTMLElement>);
 
-  readonly name = input('Bishnu');
-  readonly role = input('Administrator');
+  readonly name = input('');
+  readonly role = input('');
   readonly email = input<string | null>(null);
   private readonly router = inject(Router);
 
