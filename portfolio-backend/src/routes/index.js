@@ -9,6 +9,7 @@ const educationRoutes = require ('./educationRoutes');
 const certificateRoutes = require ('./certificateRoutes');
 const authRoutes = require ('./authRoutes');
 const messageRoutes = require ('./messageRoutes');
+const notificationRoutes = require ('./notificationRoutes');
 
 router.get ('/', function (req, res) {
   res.json ({
@@ -25,5 +26,6 @@ router.use ('/education', educationRoutes);
 router.use ('/certificates', certificateRoutes);
 router.use ('/auth', authRoutes);
 router.use ('/messages', messageRoutes);
+router.use ('/notifications', notificationRoutes);
 
 module.exports = router;
