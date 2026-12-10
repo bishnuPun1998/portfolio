@@ -1,0 +1,43 @@
+<button
+  type="button"
+  class="trigger"
+  [class.is-open]="open()"
+  (click)="toggle()"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="open()"
+>
+  <span class="avatar" aria-hidden="true">{{ initial() }}</span>
+  <span class="info">
+    <strong>{{ name() }}</strong>
+    <span>{{ role() }}</span>
+  </span>
+  <i class="bi bi-chevron-down arrow"></i>
+</button>
+
+@if (open()) {
+  <div class="menu" role="menu">
+    <div class="menu-head">
+      <span class="avatar lg" aria-hidden="true">{{ initial() }}</span>
+      <span class="who">
+        <strong>{{ name() }}</strong>
+        <span>{{ email() ?? role() }}</span>
+      </span>
+    </div>
+
+    <nav class="group">
+      <a role="menuitem" routerLink="/profile" (click)="close()">
+        <i class="bi bi-person"></i> My profile
+      </a>
+      <a role="menuitem" routerLink="/portal/settings" (click)="close()">
+        <i class="bi bi-gear"></i> Settings
+      </a>
+    </nav>
+
+    <div class="group">
+      <button type="button" role="menuitem" class="logout" (click)="logout()" [disabled]="signingOut()">
+        <i class="bi bi-box-arrow-right"></i>
+        {{ signingOut() ? 'Logging out…' : 'Log out' }}
+      </button>
+    </div>
+  </div>
+}
