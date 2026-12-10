@@ -45,7 +45,6 @@ export class ProfileMenu {
     this.signingOut.set(true);
     sessionStorage.clear();
     localStorage.clear();
-    this.signingOut.set(false);
     this.router.navigateByUrl('/login', { replaceUrl: true });
     // this.auth.logout().subscribe({
     //   complete: () => {
