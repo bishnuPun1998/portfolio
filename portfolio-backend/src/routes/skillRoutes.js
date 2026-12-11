@@ -1,7 +1,10 @@
 const express = require('express');
 const router = express.Router();
 
+const authenticateToken = require ('../middleware/auth');
 const skillController = require('../controllers/skillController');
+
+router.use (authenticateToken);
 
 // search payloads always contain at least one of these keys
 const isSearchRequest = (req, res, next) => {

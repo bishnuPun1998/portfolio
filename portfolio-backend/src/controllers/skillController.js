@@ -1,9 +1,8 @@
-
-const skillService = require('../services/skillService');
+const skillService = require ('../services/skillService');
 
 class SkillController {
   // GET all skills
-  async getAll(req, res, next) {
+  async getAll (req, res, next) {
     try {
       const filters = {};
 
@@ -19,109 +18,114 @@ class SkillController {
         filters.isFeatured = req.query.featured === 'true';
       }
 
-      const skills = await skillService.getAllSkills(filters);
+      const skills = await skillService.getAllSkills (req.user.userId, filters);
 
-      res.status(200).json({
+      res.status (200).json ({
         success: true,
         count: skills.length,
-        data: skills
+        data: skills,
       });
     } catch (error) {
-      next(error);
+      next (error);
     }
   }
 
   // POST search skills (filter + sort + pagination)
-  async search(req, res, next) {
+  async search (req, res, next) {
     try {
-      const { items, pagination } = await skillService.searchSkills(
+      const {items, pagination} = await skillService.searchSkills (
+        req.user.userId,
         req.body
       );
 
-      res.status(200).json({
+      res.status (200).json ({
         success: true,
         data: items,
-        pagination
+        pagination,
       });
     } catch (error) {
-      next(error);
+      next (error);
     }
   }
 
   // GET skill by ID
-  async getById(req, res, next) {
+  async getById (req, res, next) {
     try {
-      const skill = await skillService.getSkillById(req.params.id);
+      const skill = await skillService.getSkillById (
+        req.params.id,
+        req.user.userId
+      );
 
-      res.status(200).json({
+      res.status (200).json ({
         success: true,
-        data: skill
+        data: skill,
       });
     } catch (error) {
-      next(error);
+      next (error);
     }
   }
 
   // CREATE skill
-  async create(req, res, next) {
+  async create (req, res, next) {
     try {
-      const skill = await skillService.createSkill(req.body);
+      const skill = await skillService.createSkill (req.user.userId, req.body);
 
-      res.status(201).json({
+      res.status (201).json ({
         success: true,
         message: 'Skill created successfully',
-        data: skill
+        data: skill,
       });
     } catch (error) {
-      next(error);
+      next (error);
     }
   }
 
   // UPDATE skill
-  async update(req, res, next) {
+  async update (req, res, next) {
     try {
-      const skill = await skillService.updateSkill(
+      const skill = await skillService.updateSkill (
         req.params.id,
+        req.user.userId,
         req.body
       );
 
-      res.status(200).json({
+      res.status (200).json ({
         success: true,
         message: 'Skill updated successfully',
-        data: skill
+        data: skill,
       });
     } catch (error) {
-      next(error);
+      next (error);
     }
   }
 
   // DELETE skill
-  async delete(req, res, next) {
+  async delete (req, res, next) {
     try {
-      await skillService.deleteSkill(req.params.id);
+      await skillService.deleteSkill (req.params.id, req.user.userId);
 
-      res.status(200).json({
+      res.status (200).json ({
         success: true,
-        message: 'Skill deleted successfully'
+        message: 'Skill deleted successfully',
       });
     } catch (error) {
-      next(error);
+      next (error);
     }
   }
 
   // GET skill categories
-  async getCategories(req, res, next) {
+  async getCategories (req, res, next) {
     try {
-      const categories = await skillService.getSkillCategories();
+      const categories = await skillService.getSkillCategories ();
 
-      res.status(200).json({
+      res.status (200).json ({
         success: true,
-        data: categories
+        data: categories,
       });
     } catch (error) {
-      next(error);
+      next (error);
     }
   }
 }
 
-module.exports = new SkillController();
+module.exports = new SkillController ();
