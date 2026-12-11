@@ -156,15 +156,34 @@ function buildSort (sortField, sortDirection) {
   return {[sortField]: dir === 'ASC' ? 1 : -1, _id: 1};
 }
 
+function notFound () {
+  const error = new Error ('Education record not found');
+  error.statusCode = 404;
+  return error;
+}
+
+// The owner always comes from the token, never from the request body.
+function cleanData (data = {}) {
+  const {userId, _id, createdAt, updatedAt, __v, ...rest} = data;
+
+  // pre('validate') does not run on findOneAndUpdate, so handle it here too
+  if (rest.isCurrent === true || rest.isCurrent === 'true') {
+    rest.endDate = null;
+  }
+
+  return rest;
+}
+
 class EducationService {
-  async searchEducations (payload = {}) {
+  async searchEducations (userId, payload = {}) {
     const page = toPositiveInt (payload.page, DEFAULT_PAGE);
     const limit = Math.min (
       toPositiveInt (payload.limit, DEFAULT_LIMIT),
       MAX_LIMIT
     );
 
-    const filter = buildFilter (payload.fields);
+    // Always restrict the search to the logged-in user's records
+    const filter = {userId, ...buildFilter (payload.fields)};
     const sort = buildSort (payload.sort_field, payload.sort);
 
     const {items, total} = await educationRepository.search ({
@@ -188,47 +207,34 @@ class EducationService {
       },
     };
   }
-  async getAllEducation () {
-    return educationRepository.findAll ();
+
+  async getAllEducation (userId) {
+    return educationRepository.findAll (userId);
   }
 
-  async getEducationById (id) {
-    const education = await educationRepository.findById (id);
-
-    if (!education) {
-      const error = new Error ('Education record not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async getEducationById (id, userId) {
+    const education = await educationRepository.findById (id, userId);
+    if (!education) throw notFound ();
     return education;
   }
 
-  async createEducation (data) {
-    return educationRepository.create (data);
+  async createEducation (userId, data) {
+    return educationRepository.create ({...cleanData (data), userId});
   }
 
-  async updateEducation (id, data) {
-    const education = await educationRepository.update (id, data);
-
-    if (!education) {
-      const error = new Error ('Education record not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async updateEducation (id, userId, data) {
+    const education = await educationRepository.update (
+      id,
+      userId,
+      cleanData (data)
+    );
+    if (!education) throw notFound ();
     return education;
   }
 
-  async deleteEducation (id) {
-    const education = await educationRepository.remove (id);
-
-    if (!education) {
-      const error = new Error ('Education record not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async deleteEducation (id, userId) {
+    const education = await educationRepository.remove (id, userId);
+    if (!education) throw notFound ();
     return education;
   }
 }

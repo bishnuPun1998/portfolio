@@ -3,7 +3,7 @@ const educationService = require ('../services/educationService');
 class EducationController {
   async getAll (req, res, next) {
     try {
-      const education = await educationService.getAllEducation ();
+      const education = await educationService.getAllEducation (req.user.userId);
 
       res.status (200).json ({
         success: true,
@@ -18,6 +18,7 @@ class EducationController {
   async search (req, res, next) {
     try {
       const {items, pagination} = await educationService.searchEducations (
+        req.user.userId,
         req.body
       );
 
@@ -33,7 +34,10 @@ class EducationController {
 
   async getById (req, res, next) {
     try {
-      const education = await educationService.getEducationById (req.params.id);
+      const education = await educationService.getEducationById (
+        req.params.id,
+        req.user.userId
+      );
 
       res.status (200).json ({
         success: true,
@@ -46,7 +50,10 @@ class EducationController {
 
   async create (req, res, next) {
     try {
-      const education = await educationService.createEducation (req.body);
+      const education = await educationService.createEducation (
+        req.user.userId,
+        req.body
+      );
 
       res.status (201).json ({
         success: true,
@@ -62,6 +69,7 @@ class EducationController {
     try {
       const education = await educationService.updateEducation (
         req.params.id,
+        req.user.userId,
         req.body
       );
 
@@ -77,7 +85,7 @@ class EducationController {
 
   async remove (req, res, next) {
     try {
-      await educationService.deleteEducation (req.params.id);
+      await educationService.deleteEducation (req.params.id, req.user.userId);
 
       res.status (200).json ({
         success: true,

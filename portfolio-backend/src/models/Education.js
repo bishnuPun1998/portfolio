@@ -2,6 +2,14 @@ const mongoose = require('mongoose');
 
 const educationSchema = new mongoose.Schema(
   {
+    // Owner of this record. Every query is filtered by it.
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+      index: true
+    },
+
     institution: {
       type: String,
       required: true,
@@ -71,6 +79,9 @@ const educationSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Fast "my educations in display order" lookups
+educationSchema.index({ userId: 1, displayOrder: 1, startDate: -1 });
 
 // Date validation
 educationSchema.pre('validate', function () {
