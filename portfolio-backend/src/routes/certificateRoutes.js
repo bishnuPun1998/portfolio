@@ -1,7 +1,11 @@
 const express = require('express');
 const router = express.Router();
 
+const authenticateToken = require('../middleware/auth');
 const certificateController = require('../controllers/certificateController');
+
+// All certificate endpoints belong to the logged-in user (req.user.userId)
+router.use(authenticateToken);
 
 const isSearchRequest = (req, res, next) => {
   const searchKeys = ['page', 'limit', 'sort', 'sort_field', 'fields'];

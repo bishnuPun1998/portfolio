@@ -3,7 +3,9 @@ const certificateService = require ('../services/certificateService');
 class CertificateController {
   async getAll (req, res, next) {
     try {
-      const certificates = await certificateService.getAllCertificates ();
+      const certificates = await certificateService.getAllCertificates (
+        req.user.userId
+      );
       res.status (200).json ({
         success: true,
         count: certificates.length,
@@ -14,10 +16,11 @@ class CertificateController {
     }
   }
 
-  // POST search experiences (filter + sort + pagination)
+  // POST search certificates (filter + sort + pagination)
   async search (req, res, next) {
     try {
       const {items, pagination} = await certificateService.searchCertificates (
+        req.user.userId,
         req.body
       );
 
@@ -34,7 +37,8 @@ class CertificateController {
   async getById (req, res, next) {
     try {
       const certificate = await certificateService.getCertificateById (
-        req.params.id
+        req.params.id,
+        req.user.userId
       );
 
       res.status (200).json ({
@@ -48,7 +52,10 @@ class CertificateController {
 
   async create (req, res, next) {
     try {
-      const certificate = await certificateService.createCertificate (req.body);
+      const certificate = await certificateService.createCertificate (
+        req.user.userId,
+        req.body
+      );
 
       res.status (201).json ({
         success: true,
@@ -64,6 +71,7 @@ class CertificateController {
     try {
       const certificate = await certificateService.updateCertificate (
         req.params.id,
+        req.user.userId,
         req.body
       );
 
@@ -79,7 +87,10 @@ class CertificateController {
 
   async remove (req, res, next) {
     try {
-      await certificateService.deleteCertificate (req.params.id);
+      await certificateService.deleteCertificate (
+        req.params.id,
+        req.user.userId
+      );
 
       res.status (200).json ({
         success: true,

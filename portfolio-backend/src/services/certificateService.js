@@ -132,80 +132,79 @@ function buildSort (sortField, sortDirection) {
   return {[sortField]: dir === 'ASC' ? 1 : -1, _id: 1};
 }
 
+function notFound () {
+  const error = new Error ('Certificate not found');
+  error.statusCode = 404;
+  return error;
+}
+
+// The owner always comes from the token, never from the request body.
+function cleanData (data = {}) {
+  const {userId, _id, createdAt, updatedAt, __v, ...rest} = data;
+  return rest;
+}
+
 class CertificateService {
-   async searchCertificates (payload = {}) {
-      const page = toPositiveInt (payload.page, DEFAULT_PAGE);
-      const limit = Math.min (
-        toPositiveInt (payload.limit, DEFAULT_LIMIT),
-        MAX_LIMIT
-      );
-  
-      const filter = buildFilter (payload.fields);
-      const sort = buildSort (payload.sort_field, payload.sort);
-  
-      const {items, total} = await certificateRepository.search ({
-        filter,
-        sort,
-        skip: (page - 1) * limit,
+  async searchCertificates (userId, payload = {}) {
+    const page = toPositiveInt (payload.page, DEFAULT_PAGE);
+    const limit = Math.min (
+      toPositiveInt (payload.limit, DEFAULT_LIMIT),
+      MAX_LIMIT
+    );
+
+    // Always restrict the search to the logged-in user's records
+    const filter = {userId, ...buildFilter (payload.fields)};
+    const sort = buildSort (payload.sort_field, payload.sort);
+
+    const {items, total} = await certificateRepository.search ({
+      filter,
+      sort,
+      skip: (page - 1) * limit,
+      limit,
+    });
+
+    const totalPages = Math.ceil (total / limit);
+
+    return {
+      items,
+      pagination: {
+        page,
         limit,
-      });
-  
-      const totalPages = Math.ceil (total / limit);
-  
-      return {
-        items,
-        pagination: {
-          page,
-          limit,
-          totalItems: total,
-          totalPages,
-          hasNextPage: page < totalPages,
-          hasPrevPage: page > 1,
-        },
-      };
-    }
-
-  async getAllCertificates () {
-    return certificateRepository.findAll ();
+        totalItems: total,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPrevPage: page > 1,
+      },
+    };
   }
 
-  async getCertificateById (id) {
-    const certificate = await certificateRepository.findById (id);
+  async getAllCertificates (userId) {
+    return certificateRepository.findAll (userId);
+  }
 
-    if (!certificate) {
-      const error = new Error ('Certificate not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async getCertificateById (id, userId) {
+    const certificate = await certificateRepository.findById (id, userId);
+    if (!certificate) throw notFound ();
     return certificate;
   }
 
-  async createCertificate (data) {
-    return certificateRepository.create (data);
+  async createCertificate (userId, data) {
+    return certificateRepository.create ({...cleanData (data), userId});
   }
 
-  async updateCertificate (id, data) {
-    const certificate = await certificateRepository.update (id, data);
+  // Load -> change -> save, so the pre('validate') hook runs on updates too
+  // (doesNotExpire clears expiryDate, and expiryDate is checked against issueDate)
+  async updateCertificate (id, userId, data) {
+    const certificate = await certificateRepository.findById (id, userId);
+    if (!certificate) throw notFound ();
 
-    if (!certificate) {
-      const error = new Error ('Certificate not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
-    return certificate;
+    certificate.set (cleanData (data));
+    return certificateRepository.save (certificate);
   }
 
-  async deleteCertificate (id) {
-    const certificate = await certificateRepository.remove (id);
-
-    if (!certificate) {
-      const error = new Error ('Certificate not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async deleteCertificate (id, userId) {
+    const certificate = await certificateRepository.remove (id, userId);
+    if (!certificate) throw notFound ();
     return certificate;
   }
 }
