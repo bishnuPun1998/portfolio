@@ -323,6 +323,19 @@
   text-align: center;
 }
 
+/* Footer link */
+.auth-switch-link {
+  color: #7f9bff;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: #a3b8ff;
+    text-decoration: underline;
+  }
+}
+
 /* Responsive */
 
 @media (max-width: 768px) {
