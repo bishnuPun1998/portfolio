@@ -1,7 +1,11 @@
 const express = require ('express');
 const router = express.Router ();
 
+const authenticateToken = require ('../middleware/auth');
 const experienceController = require ('../controllers/experienceController');
+
+// All experience endpoints belong to the logged-in user (req.user.userId)
+router.use (authenticateToken);
 
 // search payloads always contain at least one of these keys
 const isSearchRequest = (req, res, next) => {
@@ -17,17 +21,8 @@ const isSearchRequest = (req, res, next) => {
 // SEARCH experiences (filter, sort, pagination)
 router.post ('/', isSearchRequest, experienceController.search);
 
-// CREATE experience
-router.post ('/', experienceController.create);
-
-// UPDATE experience
-router.put ('/:id', experienceController.update);
-
 // GET all experiences
 router.get ('/', experienceController.getAll);
-
-// SEARCH experiences (filter, sort, pagination)
-router.post ('/', experienceController.search);
 
 // GET experience by ID
 router.get ('/:id', experienceController.getById);

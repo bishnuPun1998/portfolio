@@ -133,15 +133,34 @@ function buildSort (sortField, sortDirection) {
   return {[sortField]: dir === 'ASC' ? 1 : -1, _id: 1};
 }
 
+function notFound () {
+  const error = new Error ('Experience not found');
+  error.statusCode = 404;
+  return error;
+}
+
+// The owner always comes from the token, never from the request body.
+function cleanData (data = {}) {
+  const {userId, _id, createdAt, updatedAt, __v, ...rest} = data;
+
+  // pre('validate') does not run on findOneAndUpdate, so handle it here too
+  if (rest.isCurrent === true || rest.isCurrent === 'true') {
+    rest.endDate = null;
+  }
+
+  return rest;
+}
+
 class ExperienceService {
-  async searchExperiences (payload = {}) {
+  async searchExperiences (userId, payload = {}) {
     const page = toPositiveInt (payload.page, DEFAULT_PAGE);
     const limit = Math.min (
       toPositiveInt (payload.limit, DEFAULT_LIMIT),
       MAX_LIMIT
     );
 
-    const filter = buildFilter (payload.fields);
+    // Always restrict the search to the logged-in user's records
+    const filter = {userId, ...buildFilter (payload.fields)};
     const sort = buildSort (payload.sort_field, payload.sort);
 
     const {items, total} = await experienceRepository.search ({
@@ -166,47 +185,33 @@ class ExperienceService {
     };
   }
 
-  async getAllExperiences () {
-    return await experienceRepository.findAll ();
+  async getAllExperiences (userId) {
+    return experienceRepository.findAll (userId);
   }
 
-  async getExperienceById (id) {
-    const experience = await experienceRepository.findById (id);
-
-    if (!experience) {
-      const error = new Error ('Experience not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async getExperienceById (id, userId) {
+    const experience = await experienceRepository.findById (id, userId);
+    if (!experience) throw notFound ();
     return experience;
   }
 
-  async createExperience (data) {
-    return await experienceRepository.create (data);
+  async createExperience (userId, data) {
+    return experienceRepository.create ({...cleanData (data), userId});
   }
 
-  async updateExperience (id, data) {
-    const experience = await experienceRepository.update (id, data);
-
-    if (!experience) {
-      const error = new Error ('Experience not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async updateExperience (id, userId, data) {
+    const experience = await experienceRepository.update (
+      id,
+      userId,
+      cleanData (data)
+    );
+    if (!experience) throw notFound ();
     return experience;
   }
 
-  async deleteExperience (id) {
-    const experience = await experienceRepository.delete (id);
-
-    if (!experience) {
-      const error = new Error ('Experience not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async deleteExperience (id, userId) {
+    const experience = await experienceRepository.delete (id, userId);
+    if (!experience) throw notFound ();
     return experience;
   }
 }

@@ -1,12 +1,13 @@
 const Experience = require ('../models/Experience');
 
+// Every method takes userId, so a user can only ever touch their own records.
 class ExperienceRepository {
-  // Get all experiences
-  async findAll () {
-    return await Experience.find ().sort ({displayOrder: 1, startDate: -1});
+  // Get all of a user's experiences
+  async findAll (userId) {
+    return Experience.find ({userId}).sort ({displayOrder: 1, startDate: -1});
   }
 
-  // Search with filter + sort + pagination
+  // Search with filter + sort + pagination (filter already contains userId)
   async search({filter, sort, skip, limit}) {
     const [items, total] = await Promise.all ([
       Experience.find (filter)
@@ -20,20 +21,20 @@ class ExperienceRepository {
     return {items, total};
   }
 
-  // Get experience by ID
-  async findById (id) {
-    return await Experience.findById (id);
+  // Get one experience, only if it belongs to the user
+  async findById (id, userId) {
+    return Experience.findOne ({_id: id, userId});
   }
 
-  // Create experience
+  // Create experience (data already contains userId)
   async create (data) {
-    return await Experience.create (data);
+    return Experience.create (data);
   }
 
-  // Update experience
-  async update (id, data) {
-    return await Experience.findByIdAndUpdate (
-      id,
+  // Update experience, only if it belongs to the user
+  async update (id, userId, data) {
+    return Experience.findOneAndUpdate (
+      {_id: id, userId},
       {$set: data},
       {
         new: true,
@@ -42,9 +43,9 @@ class ExperienceRepository {
     );
   }
 
-  // Delete experience
-  async delete (id) {
-    return await Experience.findByIdAndDelete (id);
+  // Delete experience, only if it belongs to the user
+  async delete (id, userId) {
+    return Experience.findOneAndDelete ({_id: id, userId});
   }
 }
 

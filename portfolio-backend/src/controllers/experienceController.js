@@ -6,7 +6,7 @@ class ExperienceController {
     async getAll(req, res, next) {
         try {
             const experiences =
-                await experienceService.getAllExperiences();
+                await experienceService.getAllExperiences(req.user.userId);
 
             res.status(200).json({
                 success: true,
@@ -23,7 +23,10 @@ class ExperienceController {
     async search(req, res, next) {
         try {
             const { items, pagination } =
-                await experienceService.searchExperiences(req.body);
+                await experienceService.searchExperiences(
+                    req.user.userId,
+                    req.body
+                );
 
             res.status(200).json({
                 success: true,
@@ -40,7 +43,10 @@ class ExperienceController {
     async getById(req, res, next) {
         try {
             const experience =
-                await experienceService.getExperienceById(req.params.id);
+                await experienceService.getExperienceById(
+                    req.params.id,
+                    req.user.userId
+                );
 
             res.status(200).json({
                 success: true,
@@ -56,7 +62,10 @@ class ExperienceController {
     async create(req, res, next) {
         try {
             const experience =
-                await experienceService.createExperience(req.body);
+                await experienceService.createExperience(
+                    req.user.userId,
+                    req.body
+                );
 
             res.status(201).json({
                 success: true,
@@ -75,6 +84,7 @@ class ExperienceController {
             const experience =
                 await experienceService.updateExperience(
                     req.params.id,
+                    req.user.userId,
                     req.body
                 );
 
@@ -92,7 +102,10 @@ class ExperienceController {
     // DELETE experience
     async delete(req, res, next) {
         try {
-            await experienceService.deleteExperience(req.params.id);
+            await experienceService.deleteExperience(
+                req.params.id,
+                req.user.userId
+            );
 
             res.status(200).json({
                 success: true,
