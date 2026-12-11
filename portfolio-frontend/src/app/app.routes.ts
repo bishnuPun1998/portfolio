@@ -1,13 +1,17 @@
 import { Routes } from '@angular/router';
+import { guestGuard } from './core/guest_guard/guest-guard';
+import { authGuard } from './core/guards/auth-guard-guard';
 
 export const routes: Routes = [
   {
     path: 'login',
+    canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
   },
-
   {
-    path: '',
+    path: 'portal',
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     loadComponent: () =>
       import('./features/portal/layout/portal-layout/portal-layout').then((m) => m.PortalLayout),
 
@@ -59,17 +63,16 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/portal/components/settings/routes/settings.routes').then((m) => m.SETTINGS_ROUTES),
       },
-
       {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',
-      },
+      }
     ],
   },
 
   {
     path: '**',
-    redirectTo: 'dashboard',
+    redirectTo: 'login',
   },
 ];

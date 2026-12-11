@@ -14,8 +14,12 @@ export const authGuard: CanActivateFn = (route, state) => {
   const token = sessionStorage.getItem('auth_token');
   console.log('access toke', token);
 
-  if (token) {
-    return router.createUrlTree(['/dashboard']);
-  }
-  return true;
+  // if (token) {
+  //   return router.createUrlTree(['/dashboard']);
+  // }
+  // return true;
+
+  return token
+    ? true
+    : router.createUrlTree(['/login']);
 };

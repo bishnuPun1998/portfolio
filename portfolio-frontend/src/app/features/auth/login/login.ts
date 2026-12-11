@@ -68,13 +68,13 @@ export class Login {
       .subscribe({
 
         next: (response) => {
-
+          this.isLoading = false;
           this.toastr.success(
             response.message || 'Login successful!',
-            'Welcome'
+            'Welcome1'
           );
 
-          this.router.navigateByUrl('/portal');
+          this.router.navigateByUrl('/portal/dashboard');
 
         },
 
