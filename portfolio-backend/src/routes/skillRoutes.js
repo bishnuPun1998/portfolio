@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
 
-const authenticateToken = require ('../middleware/auth');
+const authenticateToken = require('../middleware/auth');
 const skillController = require('../controllers/skillController');
 
-router.use (authenticateToken);
+// All skill endpoints belong to the logged-in user (req.user.userId)
+router.use(authenticateToken);
 
 // search payloads always contain at least one of these keys
 const isSearchRequest = (req, res, next) => {
