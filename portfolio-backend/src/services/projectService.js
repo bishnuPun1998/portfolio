@@ -159,15 +159,34 @@ function buildSort (sortField, sortDirection) {
   return {[sortField]: dir === 'ASC' ? 1 : -1, _id: 1};
 }
 
+function notFound () {
+  const error = new Error ('Project not found');
+  error.statusCode = 404;
+  return error;
+}
+
+function slugTaken () {
+  const error = new Error ('Project slug already exists');
+  error.statusCode = 409;
+  return error;
+}
+
+// The owner always comes from the token, never from the request body.
+function cleanData (data = {}) {
+  const {userId, _id, createdAt, updatedAt, __v, ...rest} = data;
+  return rest;
+}
+
 class ProjectService {
-  async searchProjects (payload = {}) {
+  async searchProjects (userId, payload = {}) {
     const page = toPositiveInt (payload.page, DEFAULT_PAGE);
     const limit = Math.min (
       toPositiveInt (payload.limit, DEFAULT_LIMIT),
       MAX_LIMIT
     );
 
-    const filter = buildFilter (payload.fields);
+    // Always restrict the search to the logged-in user's records
+    const filter = {userId, ...buildFilter (payload.fields)};
     const sort = buildSort (payload.sort_field, payload.sort);
 
     const {items, total} = await projectRepository.search ({
@@ -192,85 +211,60 @@ class ProjectService {
     };
   }
 
-  // Get all projects with optional filters
-  async getAllProjects (filters = {}) {
-    return await projectRepository.findAll (filters);
+  // Get all of a user's projects with optional filters
+  async getAllProjects (userId, filters = {}) {
+    return projectRepository.findAll ({...filters, userId});
   }
+
   // Get single project
-  async getProjectById (id) {
-    const project = await projectRepository.findById (id);
-
-    if (!project) {
-      const error = new Error ('Project not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async getProjectById (id, userId) {
+    const project = await projectRepository.findById (id, userId);
+    if (!project) throw notFound ();
     return project;
   }
 
   // Get project by slug
-  async getProjectBySlug (slug) {
-    const project = await projectRepository.findBySlug (slug);
-
-    if (!project) {
-      const error = new Error ('Project not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async getProjectBySlug (slug, userId) {
+    const project = await projectRepository.findBySlug (slug, userId);
+    if (!project) throw notFound ();
     return project;
   }
 
   // Create project
-  async createProject (data) {
-    const existingProject = await projectRepository.findBySlug (data.slug);
+  async createProject (userId, data) {
+    const clean = cleanData (data);
 
-    if (existingProject) {
-      const error = new Error ('Project slug already exists');
-      error.statusCode = 409;
-      throw error;
+    if (clean.slug) {
+      const existing = await projectRepository.findBySlug (clean.slug, userId);
+      if (existing) throw slugTaken ();
     }
 
-    return await projectRepository.create (data);
+    return projectRepository.create ({...clean, userId});
   }
 
   // Update project
-  async updateProject (id, data) {
-    const project = await projectRepository.findById (id);
+  async updateProject (id, userId, data) {
+    const clean = cleanData (data);
 
-    if (!project) {
-      const error = new Error ('Project not found');
-      error.statusCode = 404;
-      throw error;
-    }
+    const project = await projectRepository.findById (id, userId);
+    if (!project) throw notFound ();
 
-    if (data.slug) {
-      const existingProject = await projectRepository.findBySlugExceptId (
-        data.slug,
-        id
+    if (clean.slug) {
+      const existing = await projectRepository.findBySlugExceptId (
+        clean.slug,
+        id,
+        userId
       );
-
-      if (existingProject) {
-        const error = new Error ('Project slug already exists');
-        error.statusCode = 409;
-        throw error;
-      }
+      if (existing) throw slugTaken ();
     }
 
-    return await projectRepository.update (id, data);
+    return projectRepository.update (id, userId, clean);
   }
 
   // Delete project
-  async deleteProject (id) {
-    const project = await projectRepository.delete (id);
-
-    if (!project) {
-      const error = new Error ('Project not found');
-      error.statusCode = 404;
-      throw error;
-    }
-
+  async deleteProject (id, userId) {
+    const project = await projectRepository.delete (id, userId);
+    if (!project) throw notFound ();
     return project;
   }
 }

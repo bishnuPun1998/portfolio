@@ -2,16 +2,24 @@ const mongoose = require('mongoose');
 
 const projectSchema = new mongoose.Schema({
 
+    // Owner of this record. Every query is filtered by it.
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
+        index: true
+    },
+
     title: {
         type: String,
         required: true,
         trim: true
     },
 
+    // Unique per user (see compound index below), not across the whole app
     slug: {
         type: String,
         required: true,
-        unique: true,
         lowercase: true,
         trim: true
     },
@@ -89,6 +97,12 @@ const projectSchema = new mongoose.Schema({
 }, {
     timestamps: true
 });
+
+// Two users can both have a project called "my-app"
+projectSchema.index({ userId: 1, slug: 1 }, { unique: true });
+
+// Fast "my projects in display order" lookups
+projectSchema.index({ userId: 1, displayOrder: 1, createdAt: -1 });
 
 projectSchema.pre('validate', function () {
     if (

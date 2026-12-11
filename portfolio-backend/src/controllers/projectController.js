@@ -24,7 +24,10 @@ class ProjectController {
         };
       }
 
-      const projects = await projectService.getAllProjects (filters);
+      const projects = await projectService.getAllProjects (
+        req.user.userId,
+        filters
+      );
 
       res.status (200).json ({
         success: true,
@@ -36,10 +39,11 @@ class ProjectController {
     }
   }
 
-  // POST search experiences (filter + sort + pagination)
+  // POST search projects (filter + sort + pagination)
   async search (req, res, next) {
     try {
-      const {items, pagination} = await projectService.searchProjects(
+      const {items, pagination} = await projectService.searchProjects (
+        req.user.userId,
         req.body
       );
 
@@ -56,7 +60,10 @@ class ProjectController {
   // GET project by ID
   async getById (req, res, next) {
     try {
-      const project = await projectService.getProjectById (req.params.id);
+      const project = await projectService.getProjectById (
+        req.params.id,
+        req.user.userId
+      );
 
       res.status (200).json ({
         success: true,
@@ -70,7 +77,10 @@ class ProjectController {
   // GET project by slug
   async getBySlug (req, res, next) {
     try {
-      const project = await projectService.getProjectBySlug (req.params.slug);
+      const project = await projectService.getProjectBySlug (
+        req.params.slug,
+        req.user.userId
+      );
 
       res.status (200).json ({
         success: true,
@@ -84,7 +94,10 @@ class ProjectController {
   // CREATE project
   async create (req, res, next) {
     try {
-      const project = await projectService.createProject (req.body);
+      const project = await projectService.createProject (
+        req.user.userId,
+        req.body
+      );
 
       res.status (201).json ({
         success: true,
@@ -101,6 +114,7 @@ class ProjectController {
     try {
       const project = await projectService.updateProject (
         req.params.id,
+        req.user.userId,
         req.body
       );
 
@@ -117,7 +131,7 @@ class ProjectController {
   // DELETE project
   async delete (req, res, next) {
     try {
-      await projectService.deleteProject (req.params.id);
+      await projectService.deleteProject (req.params.id, req.user.userId);
 
       res.status (200).json ({
         success: true,
