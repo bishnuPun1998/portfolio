@@ -1,0 +1,94 @@
+<section class="settings-page">
+  <header class="page-header">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your portfolio website configuration.</p>
+    </div>
+      <button type="button" class="btn btn-outline" (click)="loadSettings()" [disabled]="loading() || saving()">
+        Refresh
+      </button>
+  </header>
+
+  @if (loading()) {
+    <div class="state-message">Loading settings...</div>
+  } @else {
+    @if (successMessage()) {
+      <div class="alert success" role="status">{{ successMessage() }}</div>
+    }
+    @if (errorMessage()) {
+      <div class="alert error" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <div class="settings-layout">
+      <nav class="settings-nav" aria-label="Settings sections">
+        <button type="button" [class.active]="activeTab() === 'general'" (click)="selectTab('general')">General</button>
+        <button type="button" [class.active]="activeTab() === 'seo'" (click)="selectTab('seo')">SEO</button>
+        <button type="button" [class.active]="activeTab() === 'appearance'" (click)="selectTab('appearance')">Appearance</button>
+        <button type="button" [class.active]="activeTab() === 'notifications'" (click)="selectTab('notifications')">Notifications</button>
+      </nav>
+
+      <main class="settings-card">
+        @if (activeTab() === 'general') {
+          <form [formGroup]="generalForm" (ngSubmit)="saveGeneral()">
+            <h2>General settings</h2>
+            <p class="section-description">Basic information displayed across your portfolio.</p>
+            <label>Website name<input formControlName="websiteName" maxlength="100"></label>
+            @if (generalForm.controls.websiteName.touched && generalForm.controls.websiteName.invalid) {
+              <small class="field-error">Website name is required (maximum 100 characters).</small>
+            }
+            <label>Website title<input formControlName="websiteTitle" maxlength="150"></label>
+            <label>Website description<textarea rows="3" formControlName="description" maxlength="300"></textarea></label>
+            <label>Contact email<input type="email" formControlName="contactEmail"></label>
+            <label>Contact phone<input formControlName="contactPhone" maxlength="30"></label>
+            <button class="btn btn-primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save changes' }}</button>
+          </form>
+        }
+
+        @if (activeTab() === 'seo') {
+          <form [formGroup]="seoForm" (ngSubmit)="saveSeo()">
+            <h2>SEO settings</h2>
+            <p class="section-description">Configure how your portfolio appears in search results.</p>
+            <label>Meta title<input formControlName="metaTitle" maxlength="60"></label>
+            <small class="hint">Recommended maximum: 60 characters.</small>
+            <label>Meta description<textarea rows="3" formControlName="metaDescription" maxlength="160"></textarea></label>
+            <small class="hint">Recommended maximum: 160 characters.</small>
+            <label>Keywords <span class="hint">(comma separated)</span><input formControlName="keywordsText" placeholder="Angular, Node.js, Full Stack"></label>
+            <label>Favicon URL<input formControlName="faviconUrl" placeholder="https://example.com/favicon.ico"></label>
+            <button class="btn btn-primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save changes' }}</button>
+          </form>
+        }
+
+        @if (activeTab() === 'appearance') {
+          <form [formGroup]="appearanceForm" (ngSubmit)="saveAppearance()">
+            <h2>Appearance</h2>
+            <p class="section-description">Choose the default appearance for your public portfolio.</p>
+            <label>Theme
+              <select formControlName="theme">
+                <option value="system">Use system preference</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save changes' }}</button>
+          </form>
+        }
+
+        @if (activeTab() === 'notifications') {
+          <form [formGroup]="notificationsForm" (ngSubmit)="saveNotifications()">
+            <h2>Notifications</h2>
+            <p class="section-description">Choose which portfolio events should generate notifications.</p>
+            <label class="toggle-row">
+              <span><strong>New message alerts</strong><small>Show a notification when a visitor sends a message.</small></span>
+              <input type="checkbox" formControlName="newMessage">
+            </label>
+            <label class="toggle-row">
+              <span><strong>Email notifications</strong><small>Enable email notifications where email delivery is configured.</small></span>
+              <input type="checkbox" formControlName="emailNotification">
+            </label>
+            <button class="btn btn-primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save changes' }}</button>
+          </form>
+        }
+      </main>
+    </div>
+  }
+</section>

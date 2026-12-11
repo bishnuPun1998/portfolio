@@ -54,7 +54,12 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/portal/components/messages/routes/messages.routes').then((m) => m.MESSAGE_ROUTES),
       },
-      
+      {
+        path: 'settings',
+        loadChildren: () =>
+          import('./features/portal/components/settings/routes/settings.routes').then((m) => m.SETTINGS_ROUTES),
+      },
+
       {
         path: '',
         redirectTo: 'dashboard',
