@@ -120,7 +120,7 @@ export class Messages implements OnInit {
   }
 
   onView(item: Message): void {
-    this.router.navigate(['/messages', item._id]);
+    this.router.navigate(['/portal/messages', item._id]);
   }
 
   onDelete(item: Message): void {

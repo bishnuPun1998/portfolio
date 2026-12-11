@@ -162,11 +162,11 @@ export class Certificates implements OnInit {
   }
 
   onView(item: Certificate): void {
-    this.router.navigate(['/certificates', item._id]);
+    this.router.navigate(['/portal/certificates', item._id]);
   }
 
   onEdit(item: Certificate): void {
-    this.router.navigate(['/certificates/edit', item._id]);
+    this.router.navigate(['/portal/certificates/edit', item._id]);
   }
 
   onDelete(item: Certificate): void {

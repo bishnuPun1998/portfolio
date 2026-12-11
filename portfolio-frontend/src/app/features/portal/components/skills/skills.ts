@@ -169,11 +169,11 @@ export class Skills implements OnInit {
   }
 
   onView(item: Skill): void {
-    this.router.navigate(['/skills', item._id]);
+    this.router.navigate(['/portal/skills', item._id]);
   }
 
   onEdit(item: Skill): void {
-    this.router.navigate(['/skills/edit', item._id]);
+    this.router.navigate(['/portal/skills/edit', item._id]);
   }
 
   onDelete(item: Skill): void {

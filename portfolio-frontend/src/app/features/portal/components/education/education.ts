@@ -182,11 +182,11 @@ export class Education implements OnInit {
   }
 
   onView(item: EducationModel): void {
-    this.router.navigate(['/education', item._id]);
+    this.router.navigate(['/portal/education', item._id]);
   }
 
   onEdit(item: EducationModel): void {
-    this.router.navigate(['/education/edit', item._id]);
+    this.router.navigate(['/portal/education/edit', item._id]);
   }
 
   onDelete(item: EducationModel): void {

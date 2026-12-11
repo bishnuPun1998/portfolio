@@ -186,10 +186,10 @@ export class Experience implements OnInit {
   }
 
   onEdit(item: ExperienceModel): void {
-    this.router.navigate(['/experience/edit', item._id]);
+    this.router.navigate(['/portal/experience/edit', item._id]);
   }
   onView(item: ExperienceModel): void {
-    this.router.navigate(['/experience', item._id]);
+    this.router.navigate(['/portal/experience', item._id]);
   }
 
   onDelete(item: ExperienceModel): void {
