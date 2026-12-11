@@ -1,11 +1,17 @@
-import { inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, PLATFORM_ID } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 
-export const authGuardGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
-  // const token = sessionStorage.getItem('auth_token');
-  console.log('access tokeqqq');
-  const token = localStorage.getItem('auth_token');
+  const platformId = inject(PLATFORM_ID);
+
+  // Prevent sessionStorage access during SSR
+  if (!isPlatformBrowser(platformId)) {
+    return router.createUrlTree(['/login']);
+  }
+
+  const token = sessionStorage.getItem('auth_token');
   console.log('access toke', token);
 
   if (token) {
