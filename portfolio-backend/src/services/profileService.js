@@ -2,28 +2,32 @@ const profileRepository = require('../repositories/profileRepository');
 
 class ProfileService {
 
-    async getProfile() {
-        const profile = await profileRepository.getProfile();
+    async getProfile(userId) {
+        const profile = await profileRepository.getProfile(userId);
 
         if (!profile) {
-            throw new Error('Profile not found');
+            const error = new Error('Profile not found');
+            error.statusCode = 404;
+            throw error;
         }
 
         return profile;
     }
 
-    async createProfile(data) {
-        const existingProfile = await profileRepository.getProfile();
+    async createProfile(userId, data) {
+        const existingProfile = await profileRepository.getProfile(userId);
 
         if (existingProfile) {
-            throw new Error('Profile already exists');
+            const error = new Error('Profile already exists');
+            error.statusCode = 409;
+            throw error;
         }
 
-        return await profileRepository.createProfile(data);
+        return await profileRepository.createProfile(userId, data);
     }
 
-    async updateProfile(data) {
-        return await profileRepository.updateProfile(data);
+    async updateProfile(userId, data) {
+        return await profileRepository.updateProfile(userId, data);
     }
 
 }

@@ -9,9 +9,9 @@ import {
 
 import { finalize } from 'rxjs';
 
-import { LoginService } from './services/login-service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ToastrService } from '@iqx-limited/ngx-toastr';
+import { LoginService } from './services/login-service';
 
 @Component({
   selector: 'app-login',
@@ -71,7 +71,7 @@ export class Login {
           this.isLoading = false;
           this.toastr.success(
             response.message || 'Login successful!',
-            'Welcome1'
+            'Welcome'
           );
 
           this.router.navigateByUrl('/portal/dashboard');

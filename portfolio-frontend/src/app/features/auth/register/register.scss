@@ -1,0 +1,154 @@
+/* Extends ../login/login.scss (loaded first via styleUrls). */
+
+.register-card {
+  min-height: 640px;
+}
+
+.login-form-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.form-heading p {
+  margin-bottom: 26px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+/* Left panel list */
+.brand-message {
+  margin-top: 60px;
+}
+
+.feature-list {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #a0aec3;
+    font-size: 13px;
+  }
+
+  i {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: rgba(65, 105, 225, 0.16);
+    color: #7f9bff;
+    font-size: 14px;
+  }
+}
+
+/* Password + confirm side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+
+  .form-group {
+    margin-bottom: 8px;
+  }
+}
+
+.input-container input.mismatch {
+  border-color: #e56c75;
+}
+
+.hint {
+  display: block;
+  margin-top: 7px;
+  color: #6f7f98;
+  font-size: 11px;
+}
+
+/* Strength meter */
+.password-feedback {
+  min-height: 18px;
+  margin-bottom: 14px;
+}
+
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.strength-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+
+  span {
+    height: 4px;
+    border-radius: 2px;
+    background: #26344b;
+    transition: background 0.2s;
+  }
+}
+
+.strength-label {
+  min-width: 44px;
+  color: #91a0b6;
+  font-size: 11px;
+  text-align: right;
+}
+
+$strength-colors: (1: #e56c75, 2: #e0a84f, 3: #6fa8ff, 4: #4cc38a);
+
+@each $score, $color in $strength-colors {
+  .strength[data-score='#{$score}'] {
+    .strength-bars span:nth-child(-n + #{$score}) {
+      background: $color;
+    }
+    .strength-label {
+      color: $color;
+    }
+  }
+}
+
+/* Terms */
+.terms {
+  margin: 4px 0 8px;
+}
+
+.terms-error {
+  margin: 0 0 14px;
+}
+
+.terms + .login-button,
+.terms ~ .error-alert {
+  margin-top: 14px;
+}
+
+/* Footer link */
+.auth-switch-link {
+  color: #7f9bff;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: #a3b8ff;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

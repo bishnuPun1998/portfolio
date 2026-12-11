@@ -4,7 +4,7 @@ class ProfileController {
 
     async getProfile(req, res, next) {
         try {
-            const profile = await profileService.getProfile();
+            const profile = await profileService.getProfile(req.user.userId);
 
             res.status(200).json({
                 success: true,
@@ -19,7 +19,7 @@ class ProfileController {
 
     async createProfile(req, res, next) {
         try {
-            const profile = await profileService.createProfile(req.body);
+            const profile = await profileService.createProfile(req.user.userId,req.body);
 
             res.status(201).json({
                 success: true,
@@ -34,7 +34,7 @@ class ProfileController {
 
     async updateProfile(req, res, next) {
         try {
-            const profile = await profileService.updateProfile(req.body);
+            const profile = await profileService.updateProfile(req.user.userId,req.body);
 
             res.status(200).json({
                 success: true,

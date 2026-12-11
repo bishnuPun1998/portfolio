@@ -1,61 +1,72 @@
-const mongoose = require('mongoose');
+const mongoose = require ('mongoose');
 
-const profileSchema = new mongoose.Schema({
+const profileSchema = new mongoose.Schema (
+  {
+    // Owner of this profile (one profile per user)
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+      unique: true,
+      index: true,
+    },
+    
     name: {
-        type: String,
-        required: true,
-        trim: true
+      type: String,
+      required: true,
+      trim: true,
     },
 
     title: {
-        type: String,
-        required: true,
-        trim: true
+      type: String,
+      required: false,
+      trim: true,
     },
 
     tagline: {
-        type: String,
-        trim: true
+      type: String,
+      trim: true,
     },
 
     about: {
-        type: String,
-        trim: true
+      type: String,
+      trim: true,
     },
 
     email: {
-        type: String,
-        trim: true,
-        lowercase: true
+      type: String,
+      trim: true,
+      lowercase: true,
     },
 
     phone: {
-        type: String,
-        trim: true
+      type: String,
+      trim: true,
     },
 
     location: {
-        type: String,
-        trim: true
+      type: String,
+      trim: true,
     },
 
     profileImage: {
-        type: String
+      type: String,
     },
 
     resumeUrl: {
-        type: String
+      type: String,
     },
 
     socialLinks: {
-        github: String,
-        linkedin: String,
-        portfolio: String,
-        twitter: String
-    }
+      github: String,
+      linkedin: String,
+      portfolio: String,
+      twitter: String,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
-}, {
-    timestamps: true
-});
-
-module.exports = mongoose.model('Profile', profileSchema);
+module.exports = mongoose.model ('Profile', profileSchema);

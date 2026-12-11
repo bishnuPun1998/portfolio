@@ -1,28 +1,27 @@
-const Profile = require('../models/Profile');
+const Profile = require ('../models/Profile');
 
 class ProfileRepository {
+  async getProfile (userId) {
+    return await Profile.findOne ({userId});
+  }
+  async createProfile (userId, data) {
+    return await Profile.create ({...data, userId});
+  }
 
-    async getProfile() {
-        return await Profile.findOne();
-    }
+  async updateProfile (userId, data) {
+    delete data.userId; // never let the client move a profile to another user
 
-    async createProfile(data) {
-        return await Profile.create(data);
-    }
-
-    async updateProfile(data) {
-        return await Profile.findOneAndUpdate(
-            {},
-            { $set: data },
-            {
-                new: true,
-                upsert: true,
-                runValidators: true,
-                setDefaultsOnInsert: true
-            }
-        );
-    }
-
+    return await Profile.findOneAndUpdate (
+      {userId},
+      {$set: data},
+      {
+        new: true,
+        upsert: true,
+        runValidators: true,
+        setDefaultsOnInsert: true,
+      }
+    );
+  }
 }
 
-module.exports = new ProfileRepository();
+module.exports = new ProfileRepository ();

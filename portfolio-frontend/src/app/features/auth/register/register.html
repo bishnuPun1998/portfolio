@@ -1,0 +1,243 @@
+<div class="login-page">
+  <div class="login-card register-card">
+
+    <!-- Left: Branding -->
+    <section class="login-brand">
+      <div class="brand-logo">
+        <i class="bi bi-code-slash"></i>
+      </div>
+
+      <div class="brand-content">
+        <h1>Portfolio<span>.</span></h1>
+        <p class="brand-subtitle">Personal Portfolio Management</p>
+
+        <div class="brand-message">
+          <span class="eyebrow">CREATE YOUR ACCOUNT</span>
+          <h2>Build your portfolio in one place.</h2>
+
+          <ul class="feature-list">
+            <li><i class="bi bi-person-badge"></i> Profile, education and experience</li>
+            <li><i class="bi bi-kanban"></i> Projects, skills and certificates</li>
+            <li><i class="bi bi-link-45deg"></i> A public page at your own username</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="brand-bottom">
+        <span>BUILT FOR CREATIVITY.</span>
+        <span>DESIGNED FOR GROWTH.</span>
+      </div>
+    </section>
+
+    <!-- Right: Registration form -->
+    <section class="login-form-section">
+      <div class="form-heading">
+        <span class="welcome-text">GET STARTED</span>
+        <h2>Create account</h2>
+        <p>It takes less than a minute.</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Full name -->
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <div class="input-container">
+            <i class="bi bi-person"></i>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Jane Doe"
+              autocomplete="name"
+              (input)="clearServerError('name')"
+            />
+          </div>
+          @if (showError('name')) {
+            <small class="error-message">
+              @if (serverErrors().name) {
+                {{ serverErrors().name }}
+              } @else if (f.name.hasError('required')) {
+                Full name is required.
+              } @else {
+                Name must be 2 to 60 characters.
+              }
+            </small>
+          }
+        </div>
+
+        <!-- Username -->
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-container">
+            <i class="bi bi-at"></i>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              placeholder="jane-doe"
+              autocomplete="username"
+              autocapitalize="off"
+              spellcheck="false"
+              (input)="onUsernameInput()"
+            />
+          </div>
+          @if (showError('username')) {
+            <small class="error-message">
+              @if (serverErrors().username) {
+                {{ serverErrors().username }}
+              } @else if (f.username.hasError('required')) {
+                Username is required.
+              } @else {
+                Use 3–30 lowercase letters, numbers or hyphens. It can’t start or end with a hyphen.
+              }
+            </small>
+          } @else {
+            <small class="hint">
+              Your public page: /u/{{ f.username.value || 'username' }}
+            </small>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <div class="input-container">
+            <i class="bi bi-envelope"></i>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              (input)="clearServerError('email')"
+            />
+          </div>
+          @if (showError('email')) {
+            <small class="error-message">
+              @if (serverErrors().email) {
+                {{ serverErrors().email }}
+              } @else if (f.email.hasError('required')) {
+                Email address is required.
+              } @else {
+                Enter a valid email address.
+              }
+            </small>
+          }
+        </div>
+
+        <!-- Password + confirm -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-container">
+              <i class="bi bi-lock"></i>
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+                (input)="clearServerError('password')"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              >
+                <i [class]="showPassword() ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="input-container">
+              <i class="bi bi-lock-fill"></i>
+              <input
+                id="confirmPassword"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                placeholder="Repeat password"
+                autocomplete="new-password"
+                [class.mismatch]="f.confirmPassword.touched && registerForm.hasError('passwordMismatch')"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Strength meter + password errors -->
+        <div class="password-feedback">
+          @if (f.password.value) {
+            <div class="strength" [attr.data-score]="passwordStrength">
+              <div class="strength-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <small class="strength-label">{{ passwordStrengthLabel }}</small>
+            </div>
+          }
+
+          @if (showError('password')) {
+            <small class="error-message">
+              @if (serverErrors().password) {
+                {{ serverErrors().password }}
+              } @else if (f.password.hasError('required')) {
+                Password is required.
+              } @else if (f.password.hasError('minlength')) {
+                Password must be at least 8 characters.
+              } @else {
+                Password must include at least one letter and one number.
+              }
+            </small>
+          }
+
+          @if (f.confirmPassword.touched && f.confirmPassword.hasError('required')) {
+            <small class="error-message">Confirm your password.</small>
+          } @else if (f.confirmPassword.touched && registerForm.hasError('passwordMismatch')) {
+            <small class="error-message">Passwords don’t match.</small>
+          }
+        </div>
+
+        <!-- Terms -->
+        <div class="form-options terms">
+          <label class="remember-me">
+            <input type="checkbox" formControlName="acceptTerms" />
+            <span>I agree to the Terms of Service and Privacy Policy</span>
+          </label>
+        </div>
+        @if (f.acceptTerms.touched && f.acceptTerms.invalid) {
+          <small class="error-message terms-error">Accept the terms to create an account.</small>
+        }
+
+        <!-- General error -->
+        @if (formError()) {
+          <div class="error-alert" role="alert">
+            <i class="bi bi-exclamation-circle"></i>
+            {{ formError() }}
+          </div>
+        }
+
+        <!-- Submit -->
+        <button type="submit" class="login-button" [disabled]="isLoading()">
+          @if (isLoading()) {
+            <span class="spinner-border spinner-border-sm"></span>
+            Creating account...
+          } @else {
+            <span>Create account</span>
+            <i class="bi bi-arrow-right"></i>
+          }
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <span>Already have an account?</span>
+        <a routerLink="/login" class="auth-switch-link">Sign in</a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    © 2026 Portfolio Management System. All rights reserved.
+  </footer>
+</div>
