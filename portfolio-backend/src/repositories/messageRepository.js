@@ -1,10 +1,12 @@
-
+const mongoose = require('mongoose');
 const Message = require('../models/Message');
+const User = require('../models/User');
 
+// Every inbox method is scoped by userId (the owner who received the message).
 class MessageRepository {
 
-  // Get all messages
-  async findAll(filter = {}, options = {}) {
+  // Get the owner's messages (filter already contains userId)
+  async findAll(filter, options = {}) {
     const { skip = 0, limit = 10, sort = { createdAt: -1 } } = options;
 
     return Message.find(filter)
@@ -14,28 +16,29 @@ class MessageRepository {
       .lean();
   }
 
-  // Count messages
-  async count(filter = {}) {
+  // Count messages (filter already contains userId)
+  async count(filter) {
     return Message.countDocuments(filter);
   }
 
-  // Find message by ID
-  async findById(id) {
+  // Find one message, only if it belongs to the owner
+  async findById(id, userId) {
     return Message.findOne({
       _id: id,
+      userId,
       isDeleted: false,
     });
   }
 
-  // Create message
+  // Create message (data already contains userId)
   async create(data) {
     return Message.create(data);
   }
 
-  // Update message
-  async update(id, data) {
+  // Update message, only if it belongs to the owner
+  async update(id, userId, data) {
     return Message.findOneAndUpdate(
-      { _id: id, isDeleted: false },
+      { _id: id, userId, isDeleted: false },
       data,
       {
         new: true,
@@ -44,20 +47,24 @@ class MessageRepository {
     );
   }
 
-  // Soft delete message
-  async delete(id) {
+  // Soft delete message, only if it belongs to the owner
+  async delete(id, userId) {
     return Message.findOneAndUpdate(
-      { _id: id, isDeleted: false },
+      { _id: id, userId, isDeleted: false },
       { isDeleted: true },
       { new: true }
     );
   }
 
-  // Get inbox statistics
-  async getStats() {
-    const result = await Message.aggregate([
+  // Inbox statistics for one owner
+  async getStats(userId) {
+    return Message.aggregate([
       {
-        $match: { isDeleted: false },
+        // aggregate() does not cast types, so convert the string id ourselves
+        $match: {
+          userId: new mongoose.Types.ObjectId(userId),
+          isDeleted: false,
+        },
       },
       {
         $group: {
@@ -66,8 +73,18 @@ class MessageRepository {
         },
       },
     ]);
+  }
 
-    return result;
+  // Find the active portfolio owner a visitor is writing to
+  async findOwnerByUsername(username) {
+    return User.findOne({
+      username: String(username).toLowerCase().trim(),
+      isActive: true,
+    }).select('_id name username');
+  }
+
+  async findOwnerById(id) {
+    return User.findOne({ _id: id, isActive: true }).select('_id name username');
   }
 }
 

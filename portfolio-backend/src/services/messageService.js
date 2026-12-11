@@ -1,6 +1,7 @@
 const mongoose = require ('mongoose');
 const messageRepository = require ('../repositories/messageRepository');
 const notificationService = require ('./notificationService');
+
 class MessageService {
   // Common error helper
   createError (message, statusCode) {
@@ -16,25 +17,70 @@ class MessageService {
     }
   }
 
-  // Create a new message
-  // async createMessage (data) {
-  //   return messageRepository.create ({
-  //     name: data.name,
-  //     email: data.email,
-  //     subject: data.subject,
-  //     message: data.message,
-  //   });
-  // }
+  // Work out which portfolio owner the visitor is writing to.
+  // 1. body.username  (each user's public portfolio page sends its own username)
+  // 2. PORTFOLIO_OWNER_ID from .env (fallback, keeps the old contact form working)
+  async resolveOwner (username) {
+    if (username) {
+      const owner = await messageRepository.findOwnerByUsername (username);
+      if (!owner) throw this.createError ('Portfolio owner not found', 404);
+      return owner;
+    }
 
-  // Get all messages with pagination and filters
-  async getAllMessages (query = {}) {
+    const fallbackId = process.env.PORTFOLIO_OWNER_ID;
+    if (fallbackId && mongoose.Types.ObjectId.isValid (fallbackId)) {
+      const owner = await messageRepository.findOwnerById (fallbackId);
+      if (owner) return owner;
+    }
+
+    throw this.createError ('Recipient username is required', 400);
+  }
+
+  // Create a new message (PUBLIC - visitor sends it to a portfolio owner)
+  async createMessage (data) {
+    const owner = await this.resolveOwner (data.username);
+
+    // Only these fields are saved; the owner comes from resolveOwner
+    const message = await messageRepository.create ({
+      userId: owner._id,
+      name: data.name,
+      email: data.email,
+      subject: data.subject,
+      message: data.message,
+    });
+
+    // Notify the owner who received it
+    try {
+      await notificationService.create ({
+        userId: owner._id,
+        title: 'New message received',
+        message: `You received a new message from ${message.name}.`,
+        type: 'info',
+        link: '/portal/messages',
+        relatedModel: 'Message',
+        relatedId: message._id,
+      });
+    } catch (notificationError) {
+      console.error (
+        'Notification creation failed:',
+        notificationError.message
+      );
+    }
+
+    return message;
+  }
+
+  // Get the owner's messages with pagination and filters
+  async getAllMessages (userId, query = {}) {
     const page = Math.max (1, parseInt (query.page, 10) || 1);
     const limit = Math.min (
       100,
       Math.max (1, parseInt (query.limit, 10) || 10)
     );
 
+    // Always restrict to the logged-in user's inbox
     const filter = {
+      userId,
       isDeleted: false,
     };
 
@@ -87,64 +133,52 @@ class MessageService {
   }
 
   // Get single message
-  async getMessageById (id) {
+  async getMessageById (id, userId) {
     this.validateId (id);
 
-    const message = await messageRepository.findById (id);
-
-    if (!message) {
-      throw this.createError ('Message not found', 404);
-    }
+    const message = await messageRepository.findById (id, userId);
+    if (!message) throw this.createError ('Message not found', 404);
 
     return message;
   }
 
   // Mark as read
-  async markAsRead (id) {
+  async markAsRead (id, userId) {
     this.validateId (id);
 
-    const message = await messageRepository.update (id, {
+    const message = await messageRepository.update (id, userId, {
       status: 'read',
     });
-
-    if (!message) {
-      throw this.createError ('Message not found', 404);
-    }
+    if (!message) throw this.createError ('Message not found', 404);
 
     return message;
   }
 
   // Archive message
-  async archiveMessage (id) {
+  async archiveMessage (id, userId) {
     this.validateId (id);
 
-    const message = await messageRepository.update (id, {
+    const message = await messageRepository.update (id, userId, {
       status: 'archived',
     });
-
-    if (!message) {
-      throw this.createError ('Message not found', 404);
-    }
+    if (!message) throw this.createError ('Message not found', 404);
 
     return message;
   }
 
-  // Delete message
-  async deleteMessage (id) {
+  // Delete message (soft delete)
+  async deleteMessage (id, userId) {
     this.validateId (id);
 
-    const message = await messageRepository.delete (id);
-
-    if (!message) {
-      throw this.createError ('Message not found', 404);
-    }
+    const message = await messageRepository.delete (id, userId);
+    if (!message) throw this.createError ('Message not found', 404);
 
     return message;
   }
 
-  // Inbox statistics
-  async getMessageStats () {
-    const stats = await messageRepository.getStats ();
+  // Inbox statistics for the logged-in user
+  async getMessageStats (userId) {
+    const stats = await messageRepository.getStats (userId);
 
     const result = {
       total: 0,
@@ -160,49 +194,6 @@ class MessageService {
 
     return result;
   }
-
-  //notification
- 
-  // Create a new message
-  async createMessage(data) {
-    // Save message
-    const message = await messageRepository.create({
-      name: data.name,
-      email: data.email,
-      subject: data.subject,
-      message: data.message
-    });
-
-    // Generate notification
-    try {
-      const ownerId = process.env.PORTFOLIO_OWNER_ID;
-
-      if (!ownerId) {
-        throw new Error('PORTFOLIO_OWNER_ID is not configured');
-      }
-
-      const notification = await notificationService.create({
-        userId: ownerId,
-        title: 'New message received',
-        message: `You received a new message from ${message.name}.`,
-        type: 'info',
-        link: '/portal/messages',
-        relatedModel: 'Message',
-        relatedId: message._id
-      });
-
-      console.log('Notification created:', notification._id);
-
-    } catch (notificationError) {
-      console.error(
-        'Notification creation failed:',
-        notificationError.message
-      );
-    }
-
-    return message;
-  }
-
 }
 
 module.exports = new MessageService ();

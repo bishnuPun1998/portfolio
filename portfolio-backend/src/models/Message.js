@@ -3,6 +3,14 @@ const mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema(
   {
+    // Portfolio owner who RECEIVES this message (not the visitor who sent it)
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+      index: true,
+    },
+
     name: {
       type: String,
       required: true,
@@ -48,8 +56,8 @@ const messageSchema = new mongoose.Schema(
   }
 );
 
-// Indexes for inbox filtering and sorting
-messageSchema.index({ status: 1, createdAt: -1 });
-messageSchema.index({ isDeleted: 1, createdAt: -1 });
+// Indexes for each owner's inbox filtering and sorting
+messageSchema.index({ userId: 1, isDeleted: 1, createdAt: -1 });
+messageSchema.index({ userId: 1, isDeleted: 1, status: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Message', messageSchema);

@@ -1,58 +1,33 @@
 const express = require ('express');
 const router = express.Router ();
 
+const authenticateToken = require ('../middleware/auth');
 const messageController = require ('../controllers/messageController');
 const {validateMessage} = require ('../middleware/messageValidator');
 
-// Import your existing JWT authentication middleware here
-// Example: const { protect } = require('../middleware/authMiddleware');
-
-// PUBLIC ROUTE
+// PUBLIC ROUTE - a visitor sends a message to a portfolio owner
+// Body: { username, name, email, subject, message }
 router.post ('/', validateMessage, messageController.create);
 
-// ADMIN ROUTES
-// Add your existing protect middleware before each admin controller.
+// Everything below is the logged-in user's own inbox (req.user.userId)
+router.use (authenticateToken);
 
-// GET message statistics
-router.get (
-  '/stats',
-  /* protect, */
-  messageController.getStats
-);
+// GET message statistics (must come before '/:id')
+router.get ('/stats', messageController.getStats);
 
-// GET all messages
-router.get (
-  '/',
-  /* protect, */
-  messageController.getAll
-);
+// GET all messages (?page=&limit=&status=&search=)
+router.get ('/', messageController.getAll);
 
 // GET single message
-router.get (
-  '/:id',
-  /* protect, */
-  messageController.getById
-);
+router.get ('/:id', messageController.getById);
 
 // Mark as read
-router.patch (
-  '/:id/read',
-  /* protect, */
-  messageController.markAsRead
-);
+router.patch ('/:id/read', messageController.markAsRead);
 
 // Archive message
-router.patch (
-  '/:id/archive',
-  /* protect, */
-  messageController.archive
-);
+router.patch ('/:id/archive', messageController.archive);
 
-// Delete message
-router.delete (
-  '/:id',
-  /* protect, */
-  messageController.delete
-);
+// Delete message (soft delete)
+router.delete ('/:id', messageController.delete);
 
 module.exports = router;
