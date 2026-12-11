@@ -5,7 +5,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 import { Project, ProjectService } from '../services/project-service';
 
-const LIST_ROUTE = '/projects';
+const LIST_ROUTE = '/portal/projects';
 
 @Component({
   selector: 'app-project-view',

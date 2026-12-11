@@ -6,7 +6,7 @@
 
     @if (education(); as e) {
       <div class="header-actions">
-        <a class="btn-edit" [routerLink]="['/education/edit', e._id]">Edit</a>
+        <a class="btn-edit" [routerLink]="['/portal/education/edit', e._id]">Edit</a>
         <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
           {{ deleting() ? 'Deleting...' : 'Delete' }}
         </button>

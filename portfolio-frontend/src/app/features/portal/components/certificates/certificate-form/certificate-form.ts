@@ -16,7 +16,7 @@ import {
   CertificateService,
 } from '../services/certificate-service';
 
-const LIST_ROUTE = '/certificates';
+const LIST_ROUTE = '/portal/certificates';
 const URL_PATTERN = /^https?:\/\/\S+$/i;
 
 /** expiryDate must not be before issueDate (yyyy-MM-dd strings compare correctly) */

@@ -6,7 +6,7 @@
 
     @if (experience(); as e) {
       <div class="header-actions">
-        <a class="btn-edit" [routerLink]="['/experience/edit', e._id]">Edit</a>
+        <a class="btn-edit" [routerLink]="['/portal/experience/edit', e._id]">Edit</a>
         <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
           {{ deleting() ? 'Deleting...' : 'Delete' }}
         </button>

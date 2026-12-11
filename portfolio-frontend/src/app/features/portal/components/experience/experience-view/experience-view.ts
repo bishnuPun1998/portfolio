@@ -5,7 +5,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 import { Experience, ExperienceService } from '../services/experience-service';
 
-const LIST_ROUTE = '/experience';
+const LIST_ROUTE = '/portal/experience';
 
 @Component({
   selector: 'app-experience-view',

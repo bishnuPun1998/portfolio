@@ -5,7 +5,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 import { Skill, SkillPayload, SkillProficiency, SkillService } from '../services/skill-service';
 
-const LIST_ROUTE = '/skills';
+const LIST_ROUTE = '/portal/skills';
 
 type FieldName = 'name' | 'category' | 'yearsOfExperience' | 'displayOrder';
 

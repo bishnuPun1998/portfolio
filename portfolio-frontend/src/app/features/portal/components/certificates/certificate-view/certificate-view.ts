@@ -5,7 +5,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 import { Certificate, CertificateService } from '../services/certificate-service';
 
-const LIST_ROUTE = '/certificates';
+const LIST_ROUTE = '/portal/certificates';
 
 @Component({
   selector: 'app-certificate-view',

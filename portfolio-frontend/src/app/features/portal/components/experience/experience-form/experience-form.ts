@@ -15,7 +15,7 @@ import { Experience, ExperiencePayload, ExperienceService } from '../services/ex
 import { ToastrService } from '@iqx-limited/ngx-toastr';
 import { response } from 'express';
 
-const LIST_ROUTE = '/experience';
+const LIST_ROUTE = '/portal/experience';
 
 /** endDate must not be before startDate (yyyy-MM-dd strings compare correctly) */
 function dateRangeValidator(group: AbstractControl): ValidationErrors | null {

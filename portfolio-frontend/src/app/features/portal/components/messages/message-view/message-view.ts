@@ -5,7 +5,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 import { Message, MessageService, MessageStatus } from '../services/message-service';
 
-const LIST_ROUTE = '/messages';
+const LIST_ROUTE = '/portal/messages';
 
 @Component({
   selector: 'app-message-view',

@@ -14,7 +14,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 import { Education, EducationPayload, EducationService } from '../services/education-service';
 
-const LIST_ROUTE = '/education';
+const LIST_ROUTE = '/portal/education';
 const URL_PATTERN = /^https?:\/\/\S+$/i;
 
 /** endDate must not be before startDate (yyyy-MM-dd strings compare correctly) */

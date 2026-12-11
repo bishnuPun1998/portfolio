@@ -19,7 +19,7 @@ import {
   ProjectStatus,
 } from '../services/project-service';
 
-const LIST_ROUTE = '/projects';
+const LIST_ROUTE = '/portal/projects';
 const URL_PATTERN = /^https?:\/\/\S+$/i;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

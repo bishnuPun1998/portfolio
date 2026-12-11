@@ -5,7 +5,7 @@ import { ToastrService } from '@iqx-limited/ngx-toastr';
 
 import { Education, EducationService } from '../services/education-service';
 
-const LIST_ROUTE = '/education';
+const LIST_ROUTE = '/portal/education';
 
 @Component({
   selector: 'app-education-view',

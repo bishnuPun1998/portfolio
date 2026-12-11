@@ -6,7 +6,7 @@
 
     @if (project(); as p) {
       <div class="header-actions">
-        <a class="btn-edit" [routerLink]="['/projects/edit', p._id]">Edit</a>
+        <a class="btn-edit" [routerLink]="['/portal/projects/edit', p._id]">Edit</a>
         <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="deleting()">
           {{ deleting() ? 'Deleting...' : 'Delete' }}
         </button>
