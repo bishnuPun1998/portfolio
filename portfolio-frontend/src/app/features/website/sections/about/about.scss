@@ -1,0 +1,38 @@
+@use '../../styles/shared' as *;
+
+.section { @include section-shell; background: var(--surface); }
+.inner { @include container; }
+.heading { @include section-heading; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-text {
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+  white-space: pre-line; // keeps the paragraphs the owner typed
+}
+
+.details {
+  @include card;
+  margin: 0;
+  padding: 22px;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+
+  li { display: grid; grid-template-columns: 22px 1fr; column-gap: 12px; row-gap: 2px; align-items: center; }
+  i { grid-row: span 2; color: var(--accent); font-size: 18px; }
+  .label { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+  a { @include link-reset; color: var(--text); font-weight: 600; overflow-wrap: anywhere; &:hover { color: var(--accent); } }
+  li > span:last-child { font-weight: 600; }
+}
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+}

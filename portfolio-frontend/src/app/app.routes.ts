@@ -3,6 +3,24 @@ import { guestGuard } from './core/guest_guard/guest-guard';
 import { authGuard } from './core/guards/auth-guard-guard';
 
 export const routes: Routes = [
+  // Public landing page
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./features/marketing/home/home').then((m) => m.Home),
+  },
+
+  // Public portfolio website: /u/<username> and /u/<username>/projects/<slug>
+  {
+    path: 'u/:username',
+    loadChildren: () => import('./features/website/website.routes').then((m) => m.WEBSITE_ROUTES),
+  },
+  {
+    path: 'portfolio-not-found',
+    loadComponent: () =>
+      import('./features/website/pages/not-found/not-found').then((m) => m.PortfolioNotFound),
+  },
+
   {
     path: 'login',
     canActivate: [guestGuard],

@@ -1,0 +1,48 @@
+@use '../../styles/shared' as *;
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 26px 0;
+
+  p { margin: 0; color: var(--muted); font-size: 14px; }
+}
+
+.social {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    @include link-reset;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+
+    &:hover { border-color: var(--accent); color: var(--accent); }
+  }
+}
+
+.top {
+  @include link-reset;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+
+  &:hover { text-decoration: underline; }
+}

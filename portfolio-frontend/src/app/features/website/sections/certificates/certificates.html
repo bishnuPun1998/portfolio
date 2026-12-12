@@ -1,0 +1,43 @@
+<section class="section" id="certificates">
+  <div class="inner">
+    <div class="heading">
+      <p class="eyebrow">Certificates</p>
+      <h2>Courses and credentials</h2>
+    </div>
+
+    <div class="grid">
+      @for (cert of items(); track cert._id) {
+        <article class="card">
+          @if (cert.certificateImage) {
+            <img class="cert-image" [src]="cert.certificateImage" [alt]="cert.title + ' certificate'" loading="lazy" />
+          }
+
+          <div class="body">
+            <h3>{{ cert.title }}</h3>
+            <p class="issuer">{{ cert.issuer }}</p>
+
+            <p class="when">
+              Issued {{ cert.issueDate | date: 'MMM y' }}
+              &middot;
+              {{ cert.doesNotExpire || !cert.expiryDate ? 'No expiry' : 'Expires ' + (cert.expiryDate | date: 'MMM y') }}
+            </p>
+
+            @if (cert.description) { <p class="description">{{ cert.description }}</p> }
+
+            @if (cert.skills.length) {
+              <ul class="tech" aria-label="Skills covered">
+                @for (skill of cert.skills; track skill) { <li>{{ skill }}</li> }
+              </ul>
+            }
+
+            @if (cert.credentialUrl) {
+              <a class="verify" [href]="cert.credentialUrl" target="_blank" rel="noopener noreferrer">
+                Verify credential <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

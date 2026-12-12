@@ -1,0 +1,38 @@
+<section class="section" id="skills">
+  <div class="inner">
+    <div class="heading">
+      <p class="eyebrow">Skills</p>
+      <h2>What I work with</h2>
+    </div>
+
+    <div class="groups">
+      @for (group of groups(); track group.category) {
+        <article class="group">
+          <h3>{{ group.category }}</h3>
+
+          <ul>
+            @for (skill of group.skills; track skill._id) {
+              <li>
+                <div class="row">
+                  <span class="name">
+                    @if (skill.icon) { <i class="bi" [class]="skill.icon" aria-hidden="true"></i> }
+                    {{ skill.name }}
+                  </span>
+                  <span class="level">{{ skill.proficiency }}</span>
+                </div>
+
+                <div class="bar" role="img" [attr.aria-label]="skill.name + ': ' + skill.proficiency">
+                  <span [style.width.%]="percent(skill.proficiency)"></span>
+                </div>
+
+                @if (skill.yearsOfExperience) {
+                  <small>{{ skill.yearsOfExperience }} {{ skill.yearsOfExperience === 1 ? 'year' : 'years' }}</small>
+                }
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

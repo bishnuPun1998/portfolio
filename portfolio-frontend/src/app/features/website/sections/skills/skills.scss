@@ -1,0 +1,35 @@
+@use '../../styles/shared' as *;
+
+.section { @include section-shell; background: var(--bg); }
+.inner { @include container; }
+.heading { @include section-heading; }
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.group {
+  @include card;
+  padding: 24px;
+
+  h3 { margin: 0 0 18px; font-size: 18px; }
+
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+}
+
+.row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+.name { font-weight: 600; display: inline-flex; align-items: center; gap: 8px; i { color: var(--accent); } }
+.level { color: var(--muted); font-size: 13px; }
+
+.bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+
+  span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #7563e8); }
+}
+
+small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }

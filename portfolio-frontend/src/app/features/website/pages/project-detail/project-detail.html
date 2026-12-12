@@ -1,0 +1,111 @@
+<div class="page">
+  <a class="back" [routerLink]="['/u', store.username()]" fragment="projects">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i> All projects
+  </a>
+
+  @if (project(); as p) {
+    <article>
+      <header class="head">
+        <div class="badges">
+          <span class="badge">{{ p.category }}</span>
+          <span class="badge status" [attr.data-status]="p.status">{{ p.status }}</span>
+          @if (p.isFeatured) { <span class="badge featured">Featured</span> }
+        </div>
+
+        <h1>{{ p.title }}</h1>
+        <p class="lead">{{ p.description }}</p>
+
+        <div class="actions">
+          @if (p.liveUrl) {
+            <a class="btn-primary" [href]="p.liveUrl" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Live demo
+            </a>
+          }
+          @if (p.githubUrl) {
+            <a class="btn-ghost" [href]="p.githubUrl" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i> Source code
+            </a>
+          }
+        </div>
+      </header>
+
+      @if (shownImage(); as image) {
+        <figure class="gallery">
+          <img class="main-image" [src]="image" [alt]="p.title + ' screenshot'" />
+
+          @if (images().length > 1) {
+            <ul class="thumbs" aria-label="Project images">
+              @for (url of images(); track url) {
+                <li>
+                  <button type="button" [class.active]="url === image" (click)="pick(url)"
+                    [attr.aria-label]="'Show image ' + ($index + 1)">
+                    <img [src]="url" alt="" loading="lazy" />
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </figure>
+      }
+
+      <div class="layout">
+        <div class="content">
+          @if (p.fullDescription) {
+            <h2>About this project</h2>
+            <p class="full">{{ p.fullDescription }}</p>
+          }
+
+          @if (p.features.length) {
+            <h2>Key features</h2>
+            <ul class="features">
+              @for (feature of p.features; track feature) {
+                <li><i class="bi bi-check2-circle" aria-hidden="true"></i> {{ feature }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <aside class="side">
+          <section>
+            <h3>Details</h3>
+            <dl>
+              <dt>Status</dt><dd>{{ p.status }}</dd>
+              <dt>Category</dt><dd>{{ p.category }}</dd>
+              @if (p.startDate) { <dt>Started</dt><dd>{{ p.startDate | date: 'MMM y' }}</dd> }
+              @if (p.completionDate) { <dt>Completed</dt><dd>{{ p.completionDate | date: 'MMM y' }}</dd> }
+            </dl>
+          </section>
+
+          @if (p.technologies.length) {
+            <section>
+              <h3>Built with</h3>
+              <ul class="tech">
+                @for (tech of p.technologies; track tech) { <li>{{ tech }}</li> }
+              </ul>
+            </section>
+          }
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="More projects">
+        @if (neighbours().prev; as prev) {
+          <a [routerLink]="['/u', store.username(), 'projects', prev.slug]">
+            <small>Previous</small>{{ prev.title }}
+          </a>
+        } @else { <span></span> }
+
+        @if (neighbours().next; as next) {
+          <a class="next" [routerLink]="['/u', store.username(), 'projects', next.slug]">
+            <small>Next</small>{{ next.title }}
+          </a>
+        }
+      </nav>
+    </article>
+  } @else {
+    <div class="missing">
+      <h1>Project not found</h1>
+      <p>This project does not exist or was removed.</p>
+      <a class="btn-primary" [routerLink]="['/u', store.username()]" fragment="projects">Back to projects</a>
+    </div>
+  }
+</div>

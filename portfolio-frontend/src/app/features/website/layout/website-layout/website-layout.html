@@ -1,0 +1,13 @@
+<app-website-header
+  [name]="store.displayName()"
+  [username]="store.username()"
+  [links]="store.navLinks()" />
+
+<main id="main">
+  <router-outlet />
+</main>
+
+<app-website-footer
+  [name]="store.displayName()"
+  [username]="store.username()"
+  [social]="social()" />

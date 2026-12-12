@@ -1,0 +1,39 @@
+// Design tokens for the whole public website (light by default, dark via data-theme).
+:host {
+  --bg: #f6f8fd;
+  --surface: #ffffff;
+  --surface-2: #eef2fb;
+  --text: #172033;
+  --muted: #5b6678;
+  --border: #e1e7f2;
+  --accent: #315eea;
+  --accent-strong: #244bd0;
+  --accent-soft: rgba(49, 94, 234, 0.12);
+  --shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
+  --header-bg: rgba(246, 248, 253, 0.85);
+
+  display: block;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+:host([data-theme='dark']) {
+  --bg: #0f1117;
+  --surface: #171a23;
+  --surface-2: #1d212d;
+  --text: #e8eaf0;
+  --muted: #9aa3b5;
+  --border: #292d39;
+  --accent: #8b9cff;
+  --accent-strong: #a5b2ff;
+  --accent-soft: rgba(139, 156, 255, 0.16);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --header-bg: rgba(15, 17, 23, 0.85);
+}
+
+main {
+  display: block;
+}

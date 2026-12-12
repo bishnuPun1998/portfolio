@@ -1,0 +1,26 @@
+<header class="header">
+  <div class="bar">
+    <a class="logo" [routerLink]="['/u', username()]" (click)="closeMenu()" [attr.aria-label]="name() + ' home'">
+      <span class="logo-mark">{{ initial() }}</span>
+      <span class="logo-name">{{ name() }}</span>
+    </a>
+
+    <nav class="nav" [class.open]="menuOpen()" aria-label="Sections">
+      @for (link of links(); track link.id) {
+        <a [routerLink]="['/u', username()]" [fragment]="link.id" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="tools">
+      <button type="button" class="icon-btn" (click)="theme.toggle()"
+        [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+        <i class="bi" [class]="theme.theme() === 'dark' ? 'bi-sun' : 'bi-moon-stars'" aria-hidden="true"></i>
+      </button>
+
+      <button type="button" class="icon-btn menu-btn" (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">
+        <i class="bi" [class]="menuOpen() ? 'bi-x-lg' : 'bi-list'" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>

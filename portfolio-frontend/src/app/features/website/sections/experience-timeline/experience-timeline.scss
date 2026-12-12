@@ -1,0 +1,90 @@
+@use '../../styles/shared' as *;
+
+.section { @include section-shell; background: var(--bg); }
+.inner { @include container; }
+.heading { @include section-heading; }
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 30px;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  li { position: relative; }
+}
+
+.marker {
+  position: absolute;
+  left: -30px;
+  top: 26px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 4px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.card { @include card; padding: 24px; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; }
+
+h3 { margin: 0; font-size: 19px; }
+
+.company {
+  margin: 4px 0 0;
+  color: var(--accent);
+  font-weight: 600;
+
+  a { @include link-reset; &:hover { text-decoration: underline; } }
+}
+
+.type {
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.when { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; text-align: right; }
+.where { display: block; font-weight: 400; }
+
+.description { margin: 14px 0 0; color: var(--muted); }
+
+.bullets {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+
+  li + li { margin-top: 5px; }
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li { @include chip; }
+}
+
+@media (max-width: 640px) {
+  .when { text-align: left; }
+}

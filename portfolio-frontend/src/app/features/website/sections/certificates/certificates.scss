@@ -1,0 +1,44 @@
+@use '../../styles/shared' as *;
+
+.section { @include section-shell; background: var(--bg); }
+.inner { @include container; }
+.heading { @include section-heading; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card { @include card; overflow: hidden; display: flex; flex-direction: column; }
+
+.cert-image { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+
+.body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+
+h3 { margin: 0; font-size: 18px; }
+.issuer { margin: 4px 0 0; color: var(--accent); font-weight: 600; }
+.when { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
+.description { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; }
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li { @include chip; }
+}
+
+.verify {
+  @include link-reset;
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+
+  &:hover { text-decoration: underline; }
+}

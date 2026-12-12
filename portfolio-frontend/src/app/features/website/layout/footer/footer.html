@@ -1,0 +1,19 @@
+<footer class="footer">
+  <div class="inner">
+    <p>&copy; {{ year }} {{ name() }}. All rights reserved.</p>
+
+    @if (social().length) {
+      <ul class="social" aria-label="Social links">
+        @for (link of social(); track link.label) {
+          <li>
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="link.label">
+              <i class="bi" [class]="link.icon" aria-hidden="true"></i>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+
+    <a class="top" [routerLink]="['/u', username()]" fragment="main">Back to top</a>
+  </div>
+</footer>

@@ -1,0 +1,52 @@
+<section class="section" id="experience">
+  <div class="inner">
+    <div class="heading">
+      <p class="eyebrow">Experience</p>
+      <h2>Where I have worked</h2>
+    </div>
+
+    <ol class="timeline">
+      @for (job of items(); track job._id) {
+        <li>
+          <span class="marker" aria-hidden="true"></span>
+
+          <article class="card">
+            <div class="top">
+              <div>
+                <h3>{{ job.position }}</h3>
+                <p class="company">
+                  @if (job.companyWebsite) {
+                    <a [href]="job.companyWebsite" target="_blank" rel="noopener noreferrer">{{ job.company }}</a>
+                  } @else {
+                    {{ job.company }}
+                  }
+                  @if (job.employmentType) { <span class="type">{{ job.employmentType }}</span> }
+                </p>
+              </div>
+
+              <p class="when">
+                {{ job.startDate | date: 'MMM y' }} &ndash;
+                {{ job.isCurrent || !job.endDate ? 'Present' : (job.endDate | date: 'MMM y') }}
+                @if (job.location) { <span class="where">{{ job.location }}</span> }
+              </p>
+            </div>
+
+            @if (job.description) { <p class="description">{{ job.description }}</p> }
+
+            @if (job.responsibilities.length) {
+              <ul class="bullets">
+                @for (item of job.responsibilities; track item) { <li>{{ item }}</li> }
+              </ul>
+            }
+
+            @if (job.technologies.length) {
+              <ul class="tech" aria-label="Technologies">
+                @for (tech of job.technologies; track tech) { <li>{{ tech }}</li> }
+              </ul>
+            }
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #0f1117;
+  color: #e8eaf0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.code { margin: 0; font-size: 72px; font-weight: 800; color: #8b9cff; line-height: 1; }
+h1 { margin: 10px 0 8px; font-size: 28px; }
+p { margin: 0; color: #9aa3b5; max-width: 420px; }
+
+a {
+  margin-top: 26px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: #8b9cff;
+  color: #0f1117;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover { background: #a5b2ff; }
+}

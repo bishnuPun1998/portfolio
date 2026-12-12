@@ -1,0 +1,44 @@
+<section class="section" id="education">
+  <div class="inner">
+    <div class="heading">
+      <p class="eyebrow">Education</p>
+      <h2>Where I have studied</h2>
+    </div>
+
+    <div class="grid">
+      @for (item of items(); track item._id) {
+        <article class="card">
+          <span class="icon" aria-hidden="true"><i class="bi bi-mortarboard"></i></span>
+
+          <h3>
+            {{ item.degree }}
+            @if (item.fieldOfStudy) { <span class="field">in {{ item.fieldOfStudy }}</span> }
+          </h3>
+
+          <p class="school">
+            @if (item.institutionWebsite) {
+              <a [href]="item.institutionWebsite" target="_blank" rel="noopener noreferrer">{{ item.institution }}</a>
+            } @else {
+              {{ item.institution }}
+            }
+          </p>
+
+          <p class="when">
+            {{ item.startDate | date: 'MMM y' }} &ndash;
+            {{ item.isCurrent || !item.endDate ? 'Present' : (item.endDate | date: 'MMM y') }}
+            @if (item.location) { &middot; {{ item.location }} }
+          </p>
+
+          @if (item.grade) { <p class="grade">Grade: <strong>{{ item.grade }}</strong></p> }
+          @if (item.description) { <p class="description">{{ item.description }}</p> }
+
+          @if (item.achievements.length) {
+            <ul class="bullets">
+              @for (a of item.achievements; track a) { <li>{{ a }}</li> }
+            </ul>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<section class="section" id="about">
+  <div class="inner">
+    <div class="heading">
+      <p class="eyebrow">About</p>
+      <h2>A little about me</h2>
+    </div>
+
+    <div class="layout">
+      <p class="about-text">{{ profile().about }}</p>
+
+      @if (details().length) {
+        <ul class="details" aria-label="Contact details">
+          @for (row of details(); track row.label) {
+            <li>
+              <i class="bi" [class]="row.icon" aria-hidden="true"></i>
+              <span class="label">{{ row.label }}</span>
+              @if (row.href) {
+                <a [href]="row.href">{{ row.value }}</a>
+              } @else {
+                <span>{{ row.value }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

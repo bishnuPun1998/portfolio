@@ -1,0 +1,33 @@
+<app-hero [name]="store.displayName()" [username]="store.username()" [profile]="store.profile()" />
+
+@if (store.profile(); as profile) {
+  @if (profile.about) {
+    <app-about [profile]="profile" [email]="store.email()" />
+  }
+}
+
+@if (store.skills().length) {
+  <app-skills [groups]="store.skillGroups()" />
+}
+
+@if (store.projects().length) {
+  <app-projects-grid [projects]="store.projects()" [username]="store.username()" />
+}
+
+@if (store.experience().length) {
+  <app-experience-timeline [items]="store.experience()" />
+}
+
+@if (store.education().length) {
+  <app-education [items]="store.education()" />
+}
+
+@if (store.certificates().length) {
+  <app-certificates [items]="store.certificates()" />
+}
+
+@if (isEmpty()) {
+  <p class="empty">This portfolio is still being set up. Check back soon.</p>
+}
+
+<app-contact-form [username]="store.username()" [ownerName]="store.displayName()" />

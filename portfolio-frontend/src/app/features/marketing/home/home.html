@@ -1,0 +1,61 @@
+<header class="top">
+  <div class="bar">
+    <a class="logo" routerLink="/" aria-label="Portfolio home">
+      <span class="logo-mark"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+      Portfolio<span class="dot">.</span>
+    </a>
+
+    <nav aria-label="Account">
+      <a class="link" routerLink="/login">Log in</a>
+      <a class="btn small" routerLink="/register">Sign up</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Personal portfolio platform</p>
+    <h1>Build your professional portfolio in minutes</h1>
+    <p class="sub">
+      Manage your projects, skills and career in one dashboard and publish a beautiful
+      website at your own link.
+    </p>
+
+    <div class="cta">
+      <a class="btn" routerLink="/register">Create your portfolio</a>
+      <a class="btn ghost" routerLink="/login">I already have an account</a>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Features">
+    @for (feature of features; track feature.title) {
+      <article>
+        <span class="icon"><i class="bi" [class]="feature.icon" aria-hidden="true"></i></span>
+        <h2>{{ feature.title }}</h2>
+        <p>{{ feature.text }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="steps" aria-label="How it works">
+    <h2>How it works</h2>
+    <ol>
+      @for (step of steps; track step.title) {
+        <li>
+          <span class="num">{{ $index + 1 }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="final">
+    <h2>Ready to stand out?</h2>
+    <a class="btn" routerLink="/register">Get started for free</a>
+  </section>
+</main>
+
+<footer class="foot">&copy; {{ year }} Portfolio. All rights reserved.</footer>

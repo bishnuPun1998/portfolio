@@ -1,0 +1,52 @@
+<section class="hero" id="home">
+  <div class="inner">
+
+    <div class="copy">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>{{ name() }}</h1>
+
+      @if (profile()?.title; as title) {
+        <p class="role">{{ title }}</p>
+      }
+
+      @if (profile()?.tagline; as tagline) {
+        <p class="tagline">{{ tagline }}</p>
+      }
+
+      @if (profile()?.location; as location) {
+        <p class="location"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ location }}</p>
+      }
+
+      <div class="actions">
+        <a class="btn-primary" [routerLink]="['/u', username()]" fragment="contact">Get in touch</a>
+
+        @if (profile()?.resumeUrl; as resume) {
+          <a class="btn-ghost" [href]="resume" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-file-earmark-person" aria-hidden="true"></i> Resume
+          </a>
+        }
+      </div>
+
+      @if (social().length) {
+        <ul class="social" aria-label="Social links">
+          @for (link of social(); track link.label) {
+            <li>
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="link.label">
+                <i class="bi" [class]="link.icon" aria-hidden="true"></i>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div class="photo">
+      @if (profile()?.profileImage; as image) {
+        <img [src]="image" [alt]="'Portrait of ' + name()" width="320" height="320" />
+      } @else {
+        <span class="placeholder" aria-hidden="true">{{ initial() }}</span>
+      }
+    </div>
+
+  </div>
+</section>

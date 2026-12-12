@@ -11,6 +11,8 @@ const authRoutes = require ('./authRoutes');
 const messageRoutes = require ('./messageRoutes');
 const notificationRoutes = require ('./notificationRoutes');
 const settingRoutes = require('./settingRoutes');
+const publicRoutes = require ('./publicRoutes');
+
 
 
 router.get ('/', function (req, res) {
@@ -30,6 +32,8 @@ router.use ('/auth', authRoutes);
 router.use ('/messages', messageRoutes);
 router.use ('/notifications', notificationRoutes);
 router.use('/settings', settingRoutes);
+router.use ('/public', publicRoutes);
+
 
 
 module.exports = router;
