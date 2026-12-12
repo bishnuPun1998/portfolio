@@ -13,7 +13,7 @@ export interface AuthUser {
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [ProfileMenu],
+  imports: [ProfileMenu,NotificationDropdown],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss'
 })
