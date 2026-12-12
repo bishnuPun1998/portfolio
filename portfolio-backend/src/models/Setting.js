@@ -1,6 +1,14 @@
 const mongoose = require('mongoose');
 
 const settingSchema = new mongoose.Schema({
+  // Owner of these settings (one settings document per user)
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    unique: true,
+    index: true
+  },
   general: {
     websiteName: { type: String, trim: true, maxlength: 100, default: 'My Portfolio' },
     websiteTitle: { type: String, trim: true, maxlength: 150, default: 'Portfolio' },

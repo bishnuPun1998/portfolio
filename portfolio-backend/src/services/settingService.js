@@ -3,11 +3,22 @@ const settingRepository = require('../repositories/settingRepository');
 const SECTIONS = ['general', 'seo', 'appearance', 'notifications'];
 
 class SettingService {
-  async getAll() {
-    return settingRepository.get();
+  async getAll(userId) {
+    return settingRepository.get(userId);
   }
 
-  async updateSection(section, body) {
+  // Used by the public portfolio page (/u/:username)
+  async getPublic(username) {
+    const settings = await settingRepository.getPublicByUsername(username);
+    if (!settings) {
+      const error = new Error('Portfolio not found');
+      error.statusCode = 404;
+      throw error;
+    }
+    return settings;
+  }
+
+  async updateSection(userId, section, body) {
     if (!SECTIONS.includes(section)) {
       const error = new Error('Invalid settings section');
       error.statusCode = 404;
@@ -20,7 +31,7 @@ class SettingService {
     }
 
     this.validate(section, body);
-    const updated = await settingRepository.updateSection(section, body);
+    const updated = await settingRepository.updateSection(userId, section, body);
     return updated[section];
   }
 
