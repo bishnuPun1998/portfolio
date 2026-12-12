@@ -1,59 +1,49 @@
-# PortfolioFrontend
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
-
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+src/app/
+├── core/                         # app-wide singletons
+│   ├── guards/                   # auth-guard, guest-guard (existing)
+│   ├── interceptors/             # auth.interceptor (existing)
+│   └── services/
+│       ├── seo.service.ts        # sets <title>, meta description, Open Graph tags
+│       └── theme.service.ts      # applies light/dark from the user's settings
+│
+├── shared/                       # reusable by portal AND website
+│   ├── components/               # data-table, pagination (existing)
+│   │   └── ui/                   # section-heading, tag-chip, skeleton, empty-state
+│   ├── models/                   # api-response.model + shared types
+│   └── pipes/                    # date-range, truncate, ...
+│
+├── features/
+│   ├── auth/                     # login, register (existing)
+│   ├── portal/                   # your admin area (existing)
+│   │
+│   ├── marketing/                # the landing page at "/" (what the platform is + Sign up)
+│   │   └── home/
+│   │
+│   └── website/                  # NEW: the public portfolio at /u/:username
+│       ├── website.routes.ts
+│       ├── layout/
+│       │   ├── website-layout/   # header + <router-outlet> + footer
+│       │   ├── header/           # logo, section links, theme toggle
+│       │   └── footer/
+│       ├── models/
+│       │   └── public-portfolio.model.ts
+│       ├── services/
+│       │   ├── public-portfolio.service.ts   # GET /api/public/:username
+│       │   └── contact.service.ts            # POST /api/messages
+│       ├── state/
+│       │   └── portfolio.store.ts            # signal store: load once, share everywhere
+│       ├── resolvers/
+│       │   └── portfolio.resolver.ts         # loads data before the page renders (SSR-friendly)
+│       ├── sections/             # one small component per block
+│       │   ├── hero/
+│       │   ├── about/
+│       │   ├── skills/
+│       │   ├── projects-grid/
+│       │   ├── experience-timeline/
+│       │   ├── education/
+│       │   ├── certificates/
+│       │   └── contact-form/
+│       └── pages/
+│           ├── portfolio-page/   # composes all sections into one scrolling page
+│           ├── project-detail/   # /u/:username/projects/:slug
+│           └── not-found/        # unknown username
