@@ -1,12 +1,19 @@
-const express = require('express');
-const router = express.Router();
+const express = require ('express');
+const router = express.Router ();
 
-const profileController = require('../controllers/profileController');
+const authenticateToken = require ('../middleware/auth');
+const profileController = require ('../controllers/profileController');
 
-router.get('/', profileController.getProfile);
+// PUBLIC - used by a user's public portfolio page (/u/:username)
+router.get ('/public/:username', profileController.getPublicProfile);
 
-router.post('/', profileController.createProfile);
+// Everything below is the logged-in user's own profile (req.user.userId)
+router.use (authenticateToken);
 
-router.put('/', profileController.updateProfile);
+router.get ('/', profileController.getProfile);
+
+router.post ('/', profileController.createProfile);
+
+router.put ('/', profileController.updateProfile);
 
 module.exports = router;

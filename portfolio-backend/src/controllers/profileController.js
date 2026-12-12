@@ -47,6 +47,21 @@ class ProfileController {
         }
     }
 
+    async getPublicProfile(req, res, next) {
+        try {
+            const profile = await profileService.getPublicProfile(req.params.username);
+
+            res.status(200).json({
+                success: true,
+                message: 'Profile retrieved successfully',
+                data: profile
+            });
+
+        } catch (error) {
+            next(error);
+        }
+    }
+
 }
 
 module.exports = new ProfileController();
