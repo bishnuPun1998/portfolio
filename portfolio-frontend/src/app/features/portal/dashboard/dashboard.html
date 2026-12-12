@@ -1,1 +1,222 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+
+  <!-- Header -->
+  <header class="dash-header">
+    <div>
+      <h1>{{ greeting() }}, {{ firstName() }}</h1>
+      <p>
+        Here is an overview of your portfolio
+        @if (user()?.username; as username) {
+          <span class="handle">/u/{{ username }}</span>
+        }
+      </p>
+    </div>
+
+    <button type="button" class="btn-refresh" (click)="load()" [disabled]="loading()">
+      <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+      {{ loading() ? 'Loading...' : 'Refresh' }}
+    </button>
+  </header>
+
+  @if (warning(); as msg) {
+    <p class="banner" role="alert">{{ msg }}</p>
+  }
+
+  @if (loading() && !data()) {
+    <div class="stat-grid" aria-busy="true" aria-label="Loading dashboard">
+      @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+        <div class="stat-card skeleton"></div>
+      }
+    </div>
+  } @else if (data()) {
+
+    <!-- Stat cards -->
+    <section class="stat-grid" aria-label="Portfolio totals">
+      @for (card of stats(); track card.label) {
+        <a class="stat-card" [class]="'stat-card tone-' + card.tone" [routerLink]="card.link">
+          <span class="stat-icon"><i class="bi" [class]="card.icon" aria-hidden="true"></i></span>
+          <span class="stat-body">
+            <span class="stat-count">{{ card.count }}</span>
+            <span class="stat-label">{{ card.label }}</span>
+            @if (card.hint) {
+              <span class="stat-hint">{{ card.hint }}</span>
+            }
+          </span>
+        </a>
+      }
+    </section>
+
+    <!-- Quick actions -->
+    <section class="quick-actions" aria-label="Quick actions">
+      @for (action of quickActions; track action.label) {
+        <a [routerLink]="action.link">
+          <i class="bi" [class]="action.icon" aria-hidden="true"></i>
+          {{ action.label }}
+        </a>
+      }
+    </section>
+
+    <div class="grid-2">
+
+      <!-- Profile completeness -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Profile completeness</h2>
+          <a routerLink="/portal/profile">Edit profile</a>
+        </div>
+
+        <div class="meter" role="progressbar" [attr.aria-valuenow]="profilePercent()" aria-valuemin="0"
+          aria-valuemax="100" aria-label="Profile completeness">
+          <span class="meter-fill" [style.width.%]="profilePercent()"></span>
+        </div>
+        <p class="meter-text"><strong>{{ profilePercent() }}%</strong> complete</p>
+
+        @if (!data()!.profile) {
+          <p class="muted">You have not created your profile yet. Start with your name and title.</p>
+        } @else if (missingProfileFields().length) {
+          <p class="muted">Still missing:</p>
+          <ul class="chips">
+            @for (field of missingProfileFields(); track field) {
+              <li>{{ field }}</li>
+            }
+          </ul>
+        } @else {
+          <p class="muted">Your profile is complete. Nice work.</p>
+        }
+      </section>
+
+      <!-- Getting started checklist -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Portfolio checklist</h2>
+          <span class="badge">{{ checklistDone() }} / {{ checklist().length }}</span>
+        </div>
+
+        <ul class="checklist">
+          @for (item of checklist(); track item.label) {
+            <li [class.done]="item.done">
+              <i class="bi" [class]="item.done ? 'bi-check-circle-fill' : 'bi-circle'" aria-hidden="true"></i>
+              @if (item.done) {
+                <span>{{ item.label }}</span>
+              } @else {
+                <a [routerLink]="item.link">{{ item.label }}</a>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+
+    <div class="grid-3">
+
+      <!-- Projects by status -->
+      <section class="card">
+        <div class="card-head"><h2>Projects by status</h2></div>
+
+        @if (data()!.projects.length) {
+          @for (row of projectStatus(); track row.label) {
+            <div class="bar-row">
+              <div class="bar-label"><span>{{ row.label }}</span><span>{{ row.count }}</span></div>
+              <div class="bar"><span [style.width.%]="row.percent"></span></div>
+            </div>
+          }
+        } @else {
+          <p class="muted">No projects yet. <a routerLink="/portal/projects/add">Add your first project</a>.</p>
+        }
+      </section>
+
+      <!-- Skill levels -->
+      <section class="card">
+        <div class="card-head"><h2>Skill levels</h2></div>
+
+        @if (data()!.skills.length) {
+          @for (row of skillLevels(); track row.label) {
+            <div class="bar-row">
+              <div class="bar-label"><span>{{ row.label }}</span><span>{{ row.count }}</span></div>
+              <div class="bar alt"><span [style.width.%]="row.percent"></span></div>
+            </div>
+          }
+        } @else {
+          <p class="muted">No skills yet. <a routerLink="/portal/skills/add">Add a skill</a>.</p>
+        }
+      </section>
+
+      <!-- Top skill categories -->
+      <section class="card">
+        <div class="card-head"><h2>Top skill categories</h2></div>
+
+        @if (topCategories().length) {
+          @for (row of topCategories(); track row.label) {
+            <div class="bar-row">
+              <div class="bar-label"><span>{{ row.label }}</span><span>{{ row.count }}</span></div>
+              <div class="bar warm"><span [style.width.%]="row.percent"></span></div>
+            </div>
+          }
+        } @else {
+          <p class="muted">Categories appear here once you add skills.</p>
+        }
+      </section>
+    </div>
+
+    <div class="grid-2">
+
+      <!-- Recent messages -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Recent messages</h2>
+          <a routerLink="/portal/messages">View all</a>
+        </div>
+
+        @if (data()!.recentMessages.length) {
+          <ul class="list">
+            @for (m of data()!.recentMessages; track m._id) {
+              <li>
+                <a [routerLink]="['/portal/messages', m._id]">
+                  <span class="avatar">{{ m.name.charAt(0).toUpperCase() }}</span>
+                  <span class="list-main">
+                    <span class="list-title" [class.unread]="m.status === 'unread'">{{ m.subject }}</span>
+                    <span class="list-sub">{{ m.name }} &middot; {{ m.createdAt | date: 'mediumDate' }}</span>
+                  </span>
+                  @if (m.status === 'unread') {
+                    <span class="dot" aria-label="Unread"></span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="muted">No messages yet. Visitors can contact you from your portfolio.</p>
+        }
+      </section>
+
+      <!-- Latest projects -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Latest projects</h2>
+          <a routerLink="/portal/projects">View all</a>
+        </div>
+
+        @if (recentProjects().length) {
+          <ul class="list">
+            @for (p of recentProjects(); track p._id) {
+              <li>
+                <a [routerLink]="['/portal/projects', p._id]">
+                  <span class="avatar square"><i class="bi bi-code-slash" aria-hidden="true"></i></span>
+                  <span class="list-main">
+                    <span class="list-title">{{ p.title }}</span>
+                    <span class="list-sub">{{ p.category }} &middot; {{ p.status }}</span>
+                  </span>
+                  @if (p.isFeatured) {
+                    <span class="badge">Featured</span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="muted">Nothing here yet.</p>
+        }
+      </section>
+    </div>
+  }
+</div>
