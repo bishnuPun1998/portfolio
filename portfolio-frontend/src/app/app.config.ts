@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideToastr } from '@iqx-limited/ngx-toastr';
@@ -14,8 +14,12 @@ export const appConfig: ApplicationConfig = {
       ])
     ),
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-
+    // provideRouter(routes),
+    provideRouter(
+      routes,
+      // Lets header links like /u/bishnu#projects scroll to the section
+      withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+    ),
     provideClientHydration(),
     provideToastr({
       timeOut: 3000,
