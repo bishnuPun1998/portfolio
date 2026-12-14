@@ -34,7 +34,6 @@ export class Hero implements OnInit {
     const resumeFile = file?.fileName
       ? `${environment.resumePath}${file?.fileName}`
       : null;
-    console.log(":::", resumeFile)
     return resumeFile;
   }
 }

@@ -14,6 +14,9 @@ import { environment } from '../../../../../environments/environment';
 
 type ProfileTab = 'personal' | 'professional' | 'social';
 
+const SOCIAL_PLATFORMS = ['github', 'linkedin', 'portfolio', 'twitter'] as const;
+const socialControl = (value = '') => new FormControl(value, { nonNullable: true });
+
 @Component({
   selector: 'app-profile',
   imports: [ReactiveFormsModule, TitleCasePipe],
@@ -80,7 +83,10 @@ export class Profile implements OnInit, OnDestroy {
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.required],
     location: ['', Validators.required],
-    socialLinks: new FormRecord<FormControl<string>>({}),
+    // socialLinks: new FormRecord<FormControl<string>>({}),
+    socialLinks: new FormRecord<FormControl<string>>(
+      Object.fromEntries(SOCIAL_PLATFORMS.map((key) => [key, socialControl()])),
+    ),
   });
 
   get socialKeys(): string[] {
@@ -126,17 +132,29 @@ export class Profile implements OnInit, OnDestroy {
     this.profileForm.markAsUntouched();
   }
 
+  // private setSocialLinks(links: Record<string, string> | undefined): void {
+  //   const record = this.profileForm.controls.socialLinks;
+
+  //   // Object.keys(record.controls).forEach((key) => record.removeControl(key));
+  //   Object.keys(record.controls).forEach((key) =>
+  //     (record as unknown as FormGroup).removeControl(key),
+  //   );
+
+  //   Object.entries(links ?? {}).forEach(([key, value]) => {
+  //     record.addControl(key, new FormControl(value ?? '', { nonNullable: true }));
+  //   });
+  // }
+
   private setSocialLinks(links: Record<string, string> | undefined): void {
     const record = this.profileForm.controls.socialLinks;
+    const saved = links ?? {};
 
-    // Object.keys(record.controls).forEach((key) => record.removeControl(key));
     Object.keys(record.controls).forEach((key) =>
       (record as unknown as FormGroup).removeControl(key),
     );
 
-    Object.entries(links ?? {}).forEach(([key, value]) => {
-      record.addControl(key, new FormControl(value ?? '', { nonNullable: true }));
-    });
+    // always create every platform; fill the ones the API has a value for
+    SOCIAL_PLATFORMS.forEach((key) => record.addControl(key, socialControl(saved[key] ?? '')));
   }
 
   setTab(tab: ProfileTab): void {
