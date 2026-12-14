@@ -10,7 +10,7 @@
   </div>
 
   @if (loading()) {
-    <p>Loading profile...</p>
+  <p>Loading profile...</p>
   } @else {
 
   <div class="profile-layout">
@@ -22,6 +22,10 @@
       <div class="profile-card">
 
         <div class="avatar-wrapper">
+
+          <img [src]="imageUrl || 'assets/default-avatar.png'" alt="Profile photo" width="120" height="120"
+            style="object-fit: cover; border-radius: 50%;" />
+
           <div class="avatar">{{ initial() }}</div>
           <button class="camera-btn" type="button" title="Change profile image">
             <span>📷</span>
@@ -80,7 +84,8 @@
         </button>
 
         <button type="button" [class.active]="activeTab() === 'professional'" (click)="setTab('professional')">
-          Professional Info @if (tabHasError('professional') && profileForm.touched) { <span class="tab-error">●</span> }
+          Professional Info @if (tabHasError('professional') && profileForm.touched) { <span class="tab-error">●</span>
+          }
         </button>
 
         <button type="button" [class.active]="activeTab() === 'social'" (click)="setTab('social')">
@@ -154,7 +159,8 @@
 
             <div class="form-group">
               <label for="profileImage">Profile Image URL *</label>
-              <input id="profileImage" type="url" formControlName="profileImage" [class.invalid]="isInvalid('profileImage')">
+              <input id="profileImage" type="url" formControlName="profileImage"
+                [class.invalid]="isInvalid('profileImage')">
               @if (isInvalid('profileImage')) { <small class="error-text">Profile image URL is required.</small> }
             </div>
 
@@ -178,8 +184,7 @@
             @for (key of socialKeys; track key) {
             <div class="form-group full-width">
               <label [for]="'social-' + key">{{ key | titlecase }}</label>
-              <input [id]="'social-' + key" type="url" [formControlName]="key"
-                [placeholder]="'Enter ' + key + ' URL'">
+              <input [id]="'social-' + key" type="url" [formControlName]="key" [placeholder]="'Enter ' + key + ' URL'">
             </div>
             }
           </div>
@@ -187,9 +192,9 @@
         }
 
         @if (message(); as msg) {
-          <p class="form-message" [class.success]="msg.type === 'success'" [class.error]="msg.type === 'error'">
-            {{ msg.text }}
-          </p>
+        <p class="form-message" [class.success]="msg.type === 'success'" [class.error]="msg.type === 'error'">
+          {{ msg.text }}
+        </p>
         }
 
         <!-- ACTION BUTTONS -->

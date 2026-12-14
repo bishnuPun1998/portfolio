@@ -23,6 +23,23 @@ class ProfileRepository {
     );
   }
 
+    // Save image info (only the profile owner's document is touched)
+    async setProfileImage (userId, image) {
+      return await Profile.findOneAndUpdate (
+        {userId},
+        {$set: {profileImage: image}},
+        {new: true}
+      );
+    }
+  
+    async removeProfileImage (userId) {
+      return await Profile.findOneAndUpdate (
+        {userId},
+        {$unset: {profileImage: ''}},
+        {new: true}
+      );
+    }
+    
   // Public portfolio: find an active user by username, then their profile
   async getPublicProfile (username) {
     const user = await User.findOne ({
@@ -38,6 +55,8 @@ class ProfileRepository {
 
     return profile ? {...profile, username: user.username} : null;
   }
+
+
 }
 
 module.exports = new ProfileRepository ();

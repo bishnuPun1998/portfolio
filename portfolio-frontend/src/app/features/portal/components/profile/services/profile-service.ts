@@ -3,6 +3,11 @@ import { inject, Service } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../../../../environments/environment';
 
+export interface ProfileImage {
+  fileName: string;
+  mimeType: string;
+  size: number;
+}
 export interface Profile {
   _id: string;
   name: string;
@@ -14,7 +19,8 @@ export interface Profile {
   phone: string;
   location: string;
 
-  profileImage: string;
+  profileImage: any;
+  //profileImage?: ProfileImage;   // was: string
   resumeUrl: string;
 
   socialLinks: {

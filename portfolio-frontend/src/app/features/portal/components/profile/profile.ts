@@ -14,6 +14,7 @@ import {
   ProfileService,
   UpdateProfilePayload,
 } from './services/profile-service';
+import { environment } from '../../../../../environments/environment';
 
 type ProfileTab = 'personal' | 'professional' | 'social';
 
@@ -58,9 +59,23 @@ export class Profile implements OnInit {
     this.loadProfile();
   }
 
+  imageUrl: any | null = null;
   loadProfile(): void {
     this.profileService.getProfile().subscribe({
       next: (res) => {
+
+        // this.profile = res.data;
+        const file = res.data?.profileImage?.fileName;
+        // this.imageUrl = file
+        //   ? `${environment?.imagePath}/uploads/profile-images/${file}`
+        //   : null;
+
+        this.imageUrl = res.data?.profileImage?.fileName
+          ? `${environment.imagePath}uploads/profile-images/${res.data.profileImage.fileName}`
+          : null;
+
+        console.log("image:", this.imageUrl)
+
         if (res.success) this.applyProfile(res.data);
         this.loading.set(false);
       },

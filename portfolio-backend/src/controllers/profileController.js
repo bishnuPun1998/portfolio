@@ -62,6 +62,36 @@ class ProfileController {
         }
     }
 
+     async uploadImage(req, res, next) {
+            try {
+                const profile = await profileService.setProfileImage(req.user.userId, req.file);
+    
+                res.status(200).json({
+                    success: true,
+                    message: 'Profile image updated successfully',
+                    data: profile
+                });
+    
+            } catch (error) {
+                next(error);
+            }
+        }
+    
+        async deleteImage(req, res, next) {
+            try {
+                const profile = await profileService.deleteProfileImage(req.user.userId);
+    
+                res.status(200).json({
+                    success: true,
+                    message: 'Profile image removed successfully',
+                    data: profile
+                });
+    
+            } catch (error) {
+                next(error);
+            }
+        }
+
 }
 
 module.exports = new ProfileController();

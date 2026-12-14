@@ -10,7 +10,7 @@ const profileSchema = new mongoose.Schema (
       unique: true,
       index: true,
     },
-    
+
     name: {
       type: String,
       required: true,
@@ -49,8 +49,13 @@ const profileSchema = new mongoose.Schema (
       trim: true,
     },
 
+    // profileImage: {
+    //   type: String,
+    // },
     profileImage: {
-      type: String,
+      fileName: {type: String},
+      mimeType: {type: String},
+      size: {type: Number},
     },
 
     resumeUrl: {
