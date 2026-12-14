@@ -34,14 +34,14 @@
           <input #fileInput type="file" hidden accept="image/png,image/jpeg,image/webp"
             (change)="onImageSelected($event)" />
 
-          <button class="camera-btn" type="button" title="Change profile image" [disabled]="uploading()"
+          <button class="camera-btn" type="button" title="Change profile image"
             (click)="fileInput.click()">
-            <span>{{ uploading() ? '…' : '📷' }}</span>
+            <span>📷</span>
           </button>
         </div>
 
         @if (imageUrl()) {
-        <button class="remove-image" type="button" [disabled]="uploading()" (click)="removeImage()">
+        <button class="remove-image" type="button" (click)="removeImage()">
           Remove photo
         </button>
         }
@@ -172,9 +172,20 @@
             </div>
 
             <div class="form-group">
-              <label for="resumeUrl">Resume URL *</label>
-              <input id="resumeUrl" type="url" formControlName="resumeUrl" [class.invalid]="isInvalid('resumeUrl')">
-              @if (isInvalid('resumeUrl')) { <small class="error-text">Resume URL is required.</small> }
+              <label for="resume">Resume (PDF, max 5 MB)</label>
+              <!-- no formControlName: the file is not part of the reactive form values -->
+              <input id="resume" type="file" accept="application/pdf" (change)="onResumeSelected($event)" />
+
+              @if (resumeName(); as name) {
+              <small class="file-info">
+                @if (savedResumeUrl(); as url) {
+                <a [href]="url" target="_blank" rel="noopener">{{ name }}</a>
+                } @else {
+                {{ name }} (uploads when you save)
+                }
+                <button type="button" class="link-btn" (click)="removeResume()">Remove</button>
+              </small>
+              }
             </div>
 
           </div>

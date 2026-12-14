@@ -8,6 +8,12 @@ export interface ProfileImage {
   mimeType: string;
   size: number;
 }
+export interface ProfileResume {
+  fileName: string;
+  originalName: string;
+  mimeType: string;
+  size: number;
+}
 export interface Profile {
   _id: string;
   name: string;
@@ -19,8 +25,9 @@ export interface Profile {
   phone: string;
   location: string;
 
-  profileImage?: any; // object from API, changed only through uploadImage()/deleteImage()
-  resumeUrl: string;
+  profileImage?: any; // saved image info from the API
+  resume?: ProfileResume; // saved resume (PDF) info from the API
+  resumeUrl?: string; // legacy link to a resume hosted elsewhere
 
   socialLinks: {
     github: string;
@@ -33,13 +40,6 @@ export interface Profile {
   updatedAt: string;
   __v?: number;
 }
-export type UpdateProfilePayload = Omit<
-  Profile,
-  '_id' | 'createdAt' | 'updatedAt' | '__v' | 'socialLinks' | 'profileImage'
-> & {
-  socialLinks: Record<string, string>;
-};
-
 export interface ProfileResponse {
   success: boolean;
   message: string;
@@ -62,21 +62,9 @@ export class ProfileService {
     return this.http.post<ProfileResponse>(this.apiUrl, profile);
   }
 
-  // PUT: Update profile
-  updateProfile(profile: UpdateProfilePayload): Observable<ProfileResponse> {
-    return this.http.put<ProfileResponse>(this.apiUrl, profile);
-  }
-
-  // PUT: Upload / replace profile image (multipart, field name must be "profileImage")
-  uploadImage(file: File): Observable<ProfileResponse> {
-    const formData = new FormData();
-    formData.append('profileImage', file);
-    // Do NOT set Content-Type yourself - the browser adds the multipart boundary
-    return this.http.put<ProfileResponse>(`${this.apiUrl}/image`, formData);
-  }
-
-  // DELETE: Remove profile image
-  deleteImage(): Observable<ProfileResponse> {
-    return this.http.delete<ProfileResponse>(`${this.apiUrl}/image`);
+  // PUT: Update profile. `body` is a FormData with the text fields + optional profileImage / resume files.
+  // Do NOT set Content-Type yourself - the browser adds the multipart boundary.
+  updateProfile(body: FormData): Observable<ProfileResponse> {
+    return this.http.put<ProfileResponse>(this.apiUrl, body);
   }
 }

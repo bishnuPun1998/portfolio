@@ -395,3 +395,24 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Resume file info */
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #475569;
+  overflow-wrap: anywhere;
+
+  a { color: #315eea; }
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+}

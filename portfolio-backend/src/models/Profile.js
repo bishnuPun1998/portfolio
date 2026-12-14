@@ -58,6 +58,14 @@ const profileSchema = new mongoose.Schema (
       size: {type: Number},
     },
 
+      // uploaded resume (PDF). originalName is only for display, never used as a path
+    resume: {
+      fileName: {type: String},
+      originalName: {type: String},
+      mimeType: {type: String},
+      size: {type: Number},
+    },
+    
     resumeUrl: {
       type: String,
     },
