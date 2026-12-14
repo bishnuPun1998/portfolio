@@ -15,6 +15,7 @@ export interface PublicProfile {
   location: string;
   profileImage: any;
   resumeUrl: string;
+  resume: any;
   socialLinks: {
     github?: string;
     linkedin?: string;

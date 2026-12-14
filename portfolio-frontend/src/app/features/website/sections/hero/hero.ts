@@ -20,6 +20,7 @@ export class Hero implements OnInit {
   protected readonly social = computed(() => toSocialLinks(this.profile()?.socialLinks));
 
   ngOnInit(): void {
+    console.log("pd::", this.profile())
   }
 
   imageSetting(image: any) {
@@ -27,5 +28,13 @@ export class Hero implements OnInit {
       ? `${environment.imagePath}${image?.fileName}`
       : null;
     return profileImage;
+  }
+
+  resumeSetting(file: any) {
+    const resumeFile = file?.fileName
+      ? `${environment.resumePath}${file?.fileName}`
+      : null;
+    console.log(":::", resumeFile)
+    return resumeFile;
   }
 }
