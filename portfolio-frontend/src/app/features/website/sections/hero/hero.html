@@ -42,7 +42,8 @@
 
     <div class="photo">
       @if (profile()?.profileImage; as image) {
-        <img [src]="image" [alt]="'Portrait of ' + name()" width="320" height="320" />
+        <!-- <img [src]="image" [alt]="'Portrait of ' + name()" width="320" height="320" /> -->
+         <img [src]="imageSetting(image)" [alt]="'Portrait of ' + name()" width="320" height="320" />
       } @else {
         <span class="placeholder" aria-hidden="true">{{ initial() }}</span>
       }

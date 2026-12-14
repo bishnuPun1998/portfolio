@@ -13,7 +13,7 @@ export interface PublicProfile {
   email: string;
   phone: string;
   location: string;
-  profileImage: string;
+  profileImage: any;
   resumeUrl: string;
   socialLinks: {
     github?: string;
