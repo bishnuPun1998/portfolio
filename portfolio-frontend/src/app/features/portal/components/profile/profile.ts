@@ -71,7 +71,7 @@ export class Profile implements OnInit {
         //   : null;
 
         this.imageUrl = res.data?.profileImage?.fileName
-          ? `${environment.imagePath}uploads/profile-images/${res.data.profileImage.fileName}`
+          ? `${environment.imagePath}${res.data.profileImage.fileName}`
           : null;
 
         console.log("image:", this.imageUrl)
