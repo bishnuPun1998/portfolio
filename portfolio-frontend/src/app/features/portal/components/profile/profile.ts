@@ -64,17 +64,11 @@ export class Profile implements OnInit {
     this.profileService.getProfile().subscribe({
       next: (res) => {
 
-        // this.profile = res.data;
+        // profile image
         const file = res.data?.profileImage?.fileName;
-        // this.imageUrl = file
-        //   ? `${environment?.imagePath}/uploads/profile-images/${file}`
-        //   : null;
-
         this.imageUrl = res.data?.profileImage?.fileName
           ? `${environment.imagePath}${res.data.profileImage.fileName}`
           : null;
-
-        console.log("image:", this.imageUrl)
 
         if (res.success) this.applyProfile(res.data);
         this.loading.set(false);

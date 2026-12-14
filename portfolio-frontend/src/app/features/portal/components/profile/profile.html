@@ -23,10 +23,14 @@
 
         <div class="avatar-wrapper">
 
-          <img [src]="imageUrl" alt="Profile photo" width="120" height="120"
-            style="object-fit: cover; border-radius: 50%;" />
+          <!-- <img [src]="imageUrl" alt="Profile photo" width="120" height="120"
+            style="object-fit: cover; border-radius: 50%;" /> -->
 
-          <div class="avatar">{{ initial() }}</div>
+          <div class="avatar">
+            <!-- {{ initial() }} -->
+            <img [src]="imageUrl" alt="Profile photo" width="120" height="120"
+              style="object-fit: cover; border-radius: 50%;" />
+          </div>
           <button class="camera-btn" type="button" title="Change profile image">
             <span>📷</span>
           </button>
