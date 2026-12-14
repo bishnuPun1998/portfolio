@@ -8,7 +8,8 @@ function httpError (message, statusCode) {
 
 // The owner always comes from the token, never from the request body.
 function cleanData (data = {}) {
-  const {userId, _id, createdAt, updatedAt, __v, ...rest} = data;
+  // profileImage is only ever changed through the /image endpoints
+  const {userId, _id, createdAt, updatedAt, __v, profileImage, ...rest} = data;
   return rest;
 }
 
@@ -31,9 +32,9 @@ function sanitize (data) {
 function format (profile) {
   if (!profile) return null;
   const obj = profile.toObject ? profile.toObject () : profile;
-  const {profileImage, ...rest} = obj;
+  const {profileImage} = obj;
   return {
-    ...rest,
+    ...obj, // keep profileImage so the Angular side gets the same shape as GET /profile
     imageUrl: profileImage && profileImage.fileName
       ? `${IMAGE_URL_PREFIX}/${profileImage.fileName}`
       : null,
@@ -67,7 +68,7 @@ class ProfileService {
       try {
         const existing = await profileRepository.getProfile (userId);
         if (!existing) {
-          throw httpError (404, 'Create your profile before uploading an image');
+          throw httpError ('Create your profile before uploading an image', 404);
         }
   
         const updated = await profileRepository.setProfileImage (userId, {
@@ -90,7 +91,7 @@ class ProfileService {
   
     async deleteProfileImage (userId) {
       const existing = await profileRepository.getProfile (userId);
-      if (!existing) throw httpError (404, 'Profile not found');
+      if (!existing) throw httpError ('Profile not found', 404);
   
       const updated = await profileRepository.removeProfileImage (userId);
       if (existing.profileImage && existing.profileImage.fileName) {

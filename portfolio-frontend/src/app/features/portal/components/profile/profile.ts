@@ -36,6 +36,17 @@ export class Profile implements OnInit {
   /** Last saved profile from the API (used for the sidebar + reset) */
   readonly profile = signal<ProfileModel | null>(null);
 
+  /** Image state is separate from the form: the image saves on its own via /profile/image */
+  readonly uploading = signal(false);
+
+  readonly imageUrl = computed(() => {
+    const fileName = this.profile()?.profileImage?.fileName;
+    return fileName ? `${environment.imagePath}${fileName}` : null;
+  });
+
+  private readonly maxImageSize = 2 * 1024 * 1024; // same limit as the server
+  private readonly allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
   readonly initial = computed(() => this.profile()?.name?.charAt(0).toUpperCase() ?? '?');
 
   readonly profileForm = this.fb.group({
@@ -46,7 +57,6 @@ export class Profile implements OnInit {
     email: ['', [Validators.required, Validators.email]],
     phone: ['', Validators.required],
     location: ['', Validators.required],
-    profileImage: ['', Validators.required],
     resumeUrl: ['', Validators.required],
     socialLinks: new FormRecord<FormControl<string>>({}),
   });
@@ -59,17 +69,9 @@ export class Profile implements OnInit {
     this.loadProfile();
   }
 
-  imageUrl: any | null = null;
   loadProfile(): void {
     this.profileService.getProfile().subscribe({
       next: (res) => {
-
-        // profile image
-        const file = res.data?.profileImage?.fileName;
-        this.imageUrl = res.data?.profileImage?.fileName
-          ? `${environment.imagePath}${res.data.profileImage.fileName}`
-          : null;
-
         if (res.success) this.applyProfile(res.data);
         this.loading.set(false);
       },
@@ -93,7 +95,6 @@ export class Profile implements OnInit {
       email: data.email,
       phone: data.phone,
       location: data.location,
-      profileImage: data.profileImage,
       resumeUrl: data.resumeUrl,
     });
 
@@ -131,7 +132,7 @@ export class Profile implements OnInit {
     const c = this.profileForm.controls;
     const map: Record<ProfileTab, { invalid: boolean }[]> = {
       personal: [c.name, c.location, c.email, c.phone, c.about],
-      professional: [c.title, c.tagline, c.profileImage, c.resumeUrl],
+      professional: [c.title, c.tagline, c.resumeUrl],
       social: [],
     };
     return map[tab].some((ctrl) => ctrl.invalid);
@@ -171,5 +172,60 @@ export class Profile implements OnInit {
         this.saving.set(false);
       },
     });
+  }
+
+  // ---------- Profile image ----------
+
+  onImageSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = ''; // lets the user pick the same file again later
+    if (!file) return;
+
+    if (!this.allowedTypes.includes(file.type)) {
+      this.message.set({ type: 'error', text: 'Only JPEG, PNG or WebP images are allowed.' });
+      return;
+    }
+    if (file.size > this.maxImageSize) {
+      this.message.set({ type: 'error', text: 'Image must be 2 MB or smaller.' });
+      return;
+    }
+
+    this.uploading.set(true);
+    this.message.set(null);
+
+    this.profileService.uploadImage(file).subscribe({
+      next: (res) => {
+        this.setImageFromResponse(res.data);
+        this.message.set({ type: 'success', text: 'Profile image updated.' });
+        this.uploading.set(false);
+      },
+      error: (err) => {
+        this.message.set({ type: 'error', text: err?.error?.message ?? 'Image upload failed.' });
+        this.uploading.set(false);
+      },
+    });
+  }
+
+  removeImage(): void {
+    this.uploading.set(true);
+    this.message.set(null);
+
+    this.profileService.deleteImage().subscribe({
+      next: (res) => {
+        this.setImageFromResponse(res.data);
+        this.message.set({ type: 'success', text: 'Profile image removed.' });
+        this.uploading.set(false);
+      },
+      error: (err) => {
+        this.message.set({ type: 'error', text: err?.error?.message ?? 'Could not remove image.' });
+        this.uploading.set(false);
+      },
+    });
+  }
+
+  /** Update only the image. Don't call applyProfile() here, it would wipe unsaved form edits. */
+  private setImageFromResponse(data: ProfileModel): void {
+    this.profile.update((p) => (p ? { ...p, profileImage: data.profileImage } : p));
   }
 }
