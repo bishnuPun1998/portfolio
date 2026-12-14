@@ -47,3 +47,6 @@ src/app/
 │           ├── portfolio-page/   # composes all sections into one scrolling page
 │           ├── project-detail/   # /u/:username/projects/:slug
 │           └── not-found/        # unknown username
+
+
+http://localhost:4200/u/ram#about
